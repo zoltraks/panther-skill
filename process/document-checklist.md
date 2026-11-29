@@ -162,18 +162,18 @@ Fix every failure, or report it to the user with a reason.
 
 ## Final Pass
 
-- `scripts/validate-document.py` reports no failures on the written file,
+- The `scripts/validate-document.py` tool reports no failures on the written file,
   run with `--payload-markdown` when the document embeds ` ``` markdown ` blocks - one `
   scripts/check-document.py` invocation covers this with the table, comment, reflow,
   and optional lint, section, and diff checks.
-- `scripts/lint-polish.py` reports no findings on a Polish document.
-- `scripts/lint-english.py` reports no errors on an English document.
-- `scripts/check-consistency.py` reports no unresolved references - on a long procedure manual it
+- The `scripts/lint-polish.py` tool reports no findings on a Polish document.
+- The `scripts/lint-english.py` tool reports no errors on an English document.
+- The `scripts/check-consistency.py` tool reports no unresolved references - on a long procedure manual it
   runs together with the English lint as part of the structural validation.
 - A long procedure manual's final structural validation covers its own conventions:
   open section vocabulary, quoted references, terminology, structure trees, and embedded templates.
-- `scripts/diff-content.py` reports an identical token stream after formatting-only passes.
-- `git diff --check` reports no whitespace errors when inside a repository.
+- The `scripts/diff-content.py` tool reports an identical token stream after formatting-only passes.
+- The `git diff --check` reports no whitespace errors when inside a repository.
 - The written changes trace to a named operation or a user-confirmed proposal - no out-of-scope
   fix shipped silently.
 - Ad-hoc `.tmp.` helpers and any tool copies made under the fallback convention are removed from the

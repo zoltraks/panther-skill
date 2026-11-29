@@ -775,9 +775,9 @@ skill root cannot be invoked, per `scripts/README.md`.
 
 Skill-maintenance tools run from this repository only.
 
-`SKILL.md` is the router and taxonomy for the whole skill.
+The `SKILL.md` file is the router and taxonomy for the whole skill.
 
-`principles/authoring-rules.md` and `process/document-workflow.md` are mandatory reading for
+The `principles/authoring-rules.md` file and `process/document-workflow.md` are mandatory reading for
 every document task.
 
 Type rules, language baselines, scope rules, encoding conventions, templates,
@@ -789,7 +789,7 @@ Panther is structured per the [Agent Skills specification](https://agentskills.i
 
 The layout follows the specification's conventions:
 
-`SKILL.md` as the router with required `name` and `description` frontmatter,
+The `SKILL.md` file as the router with required `name` and `description` frontmatter,
 canonical scripts under `scripts/`, rule material under named directories,
 and progressive disclosure keeping the router under 500 lines.
 

@@ -435,7 +435,7 @@ Self-review against `process/document-checklist.md` plus the translation items:
 - Embedded example payloads follow the declared payload rule consistently.
 - An adapted output reports every structural delta in the delivery report.
 
-`scripts/diff-content.py` does not apply - the token stream changes by design across languages,
+The `scripts/diff-content.py` tool does not apply - the token stream changes by design across languages,
 state the skip in the report.
 
 ## Delivery

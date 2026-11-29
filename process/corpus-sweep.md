@@ -57,11 +57,11 @@ or spaced table separators are conventions to preserve.
 
 Declare each dialect in a `panther.json` at the corpus root, per `conventions/markdown-dialects.md`.
 
-`lazy_continuation` suppresses the blank-line findings and repairs a flush-left list style attracts.
+The `lazy_continuation` suppresses the blank-line findings and repairs a flush-left list style attracts.
 
-`sentence_layout` steers the `--split` check.
+The `sentence_layout` steers the `--split` check.
 
-`findings` covers any class the dialect keys do not - record every suppression in the sweep report.
+The `findings` covers any class the dialect keys do not - record every suppression in the sweep report.
 
 ## Fix Mechanical Classes Only
 
@@ -71,7 +71,7 @@ It repairs the mechanical finding classes in place - blank lines, semicolons, li
 table alignment, blockquote paragraph splits - and leaves structural and judgment findings
 untouched.
 
-`--only <text>` scopes a run to one class for a controlled single-class pass across the corpus.
+The `--only <text>` scopes a run to one class for a controlled single-class pass across the corpus.
 
 Findings outside the mechanical set - headings, fences, links, wrap conventions - stay manual.
 
@@ -81,7 +81,7 @@ Batch them into the report as a plan, never an applied edit.
 
 After the repairs, prove the sweep touched formatting only.
 
-`scripts/diff-content.py <file> --baseline <snapshot>` compares token streams per file - identical
+The `scripts/diff-content.py <file> --baseline <snapshot>` compares token streams per file - identical
 tokens mean a pass changed formatting alone.
 
 A token delta is a content change - attribute it to a named repair or revert it.

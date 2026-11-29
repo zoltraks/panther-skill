@@ -72,7 +72,7 @@ Under JSON exchange the gate emits as the `session-review-approval` `choice` par
 
 The gate offers `Apply` (recommended), `Adjust`, and `Cancel`.
 
-`Adjust` accepts a free-text correction to the findings or the proposal and re-presents the report.
+The `Adjust` accepts a free-text correction to the findings or the proposal and re-presents the report.
 
 Under autonomous mode the gate resolves to `Apply` without asking and the resolution is recorded in
 the decisions list, per Modes above.
@@ -102,7 +102,7 @@ that ran, failed, or was skipped.
 - The session's concrete task output is not part of the review - the review extracts transferable
   rules, not a report of the work itself.
 
-## Relation To Maintenance Mode
+## Relation To Maintenance
 
 This file is a path inside maintenance mode, not a mode of its own.
 

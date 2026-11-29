@@ -14,14 +14,14 @@ This file defines how Panther exposes its intake questions as JSON and how it co
 
 | Section             | Line | What it covers                                        |
 |---------------------|------|-------------------------------------------------------|
-| When To Emit        | 26 | The JSON-request trigger and pending-only emission    |
-| Diagnostic Output   | 37 | Verbose and diagnostic emission for information only  |
-| Emitted Document    | 70 | Context fields, fixed key order, and parameter shapes |
-| Parameter Catalog   | 196 | Stable parameter ids per pending surface              |
-| Returned Document   | 241 | Answer formats and resolution rules                   |
-| Autonomous Surfaces | 301 | Auto-resolved gates emit as answered informational    |
-| Authority           | 301 | The exchange is presentation, not a change to gate    |
-| What Does Not Apply | 329 | Boundaries of the operation                           |
+| When To Emit        | 26   | The JSON-request trigger and pending-only emission    |
+| Diagnostic Output   | 37   | Verbose and diagnostic emission for information only  |
+| Emitted Document    | 70   | Context fields, fixed key order, and parameter shapes |
+| Parameter Catalog   | 196  | Stable parameter ids per pending surface              |
+| Returned Document   | 241  | Answer formats and resolution rules                   |
+| Autonomous Surfaces | 301  | Auto-resolved gates emit as answered informational    |
+| Authority           | 301  | The exchange is presentation, not a change to gate    |
+| What Does Not Apply | 329  | Boundaries of the operation                           |
 
 ## When To Emit
 
@@ -79,7 +79,7 @@ and an `intake` array.
 - `time` - the local time in `hh:mm:ss` followed by the timezone offset,
   for example `13:45:21 GMT+2`.
 
-`task` is omitted when no task is classified yet - enable mode has none.
+The `task` is omitted when no task is classified yet - enable mode has none.
 
 A key without a value is omitted - never emitted as an empty string, `null`, or a placeholder
 such as an unread clock, so an unclassified `task` or an unavailable `time` drops out.
@@ -115,7 +115,7 @@ The bypass options of a parameter gate, such as accepting every remaining defaul
 do not become `menu` entries - the `default` key and the returned document's "use defaults"
 semantics cover them.
 
-`Cancel` is a real menu entry, not a bypass - it emits at the last letter of every `choice`
+The `Cancel` is a real menu entry, not a bypass - it emits at the last letter of every `choice`
 and `selection` menu.
 
 Format parameters such as `encoding` and `line-endings` emit before `document-type` in the `intake`
@@ -142,7 +142,7 @@ the prompt pages - a non-final page ends with a `Next` continuation entry and as
 was selected - or splits by the group question in `process/document-workflow.md`.
 The emitted document still carries the full menu - paging is a prompt-side mechanism only.
 
-`document-type` emits before `section-plan`,
+The `document-type` emits before `section-plan`,
 and `section-selection` or `section-format` follow its answer -
 `plan-confirmation` always emits last.
 

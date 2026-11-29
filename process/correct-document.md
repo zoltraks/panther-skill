@@ -112,14 +112,14 @@ python3 <skill-root>/scripts/check-document.py <file> --width <convention> --lay
 Select the optional gates by target:
 
 - `--split` - packed-sentence findings feed the `formatting` class.
-- `--english` on `en` targets, `--polish` on `pl` targets - lint findings feed the `language`
+- The `--english` on `en` targets, `--polish` on `pl` targets - lint findings feed the `language`
   and `style` classes.
 - `--consistency` - reference and terminology findings feed the `consistency` class.
-- `--type <slug>` and `--language <code>` when the document type resolves - section findings feed
+- The `--type <slug>` and `--language <code>` when the document type resolves - section findings feed
   the `structure` class.
-- `--parity <source.md> --terms <glossary>` when a source resolved - the delta set feeds the
+- The `--parity <source.md> --terms <glossary>` when a source resolved - the delta set feeds the
   translation-quality layer.
-- `--payload-markdown` whenever the document embeds ` ```markdown ` blocks.
+- The `--payload-markdown` whenever the document embeds ` ```markdown ` blocks.
 
 Run `scripts/census-document.py` for the structural picture the audit procedure describes.
 
@@ -135,10 +135,10 @@ Run the checks of `process/translation-audit.md` internally - the audit's analys
 preserved because the deliverable here is the corrected document plus a proposal list,
 not an audit report:
 
-- `scripts/check-parity.py <source.md> <target.md>` with `--terms <glossary>` for every loaded
+- The `scripts/check-parity.py <source.md> <target.md>` with `--terms <glossary>` for every loaded
   glossary - the structure map, the inline-code diff, the untranslated-set verification,
   and the concordance hints.
-- `scripts/lint-polish.py` on `pl` targets,
+- The `scripts/lint-polish.py` tool on `pl` targets,
   with `--payload-markdown` when the document embeds ` ``` markdown ` blocks.
 - The Calque Traps tables of the loaded glossaries and the baseline's vocabulary table.
 
@@ -227,18 +227,18 @@ Re-run the battery on the corrected file with the same gates - every check that 
 class must pass or be reported:
 
 - `scripts/validate-document.py`, with `--payload-markdown` when the document embeds payloads.
-- `scripts/format-table.py --check` on every document that contains tables.
-- `scripts/lint-english.py` on `en` output and `scripts/lint-polish.py` on `pl` output - every
+- The `scripts/format-table.py --check` on every document that contains tables.
+- The `scripts/lint-english.py` tool on `en` output and `scripts/lint-polish.py` on `pl` output - every
   finding fixed or reported.
-- `scripts/reflow-prose.py --wrap --check --width N` or `--unwrap --check` per the
+- The `scripts/reflow-prose.py --wrap --check --width N` or `--unwrap --check` per the
   detected convention.
-- `scripts/check-sections.py` when the document type is known.
+- The `scripts/check-sections.py` tool when the document type is known.
 - `scripts/check-consistency.py` - the correction introduced no unresolved references.
-- `scripts/check-parity.py` re-run when the quality layer ran - the residual deltas
+- The `scripts/check-parity.py` tool re-run when the quality layer ran - the residual deltas
   are the proposed set.
-- `scripts/diff-content.py --baseline <snapshot>` verifies an unchanged token stream only when the
+- The `scripts/diff-content.py --baseline <snapshot>` verifies an unchanged token stream only when the
   request scoped the correction to formatting - language fixes change tokens by design.
-- `git diff --check` inside a repository.
+- The `git diff --check` inside a repository.
 
 A failing check is fixed or explicitly reported with a reason.
 

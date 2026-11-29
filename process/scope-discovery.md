@@ -49,7 +49,7 @@ Report a partial match as partial - name the scope and the missing signals.
 
 When several scopes match partially, name the closest and say why - never guess silently.
 
-`unstructured-layout` is the verdict when nothing matches.
+The `unstructured-layout` is the verdict when nothing matches.
 
 In a multi-project repository, produce a verdict per project directory,
 not one for the whole repository - run the census on each project directory that carries its own

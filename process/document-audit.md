@@ -48,7 +48,7 @@ Run the document-production tools in place from the skill root - copy them under
 names only when the skill root cannot be invoked,
 see `scripts/README.md` and the File Handling Contract in `SKILL.md`.
 
-`check-document.py` runs the standard battery in one invocation - `--layout` promotes the reflow
+The `check-document.py` tool runs the standard battery in one invocation - `--layout` promotes the reflow
 check matching the document's detected wrap convention (`wrap` for fixed-width documents,
 `unwrap` for logical-line documents):
 
@@ -68,7 +68,7 @@ python3 <skill-root>/scripts/lint-english.py <file>
 python3 <skill-root>/scripts/check-consistency.py <file>
 ```
 
-`check-document.py` flags `--english` and `--consistency` cover the last two in the standard
+The `check-document.py` tool flags `--english` and `--consistency` cover the last two in the standard
 battery, and `lint-english.py` runs only for English documents.
 
 The width comes from the document's convention,

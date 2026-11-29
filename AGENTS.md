@@ -9,7 +9,7 @@
 This repository is the Panther skill, an Agent Skills package for authoring and editing
 plain-text-readable Markdown documents in English, Polish, German, French, or Spanish.
 
-`SKILL.md` is the runtime router read by agents that use the skill.
+The `SKILL.md` file is the runtime router read by agents that use the skill.
 
 This file is the entry point for agents that modify the skill.
 

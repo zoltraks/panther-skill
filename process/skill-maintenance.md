@@ -106,7 +106,7 @@ Read these files completely before starting maintenance work:
 8. `AGENTS.md` - the agent-facing entry point summarizing the same contract.
 9. `scripts/README.md` - tool classes, commands, and limitations.
 
-`work/` is untracked scratch and is never part of the governing set.
+The `work/` is untracked scratch and is never part of the governing set.
 
 Later maintenance requests in the same session reuse this reading - re-read a file before editing it
 when time passed or it may have changed,
@@ -142,14 +142,14 @@ After the change, run the suite from `docs/MAINTENANCE.md`:
 - `scripts/validate-skill.py`, `scripts/check-references.py`, `scripts/check-contents.py`.
 - `scripts/format-table.py`, `scripts/align-comments.py`, `scripts/split-sentences.py`,
   `scripts/reflow-prose.py`, and `scripts/validate-document.py` on every touched file.
-- `evals/evals.json` stays in sync with behavior changes.
-- `git diff --check` before reporting.
+- The `evals/evals.json` file stays in sync with behavior changes.
+- The `git diff --check` before reporting.
 
 The gate is manual. Report every check that was skipped or failed.
 
 ## Relation To The Agent-Skill Scope
 
-`scopes/agent-skill.md` is the generic contract for document work inside any skill repository,
+The `scopes/agent-skill.md` file is the generic contract for document work inside any skill repository,
 loaded through document mode.
 
 This file is the Panther-specific intake procedure.

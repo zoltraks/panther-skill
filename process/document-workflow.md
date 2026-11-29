@@ -16,18 +16,18 @@ a reformatting, or a translation.
 
 | Section                    | Line | What it covers                                     |
 |----------------------------|------|----------------------------------------------------|
-| Intake                     | 32 | Task classification and mode routing               |
-| Parameter Resolution       | 76 | Defaults, acceptance gate, and parameter questions |
-| Question Surfaces          | 137 | Answer caps, guessed options, Cancel, ordering     |
-| Detection                  | 183 | Encoding, dialect, and convention detection        |
-| Scope Detection            | 237 | Project-layout signals and scope selection         |
-| Rule Selection             | 278 | Layered rule-file loading order                    |
+| Intake                     | 32   | Task classification and mode routing               |
+| Parameter Resolution       | 76   | Defaults, acceptance gate, and parameter questions |
+| Question Surfaces          | 137  | Answer caps, guessed options, Cancel, ordering     |
+| Detection                  | 183  | Encoding, dialect, and convention detection        |
+| Scope Detection            | 237  | Project-layout signals and scope selection         |
+| Rule Selection             | 278  | Layered rule-file loading order                    |
 | Section Plan               | 315  | Type-driven structure, selection, and format       |
 | Plan Confirmation          | 347  | The pre-execution proceed/adjust/cancel gate       |
 | Drafting And Editing       | 365  | Templates, minimal diff, and reformatting tools    |
 | Editing Governed Documents | 404  | Governed-set inventory and rename discipline       |
 | Validation                 | 432  | Mechanical checks before delivery                  |
-| Delivery                   | 466 | Confirmation gates and reporting                   |
+| Delivery                   | 466  | Confirmation gates and reporting                   |
 
 ## Intake
 
@@ -155,7 +155,7 @@ Free-text answers stay available through the host's own input path.
 
 They do not consume an option slot.
 
-`Cancel` stops the questioning and aborts the operation - write nothing, report the abort briefly,
+The `Cancel` stops the questioning and aborts the operation - write nothing, report the abort briefly,
 and wait for a new request.
 
 Ask format questions - encoding and line endings - before the document-type question.
@@ -353,9 +353,9 @@ the sections to create or insert, and every file the operation writes.
 
 The `plan-confirmation` choice offers `Proceed` (recommended), `Adjust`, and `Cancel`.
 
-`Adjust` returns to the relevant question or accepts a free-text change to the plan.
+The `Adjust` returns to the relevant question or accepts a free-text change to the plan.
 
-`Cancel` aborts the operation per `## Question Surfaces`.
+The `Cancel` aborts the operation per `## Question Surfaces`.
 
 The gate runs on every document task - create, edit, reformat, translate, derive, correct,
 and section adjustments.
@@ -386,7 +386,7 @@ shape, vocabulary, and terminology still follow the language rules.
 
 For a requested reformatting, prefer the dedicated tools over hand edits:
 
-`scripts/normalize-chars.py` maps typographic characters to ASCII,
+The `scripts/normalize-chars.py` tool maps typographic characters to ASCII,
 `scripts/split-sentences.py` separates packed sentences onto individual logical lines,
 `scripts/reflow-prose.py --wrap --width N` wraps prose and `--unwrap` joins wrapped continuations
 back into logical lines, `scripts/format-table.py` realigns tables,
@@ -396,7 +396,7 @@ Order mutating passes so content-changing fixes come first - character normaliza
 sentence splits, and language-lint corrections - and `format-table.py` runs last,
 because any later text edit inside a cell re-breaks the source alignment.
 
-`scripts/lint-polish.py` therefore belongs in the fix phase, not only in the final validation sweep.
+The `scripts/lint-polish.py` tool therefore belongs in the fix phase, not only in the final validation sweep.
 
 Pass `--payload-markdown` to the payload-aware tools only when the request covers embedded payload
 documents - payload content stays opaque otherwise.
@@ -433,23 +433,23 @@ It is not a failure.
 
 Before delivering, run the checks from `process/document-checklist.md`:
 
-- `scripts/check-document.py` runs the mechanical battery below in one invocation -
+- The `scripts/check-document.py` tool runs the mechanical battery below in one invocation -
   `python3 <skill-root>/scripts/check-document.py <file>` with `--layout`, `--polish`, `--type`,
   and `--baseline` selecting the optional gates - run the individual checks instead when
   only a subset applies.
 - Mechanical self-review of the written content.
-- `scripts/split-sentences.py --check` when the request covered packed sentences.
-- `scripts/format-table.py --check` on the file when it contains tables - its warnings on `||` row
+- The `scripts/split-sentences.py --check` when the request covered packed sentences.
+- The `scripts/format-table.py --check` on the file when it contains tables - its warnings on `||` row
   starts or fully empty columns are resolved, not ignored.
-- `scripts/align-comments.py --check` when the document contains plain-text
+- The `scripts/align-comments.py --check` when the document contains plain-text
   blocks with `#` comments.
-- `scripts/reflow-prose.py --wrap --check --width N` when the document follows a width convention,
+- The `scripts/reflow-prose.py --wrap --check --width N` when the document follows a width convention,
   `scripts/reflow-prose.py --unwrap --check` when it keeps logical lines.
-- `scripts/check-sections.py` on the file when the document type is known - a bare type slug
+- The `scripts/check-sections.py` tool on the file when the document type is known - a bare type slug
   resolves against `types/` - no missing required sections, warnings reported in delivery.
-- `scripts/validate-document.py` on the file,
+- The `scripts/validate-document.py` tool on the file,
   with `--payload-markdown` when the document embeds ` ``` markdown ` payload blocks.
-- `scripts/diff-content.py` after any formatting-only pass - the token stream must be identical to
+- The `scripts/diff-content.py` tool after any formatting-only pass - the token stream must be identical to
   the pre-edit baseline, and every merged-line warning must be reviewed.
 - A file outside version control has no `git show HEAD` baseline - snapshot it to a `.tmp.`
   copy before the first edit and pass it as `--baseline`.
@@ -459,7 +459,7 @@ Before delivering, run the checks from `process/document-checklist.md`:
 - Legitimate sentence joins and deliberate reflows produce expected merged-line warnings.
 - Verify the delivered file's encoding and line endings byte-level - a host write tool may emit CRLF
   on Windows where the contract requires LF - `scripts/detect-encoding.py` reports both.
-- `git diff --check` when working inside a repository.
+- The `git diff --check` when working inside a repository.
 
 A failing check must be fixed or explicitly reported to the user with a reason.
 

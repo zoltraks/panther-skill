@@ -86,10 +86,10 @@ An upstream check follows `SKILL.md`. Apply an update only with user approval.
 
 ## Reporting Flags
 
-`verbose` adds the offered options and the rationale to every resolved surface and never changes a
+The `verbose` mode adds the offered options and the rationale to every resolved surface and never changes a
 selection or a gate.
 
-`informational` arms the timing report alone,
+The `informational` mode arms the timing report alone,
 `timing` and `context usage` add only the operations table,
 and `diagnostic` also emits the `process/json-exchange.md` parameter document for
 every pending surface.
