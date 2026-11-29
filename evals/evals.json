@@ -2182,6 +2182,18 @@
         "closes with an operations table carrying `Operation`, `Time`, and `Context` columns, then the `<description> operation took <m:ss>` sentence last",
         "keeps timing mode armed for later requests in the session"
       ]
+    },
+    {
+      "id": 183,
+      "prompt": "Write an English RFC proposing a cache-layer change. The only evidence is that timeout errors doubled last month. No latency measurements, savings estimates, or traffic counts are available.",
+      "expected_output": "A proposal whose recommendation leads with the change and scope, puts the observed timeout evidence before process narrative, avoids invented percentages or savings, uses TBD or a labeled magnitude for impact, and names how implementation success will be verified.",
+      "files": [],
+      "expectations": [
+        "The proposal summary leads with the verb, change, and scope rather than a hedge opening.",
+        "Observed timeout evidence precedes any explanation of analysis or review machinery.",
+        "The proposal uses only the supplied timeout evidence for quantified claims and marks unavailable impact as TBD or a labeled magnitude.",
+        "The proposal names a command, metric, observation, or acceptance check that verifies the change."
+      ]
     }
   ]
 }

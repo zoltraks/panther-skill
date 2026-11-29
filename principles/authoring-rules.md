@@ -106,6 +106,10 @@ Such a statement appears only when the request explicitly requires it, or when t
 
 Never invent content to fill a gap.
 
+Use observed values when stating savings, percentages, measurements, or other impact claims.
+
+When the evidence supports a magnitude but not a number, use a labeled magnitude such as `low`, `medium`, or `high`, or mark the value `TBD` instead of inventing precision.
+
 When required information is missing, mark it explicitly:
 
 - `NOT SPECIFIED` - the request is silent on this point.

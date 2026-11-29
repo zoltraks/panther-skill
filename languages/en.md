@@ -18,28 +18,29 @@ The rules described below apply to this document itself as well.
 
 ## Contents
 
-| Section                  | Line | What it covers                      |
-|--------------------------|------|-------------------------------------|
-| Document Structure       | 44   | Titles, purpose blocks, and layout  |
-| Headings                 | 62   | Capitalization and qualifiers       |
-| Section Numbering        | 94   | Numbered section policy             |
-| Table of Contents        | 106  | When to add a contents section      |
-| Paragraphs and Sentences | 120  | Sentence structure                  |
-| Line Wrapping            | 140  | Logical lines and hard breaks       |
-| Lists                    | 192  | Bullets, numbering, and spacing     |
-| Blank Lines and Spacing  | 206  | Whitespace rules                    |
-| Code Blocks              | 222  | Fences, tags, and inline code       |
-| Inline Formatting        | 238  | Quotes, bold, and italics           |
-| Spaced Hyphens           | 264  | Asides, never joins clauses         |
-| Semicolons               | 290  | Semicolon prohibition in prose      |
-| Special Characters       | 321  | Box-drawing and emoji               |
-| English Vocabulary       | 321  | Preferred terms and calques         |
-| Dialect Consistency      | 321  | One spelling dialect per document   |
-| Tables                   | 372  | Source-width alignment rules        |
-| File Names               | 550  | Naming new documentation files      |
-| Example                  | 560  | Correct and incorrect sample        |
-| File Maintenance         | 560  | Encoding and line-ending preserving |
-| Activation Phrases       | 560  | English trigger phrases by intent   |
+| Section                    | Line | What it covers                      |
+|----------------------------|------|-------------------------------------|
+| Document Structure         | 45   | Titles, purpose blocks, and layout  |
+| Headings                   | 63   | Capitalization and qualifiers       |
+| Section Numbering          | 95   | Numbered section policy             |
+| Table of Contents          | 107  | When to add a contents section      |
+| Paragraphs and Sentences   | 121  | Sentence structure                  |
+| Line Wrapping              | 141  | Logical lines and hard breaks       |
+| Lists                      | 167  | Bullets, numbering, and spacing     |
+| Blank Lines and Spacing    | 193  | Whitespace rules                    |
+| Code Blocks                | 207  | Fences, tags, and inline code       |
+| Inline Formatting          | 223  | Quotes, bold, and italics           |
+| Spaced Hyphens             | 239  | Asides, never joins clauses         |
+| Semicolons                 | 265  | Semicolon prohibition in prose      |
+| Special Characters         | 291  | Box-drawing and emoji               |
+| English Vocabulary         | 299  | Preferred terms and calques         |
+| Actionable Recommendations | 330  | Action, evidence, and verification  |
+| Dialect Consistency        | 344  | One spelling dialect per document   |
+| Tables                     | 395  | Source-width alignment rules        |
+| File Names                 | 527  | Naming new documentation files      |
+| Example                    | 539  | Correct and incorrect sample        |
+| File Maintenance           | 573  | Encoding and line-ending preserving |
+| Activation Phrases         | 583  | English trigger phrases by intent   |
 
 ## Document Structure
 
@@ -301,22 +302,44 @@ Write correct English and avoid accidental calques from other languages.
 
 Prefer plain, established terms over corporate jargon or ad-hoc coinages.
 
-| Instead of            | Use     |
-|-----------------------|---------|
-| utilize               | use     |
-| leverage (as a verb)  | use     |
-| in order to           | to      |
-| due to the fact that  | because |
-| at this point in time | now     |
-| prior to              | before  |
-| in the event that     | if      |
-| perform an update     | update  |
+| Instead of               | Use          |
+|--------------------------|--------------|
+| utilize                  | use          |
+| leverage (as a verb)     | use          |
+| make use of              | use          |
+| in order to              | to           |
+| due to the fact that     | because      |
+| at this point in time    | now          |
+| prior to                 | before       |
+| in the event that        | if           |
+| a number of              | some or many |
+| perform an update        | update       |
+| conduct a review         | review       |
+| perform a review         | review       |
+| make a decision          | decide       |
+| make a recommendation    | recommend    |
+| provide a recommendation | recommend    |
+| take action              | act          |
 
 Keep established proper nouns, product names, and architecture element names in their original form, for example Microsoft Fabric, Lakehouse, Warehouse, Power BI, workspace.
 
 Write technical names taken from a source system exactly as they appear in that system.
 
 In example headings, use English section names such as "Example Content", "Correct", and "Incorrect".
+
+## Actionable Recommendations
+
+Write a recommendation or proposed fix as an action the reader can take: lead with a verb, name the change, and state its scope, as in `Add a rollback step to the release procedure`.
+
+Put evidence before process language: name the `file:line` reference, metric, observation, or source before describing how the analysis was produced.
+
+When the document type calls for action, pair every recommendation or fix with the command, measurement, observation, or acceptance check that confirms it.
+
+Use reader-facing wording for internal process names, tool labels, and scoring jargon unless those terms are the document's subject.
+
+Prefer direct wording: delete filler such as `simply` and marketing praise such as `seamless`.
+
+Open with the action rather than a hedge such as `Consider`, and use the direct verb rather than a vague nominalization such as `perform an update`.
 
 ## Dialect Consistency
 

@@ -67,6 +67,7 @@ Do not modify them substantially afterward, record follow-up work in a `decision
 - Keep the Decision section `NOT SPECIFIED` until resolution - a proposal without a decision section is still valid while in review.
 - Alternatives must state the rejection reason in one sentence, put the detailed comparison in the alternative's own subsection.
 - Write the Summary last and place it first, a reader who cannot compress the proposal into one paragraph signals the scope is too wide.
+- For English documents, apply the Actionable Recommendations section of `languages/en.md` to the Summary, Background and Context, and Proposal.
 - File naming follows the language baseline or the scope's convention, `docs/rfcs/` or `docs/proposals/` are conventional placement directories when the project defines one.
 
 ## Section Names

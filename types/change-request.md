@@ -46,6 +46,7 @@ The canonical skeleton, adjusted to the request:
 - One change per request. Split combined requests into separate documents linked by ID.
 - The state moves through `submitted`, `approved`, `rejected`, `deferred` - record the state in Document Information, never rewrite a decided request's description.
 - Mark unknown fields `TBD` or `NOT SPECIFIED` - never invent impact figures.
+- For English documents, apply the Actionable Recommendations section of `languages/en.md` to the Summary, Description, Justification, and Impact.
 - The approval block is filled by the approver - write `Pending` until the decision lands.
 - Placement - conventionally `docs/change-requests/` or the register directory the project declares.
 

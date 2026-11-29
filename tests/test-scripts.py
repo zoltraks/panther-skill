@@ -546,12 +546,14 @@ def english_consistency_regressions() -> int:
         # Errors gate: doubled word plus a banned vocabulary form.
         dirty = tmp / "dirty.md"
         dirty.write_text(
-            "# T\n\nThe the plan must utilize in order to finish.\n",
+            "# T\n\nThe the plan must utilize in order to finish.\n\n"
+            "The team must make a decision today.\n",
             encoding="utf-8")
         result = run_case("lint-english.py", [str(dirty)])
         if (result is None or result.returncode != 1
                 or "doubled word" not in result.stdout
-                or "in order to" not in result.stdout):
+                or "in order to" not in result.stdout
+                or "make a decision" not in result.stdout):
             print(f"FAIL {label} - errors did not gate")
             failures += 1
 
