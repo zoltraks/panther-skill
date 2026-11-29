@@ -2,8 +2,7 @@
 
 ## Purpose
 
-> **Scope:** Conventions for `CHANGELOG.md` files - version-grouped records of what changed
-> in a project and why
+> **Scope:** Conventions for `CHANGELOG.md` files - version-grouped records of what changed in a project and why
 
 > **Key items:** version sections, newest first, change categories, user-facing language
 
@@ -11,8 +10,7 @@ A changelog tells a reader what changed between versions.
 
 It is written for the user of the project, not for the developer who made the change.
 
-Typical shape: one section per released version, newest first,
-with a summary sentence and change-kind bullets.
+Typical shape: one section per released version, newest first, with a summary sentence and change-kind bullets.
 
 ## When To Use
 
@@ -39,17 +37,14 @@ A type-conventional name that overrides the lowercase naming rule.
 3. A one-sentence summary under each version heading.
 4. Bullet items grouped by change kind: added, improved, fixed, removed.
 
-Write bullets that describe the effect for the user,
-name the feature and say what changed and why it matters.
+Write bullets that describe the effect for the user, name the feature and say what changed and why it matters.
 
 ## Deltas From The Language Baseline
 
 - Keep each entry to one sentence where possible.
 - Bold the feature or component name at the start of the bullet when the existing file does so.
-- Keep versions in newest-first order and never edit a released version section except to fix an
-  error, add new sections at the top.
-- The version numbering scheme belongs to the project - read `VERSIONING.md` or the project
-  guidelines before inventing a version number, and ask when the scheme is unclear.
+- Keep versions in newest-first order and never edit a released version section except to fix an error, add new sections at the top.
+- The version numbering scheme belongs to the project - read `VERSIONING.md` or the project guidelines before inventing a version number, and ask when the scheme is unclear.
 
 ## Section Names
 

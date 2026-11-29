@@ -8,14 +8,11 @@ native-name: français
 
 ## Objet
 
-Ce document définit le style du texte et les règles de formatage des documents Markdown
-rédigés en français.
+Ce document définit le style du texte et les règles de formatage des documents Markdown rédigés en français.
 
-Il s'applique à toute la documentation de projet, y compris les directives, les normes,
-les modèles, les notes et les documents de référence.
+Il s'applique à toute la documentation de projet, y compris les directives, les normes, les modèles, les notes et les documents de référence.
 
-Il s'adresse aux outils de génération de contenu et aux agents IA, tout en restant
-lisible par des humains.
+Il s'adresse aux outils de génération de contenu et aux agents IA, tout en restant lisible par des humains.
 
 Les règles décrites ci-dessous s'appliquent également à ce document lui-même.
 
@@ -23,27 +20,27 @@ Les règles décrites ci-dessous s'appliquent également à ce document lui-mêm
 
 | Section                               | Ligne | Contenu                                             |
 |---------------------------------------|-------|-----------------------------------------------------|
-| Structure du document                 | 48    | Titre, objet et plan du document                    |
-| Titres                                | 67    | Casse et qualificatifs                              |
-| Numérotation des sections             | 101   | Règles de numérotation des sections                 |
-| Règles du sommaire                    | 117   | Quand insérer un sommaire                           |
+| Structure du document                 | 45    | Titre, objet et plan du document                    |
+| Titres                                | 63    | Casse et qualificatifs                              |
+| Numérotation des sections             | 95    | Règles de numérotation des sections                 |
+| Règles du sommaire                    | 121   | Quand insérer un sommaire                           |
 | Paragraphes et phrases                | 135   | Construction des phrases et des paragraphes         |
-| Retour à la ligne                     | 150   | Lignes logiques et sauts de ligne forcés            |
-| Listes                                | 184   | Puces, numérotation et espacements                  |
-| Lignes vides et espacements           | 210   | Règles d'espacement                                 |
-| Blocs de code                         | 224   | Délimiteurs, marqueurs de langage et code en ligne  |
-| Mise en forme en ligne                | 242   | Guillemets, gras et italique                        |
-| Points-virgules                       | 266   | Interdiction du point-virgule dans le texte         |
-| Caractères spéciaux                   | 292   | Caractères de cadres et emoji                       |
-| Vocabulaire français                  | 301   | Termes préférés et calques                          |
-| Noms de sections par type de document | 336   | Noms de sections et éléments des types              |
-| Particularités typographiques         | 684   | Numérotation des chapitres et pseudo-titres         |
-| Tableaux                              | 704   | Alignement selon le texte source                    |
-| Noms de fichiers                      | 845   | Nommage des nouveaux fichiers de documentation      |
-| Exemple                               | 860   | Exemple correct et exemple incorrect                |
-| Maintenance des fichiers              | 894   | Encodage et fins de ligne                           |
-| Question de mise à jour               | 906   | Formulation française de la question de mise à jour |
-| Phrases d'activation                  | 914   | Phrases françaises et équivalents anglais           |
+| Retour à la ligne                     | 159   | Lignes logiques et sauts de ligne forcés            |
+| Listes                                | 181   | Puces, numérotation et espacements                  |
+| Lignes vides et espacements           | 209   | Règles d'espacement                                 |
+| Blocs de code                         | 229   | Délimiteurs, marqueurs de langage et code en ligne  |
+| Mise en forme en ligne                | 229   | Guillemets, gras et italique                        |
+| Points-virgules                       | 263   | Interdiction du point-virgule dans le texte         |
+| Caractères spéciaux                   | 293   | Caractères de cadres et emoji                       |
+| Vocabulaire français                  | 293   | Termes préférés et calques                          |
+| Noms de sections par type de document | 293   | Noms de sections et éléments des types              |
+| Particularités typographiques         | 657   | Numérotation des chapitres et pseudo-titres         |
+| Tableaux                              | 657   | Alignement selon le texte source                    |
+| Noms de fichiers                      | 837   | Nommage des nouveaux fichiers de documentation      |
+| Exemple                               | 837   | Exemple correct et exemple incorrect                |
+| Maintenance des fichiers              | 837   | Encodage et fins de ligne                           |
+| Question de mise à jour               | 837   | Formulation française de la question de mise à jour |
+| Phrases d'activation                  | 837   | Phrases françaises et équivalents anglais           |
 
 ## Structure du document
 
@@ -57,8 +54,7 @@ Les sections **Informations du document**et**Historique des versions** sont opti
 
 N'ajoutez pas ces sections à un document existant.
 
-Ne les insérez pas non plus dans un nouveau document,
-sauf si la commande de création l'exige explicitement.
+Ne les insérez pas non plus dans un nouveau document, sauf si la commande de création l'exige explicitement.
 
 Si le document les contient déjà, mettez-les à jour à chaque modification de contenu.
 
@@ -66,13 +62,11 @@ N'utilisez pas de titres de niveau H4 ou plus profond.
 
 ## Titres
 
-Écrivez les noms de sections et de sous-sections avec une majuscule en tête et suivez pour
-les autres mots la casse française normale.
+Écrivez les noms de sections et de sous-sections avec une majuscule en tête et suivez pour les autres mots la casse française normale.
 
 N'appliquez pas la casse de titre anglaise, qui met une majuscule à chaque mot.
 
-Les noms propres, les sigles et les noms de technologies gardent leur orthographe,
-par exemple "Formatage XML", "Intégration avec Microsoft Fabric", "Couche gold dans le Lakehouse".
+Les noms propres, les sigles et les noms de technologies gardent leur orthographe, par exemple "Formatage XML", "Intégration avec Microsoft Fabric", "Couche gold dans le Lakehouse".
 
 Gardez les noms de sections courts.
 
@@ -102,33 +96,25 @@ Ne terminez pas un titre par un signe de ponctuation.
 
 Ne numérotez pas les sections par défaut.
 
-L'absence de numérotation simplifie la réorganisation d'un document,
-parce que le déplacement d'une section n'exige pas de renuméroter les autres.
+L'absence de numérotation simplifie la réorganisation d'un document, parce que le déplacement d'une section n'exige pas de renuméroter les autres.
 
-Si le document édité contient déjà une numérotation des sections,
-conservez-la et respectez l'ordre correct des numéros.
+Si le document édité contient déjà une numérotation des sections, conservez-la et respectez l'ordre correct des numéros.
 
-Après l'ajout, la suppression ou le déplacement d'une section, renumérotez les sections
-de façon que les numéros restent continus et suivent l'ordre du document.
+Après l'ajout, la suppression ou le déplacement d'une section, renumérotez les sections de façon que les numéros restent continus et suivent l'ordre du document.
 
-Le numéro d'une sous-section reprend le numéro de la section parente,
-par exemple `3.1.` sous la section `3.`.
+Le numéro d'une sous-section reprend le numéro de la section parente, par exemple `3.1.` sous la section `3.`.
 
 ## Règles du sommaire
 
 N'ajoutez pas de sommaire par défaut.
 
-N'insérez un sommaire que sur demande et seulement
-si les sections du document sont numérotées.
+N'insérez un sommaire que sur demande et seulement si les sections du document sont numérotées.
 
-Un fichier de référence de plus de 300 lignes peut contenir un sommaire même sans
-numérotation des sections.
+Un fichier de référence de plus de 300 lignes peut contenir un sommaire même sans numérotation des sections.
 
-Placez-le au début du document, immédiatement après la section optionnelle
-Informations du document et la section optionnelle Historique des versions.
+Placez-le au début du document, immédiatement après la section optionnelle Informations du document et la section optionnelle Historique des versions.
 
-Si ces sections sont absentes, le sommaire est la première section
-après le titre H1.
+Si ces sections sont absentes, le sommaire est la première section après le titre H1.
 
 Mettez à jour le sommaire après chaque changement de la structure du document.
 
@@ -138,8 +124,7 @@ Mettez à jour le sommaire après chaque changement de la structure du document.
 
 Pour les descriptions techniques, utilisez une phrase par paragraphe.
 
-Cette disposition reste lisible dans les éditeurs de texte, dans le terminal et dans
-les diffs de versions.
+Cette disposition reste lisible dans les éditeurs de texte, dans le terminal et dans les diffs de versions.
 
 Séparez chaque phrase par une ligne vide.
 
@@ -153,33 +138,23 @@ Ne coupez pas le texte à une largeur de colonne fixe.
 
 Chaque phrase occupe une ligne logique.
 
-Une phrase peut être longue quand la pensée est longue,
-l'éditeur ou le navigateur coupe le texte à l'affichage.
+Une phrase peut être longue quand la pensée est longue, l'éditeur ou le navigateur coupe le texte à l'affichage.
 
-N'insérez un saut de ligne forcé que lorsque le contenu source l'exige,
-par exemple dans un bloc de code ou un diagramme.
+N'insérez un saut de ligne forcé que lorsque le contenu source l'exige, par exemple dans un bloc de code ou un diagramme.
 
 Pour un document existant, sa propre convention de coupure l'emporte sur cette règle.
 
-Détectez si le document coupe la prose à une largeur fixe ou s'il garde des lignes
-logiques, conservez cette convention et ne la changez que lorsque la commande la couvre.
+Détectez si le document coupe la prose à une largeur fixe ou s'il garde des lignes logiques, conservez cette convention et ne la changez que lorsque la commande la couvre.
 
-Les règles du dépôt, comme un `STYLE.md` exigeant des lignes d'au plus 100 caractères,
-fixent la convention pour les nouveaux fichiers et tranchent les cas ambigus.
+Les règles du dépôt, comme un `STYLE.md` exigeant des lignes d'au plus 100 caractères, fixent la convention pour les nouveaux fichiers et tranchent les cas ambigus.
 
-Utilisez `scripts/reflow-prose.py --wrap --width N` pour appliquer une largeur fixe
-et `scripts/reflow-prose.py --unwrap` pour réunir les lignes coupées en lignes logiques.
+Utilisez `scripts/reflow-prose.py --wrap --width N` pour appliquer une largeur fixe et `scripts/reflow-prose.py --unwrap` pour réunir les lignes coupées en lignes logiques.
 
-Le mode wrap ne fait que couper les lignes, le mode unwrap ne fait que les réunir,
-et tous deux laissent intactes les tables, les blocs de code et les blocs de code indentés.
+Le mode wrap ne fait que couper les lignes, le mode unwrap ne fait que les réunir, et tous deux laissent intactes les tables, les blocs de code et les blocs de code indentés.
 
-La mise en page d'un document produit suit `conventions/prose-layout.md` - cette base
-décrit la convention `separated`, et les paramètres d'accueil `line-wrapping`,
-`sentence-spacing` et `wrap-width` peuvent choisir `flowing`,
-`bounded` ou `justified` à la création.
+La mise en page d'un document produit suit `conventions/prose-layout.md` - cette base décrit la convention `separated`, et les paramètres d'accueil `line-wrapping`, `sentence-spacing` et `wrap-width` peuvent choisir `flowing`, `bounded` ou `justified` à la création.
 
-La détection de la mise en page d'un document existant suit `conventions/prose-layout.md`
-et ne présume jamais d'une convention par défaut.
+La détection de la mise en page d'un document existant suit `conventions/prose-layout.md` et ne présume jamais d'une convention par défaut.
 
 ## Listes
 
@@ -187,12 +162,9 @@ Utilisez le tiret (`-`) pour les items à puces.
 
 Ne numérotez pas les items de liste par défaut.
 
-Utilisez une numérotation pour des étapes exécutées en séquence,
-quand le document édité l'emploie déjà dans la liste concernée ou quand la commande
-de modification l'exige explicitement.
+Utilisez une numérotation pour des étapes exécutées en séquence, quand le document édité l'emploie déjà dans la liste concernée ou quand la commande de modification l'exige explicitement.
 
-Si la liste est numérotée, gardez les numéros continus après l'ajout ou la suppression
-d'items.
+Si la liste est numérotée, gardez les numéros continus après l'ajout ou la suppression d'items.
 
 Insérez une ligne vide avant la liste et une ligne vide après.
 
@@ -204,8 +176,7 @@ Insérez une ligne vide entre un item parent et sa sous-liste.
 
 Indentez la sous-liste au niveau de l'item parent.
 
-Écrivez les listes de tâches sous la forme `- [ ]` pour un item ouvert et `- [x]` pour
-un item terminé.
+Écrivez les listes de tâches sous la forme `- [ ]` pour un item ouvert et `- [x]` pour un item terminé.
 
 ## Lignes vides et espacements
 
@@ -225,37 +196,29 @@ Ne laissez pas d'espaces en fin de ligne.
 
 Délimitez chaque bloc de code par trois backticks.
 
-N'indiquez le marqueur de langage que lorsque le bloc contient du code dans un langage
-de programmation, de balisage ou de données.
+N'indiquez le marqueur de langage que lorsque le bloc contient du code dans un langage de programmation, de balisage ou de données.
 
-Les blocs de texte brut, de prompts, de sorties console ou stdout, d'arborescences de
-répertoires, de diagrammes ou de tables restent sans marqueur - `text` et `txt` comptent
-aussi comme marqueurs, et un document qui les emploie de façon cohérente garde sa convention.
+Les blocs de texte brut, de prompts, de sorties console ou stdout, d'arborescences de répertoires, de diagrammes ou de tables restent sans marqueur - `text` et `txt` comptent aussi comme marqueurs, et un document qui les emploie de façon cohérente garde sa convention.
 
 Ne laissez pas de ligne vide en première ou en dernière position à l'intérieur du bloc.
 
 Gardez les blocs de code concis et liés au sujet décrit.
 
-Écrivez les noms de fichiers et de répertoires, les commandes, les noms de colonnes et
-les valeurs en code en ligne, par exemple `docs/directives`, `SELECT`, `Fact_Sales`.
+Écrivez les noms de fichiers et de répertoires, les commandes, les noms de colonnes et les valeurs en code en ligne, par exemple `docs/directives`, `SELECT`, `Fact_Sales`.
 
 ## Mise en forme en ligne
 
 Pour le texte normal, utilisez les caractères de base sans variantes typographiques.
 
-Utilisez le guillemet double ASCII droit (`"`)
-au lieu des variantes typographiques comme les guillemets français.
+Utilisez le guillemet double ASCII droit (`"`) au lieu des variantes typographiques comme les guillemets français.
 
 Utilisez l'apostrophe ASCII droite (`'`) au lieu de l'apostrophe typographique.
 
-La typographie française place une espace devant les signes de ponctuation doubles
-(`;`, `?`, `!`, `:`) et à l'intérieur des guillemets.
+La typographie française place une espace devant les signes de ponctuation doubles (`;`, `?`, `!`, `:`) et à l'intérieur des guillemets.
 
-Dans la source Markdown, utilisez une espace ordinaire et jamais une espace insécable
-ou fine insécable, car ces caractères restent invisibles dans un éditeur de texte brut.
+Dans la source Markdown, utilisez une espace ordinaire et jamais une espace insécable ou fine insécable, car ces caractères restent invisibles dans un éditeur de texte brut.
 
-Si le document édité suit de façon cohérente une autre convention,
-conservez la convention de ce document.
+Si le document édité suit de façon cohérente une autre convention, conservez la convention de ce document.
 
 Écrivez les définitions de termes en gras sous la forme **Terme** : définition.
 
@@ -291,8 +254,7 @@ Le nom porte le sens ; le commentaire porte la justification.
 
 ## Caractères spéciaux
 
-Les caractères de dessin de cadres sont autorisés dans les blocs de code, les diagrammes
-et les schémas.
+Les caractères de dessin de cadres sont autorisés dans les blocs de code, les diagrammes et les schémas.
 
 Ne remplacez pas les caractères de cadres par `+`, `-` ou d'autres approximations ASCII.
 
@@ -302,8 +264,7 @@ N'utilisez pas d'emoji sauf si c'est explicitement demandé.
 
 Écrivez un français correct et évitez les calques aléatoires de l'anglais.
 
-N'accolez pas de terminaisons françaises à des mots anglais
-quand un équivalent français naturel existe.
+N'accolez pas de terminaisons françaises à des mots anglais quand un équivalent français naturel existe.
 
 | Au lieu de       | Utilisez                |
 |------------------|-------------------------|
@@ -321,17 +282,13 @@ quand un équivalent français naturel existe.
 | le deadline      | la date limite          |
 | scheduler        | planifier               |
 
-Les noms propres établis, les noms de produits et les termes d'architecture gardent leur
-forme d'origine, par exemple Microsoft Fabric, Lakehouse, Warehouse, Power BI, Workspace.
+Les noms propres établis, les noms de produits et les termes d'architecture gardent leur forme d'origine, par exemple Microsoft Fabric, Lakehouse, Warehouse, Power BI, Workspace.
 
-Les termes techniques établis comme emprunts restent également inchangés, par exemple
-commit, pull request, merge, branch, repository, pipeline, cache, backend, frontend,
-framework et endpoint.
+Les termes techniques établis comme emprunts restent également inchangés, par exemple commit, pull request, merge, branch, repository, pipeline, cache, backend, frontend, framework et endpoint.
 
 Écrivez les noms techniques issus du système source exactement comme ils y apparaissent.
 
-Dans les titres d'exemples, utilisez les noms de sections français,
-par exemple "Contenu d'exemple", "Correct" et "Incorrect".
+Dans les titres d'exemples, utilisez les noms de sections français, par exemple "Contenu d'exemple", "Correct" et "Incorrect".
 
 ## Noms de sections par type de document
 
@@ -666,8 +623,7 @@ Choisissez le nom de section français selon le type de document dans la table s
 
 ### Éléments propres aux types
 
-Certains types de document fixent aussi des titres, des schémas de titres et des clés
-de champs français.
+Certains types de document fixent aussi des titres, des schémas de titres et des clés de champs français.
 
 | Type de document         | Élément                                  | Forme française                                        |
 |--------------------------|------------------------------------------|--------------------------------------------------------|
@@ -683,14 +639,11 @@ de champs français.
 
 ## Particularités typographiques
 
-Les documents formels français numérotent souvent les chapitres et les sous-chapitres,
-par exemple `# 1 Mentions générales` et `## 1.1 Objet`.
+Les documents formels français numérotent souvent les chapitres et les sous-chapitres, par exemple `# 1 Mentions générales` et `## 1.1 Objet`.
 
-Ils peuvent aussi employer des pseudo-titres en gras comme `**Note**`,
-`**Important**` ou `**Description :**` à la place de titres de sections.
+Ils peuvent aussi employer des pseudo-titres en gras comme `**Note**`, `**Important**` ou `**Description :**` à la place de titres de sections.
 
-Une table de métadonnées à en-tête vide peut remplacer le commentaire de version dans
-la convention française du document de projet.
+Une table de métadonnées à en-tête vide peut remplacer le commentaire de version dans la convention française du document de projet.
 
 ```markdown
 |               |                          |
@@ -703,34 +656,27 @@ Preservez ces traits lors de l'édition selon `conventions/markdown-dialects.md`
 
 ## Tableaux
 
-Les tables doivent rester lisibles dans la vue texte avant qu'un lecteur Markdown
-ne les traite.
+Les tables doivent rester lisibles dans la vue texte avant qu'un lecteur Markdown ne les traite.
 
-L'alignement des colonnes et le remplissage régulier des cellules sont le but
-principal du formatage.
+L'alignement des colonnes et le remplissage régulier des cellules sont le but principal du formatage.
 
 ### Délimiteurs
 
 Séparez les colonnes par la barre verticale (`|`).
 
-Mettez une espace après la barre qui ouvre une cellule et une espace avant la barre
-qui la ferme.
+Mettez une espace après la barre qui ouvre une cellule et une espace avant la barre qui la ferme.
 
 N'ajoutez pas d'autres espaces autour des barres au-delà de celle qui est requise.
 
-Commencez chaque ligne - en-tête, ligne de séparation et ligne de données - par une
-seule barre verticale.
+Commencez chaque ligne - en-tête, ligne de séparation et ligne de données - par une seule barre verticale.
 
 Une double barre en tête de ligne (`||`) est interprétée comme une première cellule vide.
 
-L'outil de formatage la transforme alors en colonne vide supplémentaire,
-ce qui endommage la structure de la table sans se limiter à la décaler.
+L'outil de formatage la transforme alors en colonne vide supplémentaire, ce qui endommage la structure de la table sans se limiter à la décaler.
 
-Écrivez une première cellule volontairement vide sous la forme `| |` et seulement
-quand la table en a réellement besoin.
+Écrivez une première cellule volontairement vide sous la forme `| |` et seulement quand la table en a réellement besoin.
 
-Une cellule vide n'est permise que dans une colonne que la ligne de séparation déclare -
-sa cellule de séparation doit contenir au moins un tiret.
+Une cellule vide n'est permise que dans une colonne que la ligne de séparation déclare - sa cellule de séparation doit contenir au moins un tiret.
 
 Une colonne vide dans chaque ligne, en-tête compris, n'est jamais permise - retirez-la.
 
@@ -740,15 +686,13 @@ Placez la ligne de séparation immédiatement après l'en-tête.
 
 La ligne de séparation ne contient que des tirets et des barres verticales.
 
-Chaque cellule de la ligne de séparation contient au moins un tiret - une cellule
-d'espaces ne déclare pas la colonne.
+Chaque cellule de la ligne de séparation contient au moins un tiret - une cellule d'espaces ne déclare pas la colonne.
 
 Les tirets rejoignent les barres verticales sans espace.
 
 La largeur d'un séparateur de colonne égale la largeur de la colonne plus deux tirets.
 
-Les deux tirets supplémentaires représentent l'espace avant la valeur de la cellule et
-l'espace après.
+Les deux tirets supplémentaires représentent l'espace avant la valeur de la cellule et l'espace après.
 
 La largeur minimale d'une colonne est de trois caractères.
 
@@ -766,47 +710,36 @@ Utilisez l'alignement à gauche dans toutes les cellules.
 
 ### Largeur des colonnes
 
-La largeur d'une colonne est le plus grand nombre de caractères parmi toutes les
-cellules de cette colonne, en-tête compris.
+La largeur d'une colonne est le plus grand nombre de caractères parmi toutes les cellules de cette colonne, en-tête compris.
 
-Mesurez la largeur comme la longueur du **texte source** de la cellule,
-non du texte affiché.
+Mesurez la largeur comme la longueur du **texte source** de la cellule, non du texte affiché.
 
 C'est la règle la plus importante du formatage des tables.
 
-Comptez chaque caractère présent dans la source Markdown, y compris tous les caractères
-de formatage.
+Comptez chaque caractère présent dans la source Markdown, y compris tous les caractères de formatage.
 
 Ne retirez, n'interprétez et ne regroupez aucun caractère avant de mesurer.
 
-Le lecteur Markdown masque les backticks et les astérisques,
-ces caractères sont pourtant présents dans la source et doivent être comptés.
+Le lecteur Markdown masque les backticks et les astérisques, ces caractères sont pourtant présents dans la source et doivent être comptés.
 
-Les éléments suivants font partie du contenu de la cellule et entrent dans la mesure
-de la largeur.
+Les éléments suivants font partie du contenu de la cellule et entrent dans la mesure de la largeur.
 
 - Les backticks du code en ligne, par exemple la cellule `` `nom.valeur` `` a 12 caractères, pas 10.
-- Les doubles backticks autour de valeurs comme des codes et des nombres,
-  par exemple la cellule `` `` 00 `` `` a 6 caractères, pas 2.
+- Les doubles backticks autour de valeurs comme des codes et des nombres, par exemple la cellule `` `` 00 `` `` a 6 caractères, pas 2.
 - Les astérisques de l'italique, par exemple la cellule `*italique*` a 10 caractères, pas 8.
 - Les doubles astérisques du gras, par exemple la cellule `**gras**` a 8 caractères, pas 4.
 - Les underscores du formatage, par exemple la cellule `_texte_` a 7 caractères, pas 5.
 - Les espaces, la ponctuation et tous les autres caractères visibles dans la source.
 
-Les lettres accentuées et le ç comptent chacun pour un caractère,
-par exemple le mot `Fréquence` a 9 caractères.
+Les lettres accentuées et le ç comptent chacun pour un caractère, par exemple le mot `Fréquence` a 9 caractères.
 
-Écrivez les lettres accentuées sous forme composée, comme un seul caractère Unicode,
-pour que la mesure de la largeur corresponde au nombre de caractères visibles.
+Écrivez les lettres accentuées sous forme composée, comme un seul caractère Unicode, pour que la mesure de la largeur corresponde au nombre de caractères visibles.
 
-L'erreur de formatage la plus fréquente consiste à mesurer la largeur du texte affiché
-au lieu de celle du texte source.
+L'erreur de formatage la plus fréquente consiste à mesurer la largeur du texte affiché au lieu de celle du texte source.
 
-La cellule `` ` api/configuration ` `` a 21 caractères dans la source,
-le lecteur n'en affiche pourtant que 19.
+La cellule `` ` api/configuration ` `` a 21 caractères dans la source, le lecteur n'en affiche pourtant que 19.
 
-L'emploi de 19 au lieu de 21 produit une colonne trop étroite et des barres verticales
-décalées dans la vue texte.
+L'emploi de 19 au lieu de 21 produit une colonne trop étroite et des barres verticales décalées dans la vue texte.
 
 ### Compactage
 
@@ -814,11 +747,9 @@ Compactez la table après le calcul des largeurs de colonnes.
 
 Retirez le remplissage qui dépasse la cellule la plus large de chaque colonne.
 
-Recalculez après le compactage la ligne de séparation et le remplissage de toutes
-les cellules.
+Recalculez après le compactage la ligne de séparation et le remplissage de toutes les cellules.
 
-Une table compactée a les plus petites largeurs de colonnes qui suffisent à l'affichage
-correct de toutes les cellules.
+Une table compactée a les plus petites largeurs de colonnes qui suffisent à l'affichage correct de toutes les cellules.
 
 La version compactée est la version correcte.
 
@@ -826,8 +757,7 @@ La version compactée est la version correcte.
 
 Évitez les cellules multilignes.
 
-Si une cellule doit être coupée,
-appliquez les mêmes règles de formatage dans toutes les lignes de la table.
+Si une cellule doit être coupée, appliquez les mêmes règles de formatage dans toutes les lignes de la table.
 
 ### Contenu d'exemple
 
@@ -844,16 +774,13 @@ Les largeurs de colonnes sont de 10, 8 et 13 caractères.
 
 ## Noms de fichiers
 
-Écrivez les noms des nouveaux fichiers de documentation en minuscules et séparez les mots
-par des underscores, par exemple `specification_technique.md`.
+Écrivez les noms des nouveaux fichiers de documentation en minuscules et séparez les mots par des underscores, par exemple `specification_technique.md`.
 
 N'utilisez pas de lettres accentuées ni d'espaces dans les noms des nouveaux fichiers.
 
-Conservez les noms convenus dans leur forme d'origine, par exemple `README.md`,
-`CHANGELOG.md` ou `SPECIFICATION.md`.
+Conservez les noms convenus dans leur forme d'origine, par exemple `README.md`, `CHANGELOG.md` ou `SPECIFICATION.md`.
 
-Préférez les mots complets aux abréviations que la demande n'emploie pas,
-par exemple `rapport_de_fusion.md` plutôt que `rdf_rapport.md`.
+Préférez les mots complets aux abréviations que la demande n'emploie pas, par exemple `rapport_de_fusion.md` plutôt que `rdf_rapport.md`.
 
 Le nom du fichier doit correspondre au sujet du document.
 
@@ -897,17 +824,13 @@ Conservez le style des fins de ligne et l'encodage du document que vous éditez.
 
 Créez les nouveaux fichiers en encodage UTF-8.
 
-Ne changez pas les conventions d'un document existant pour la numérotation des sections,
-la numérotation des listes et les sections optionnelles, sauf si la commande de
-modification les couvre.
+Ne changez pas les conventions d'un document existant pour la numérotation des sections, la numérotation des listes et les sections optionnelles, sauf si la commande de modification les couvre.
 
 Lors de l'édition, limitez les changements à la portée de la commande.
 
 ## Question de mise à jour
 
-Lorsque des changements entrants sont prêts à être récupérés pour le dépôt de la
-compétence, la question de mise à jour est
-`Une mise à jour de la compétence est disponible (<n> nouveaux commits). Mettre à jour maintenant ou ignorer pour cette session ?`.
+Lorsque des changements entrants sont prêts à être récupérés pour le dépôt de la compétence, la question de mise à jour est `Une mise à jour de la compétence est disponible (<n> nouveaux commits). Mettre à jour maintenant ou ignorer pour cette session ?`.
 
 Les options de réponse sont `Mettre à jour maintenant` et `Ignorer pour cette session`.
 
@@ -915,8 +838,7 @@ Les options de réponse sont `Mettre à jour maintenant` et `Ignorer pour cette 
 
 Les demandes adressées à cette compétence peuvent être formulées en français.
 
-Les phrases suivantes activent la compétence de la même façon que leurs équivalents
-anglais dans `languages/en.md`.
+Les phrases suivantes activent la compétence de la même façon que leurs équivalents anglais dans `languages/en.md`.
 
 Traitez une demande qui correspond à une phrase de la table comme son équivalent anglais.
 

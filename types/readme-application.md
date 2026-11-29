@@ -2,11 +2,9 @@
 
 ## Purpose
 
-> **Scope:** Conventions for the `README.md` of a software product - an application, service, tool,
-> or system a user installs, runs, or deploys
+> **Scope:** Conventions for the `README.md` of a software product - an application, service, tool, or system a user installs, runs, or deploys
 
-> **Key items:** install and download paths, features, technical stack, repository
-> structure, changelog pointer
+> **Key items:** install and download paths, features, technical stack, repository structure, changelog pointer
 
 | Out of scope                    | See instead                  |
 |---------------------------------|------------------------------|
@@ -19,8 +17,7 @@
 
 An application README serves a reader who wants to run the product.
 
-It leads with what the product does, how to get it,
-and how to start it - then points to deeper documentation instead of duplicating it.
+It leads with what the product does, how to get it, and how to start it - then points to deeper documentation instead of duplicating it.
 
 ## When To Use
 
@@ -61,8 +58,7 @@ The canonical skeleton, adjusted to the request:
 ## Deltas From The Language Baseline
 
 - A Download section may use a table mapping version, platform, and file.
-- A Configuration section may use a table mapping each parameter across its CLI flag,
-  environment variable, config key, and default.
+- A Configuration section may use a table mapping each parameter across its CLI flag, environment variable, config key, and default.
 - Point at `CHANGELOG.md`, manuals, and guidelines documents. Do not duplicate their content.
 - An ASCII banner or badges appear only when the project's convention already uses them.
 - Keep run instructions copy-pasteable and ordered from prerequisites to first run.

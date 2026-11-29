@@ -4,15 +4,13 @@
 
 > **Scope:** Formal records of what a meeting decided and assigned.
 
-> **Key items:** Attendees with roles, agenda-driven body, decisions,
-> action items with one owner each.
+> **Key items:** Attendees with roles, agenda-driven body, decisions, action items with one owner each.
 
 ## When To Use
 
 Use for meeting minutes and published agendas.
 
-PMBOK lists meetings as a project management method and each meeting requires both
-an agenda and minutes.
+PMBOK lists meetings as a project management method and each meeting requires both an agenda and minutes.
 
 For informal scratch notes use `types/quick-note.md` instead.
 
@@ -42,10 +40,8 @@ For informal scratch notes use `types/quick-note.md` instead.
 - Each action item carries exactly one owner and a due date.
 - Decisions are specific enough to act on without the meeting context.
 - The agenda is the pre-meeting draft of the same document. Publish it, then fill in the outcomes.
-- Carried-forward action items keep their owner. Note date changes,
-  do not silently renumber or reassign.
-- Placement - conventionally `docs/minutes/` with date-named files,
-  for example `2026-09-20-steering.md`.
+- Carried-forward action items keep their owner. Note date changes, do not silently renumber or reassign.
+- Placement - conventionally `docs/minutes/` with date-named files, for example `2026-09-20-steering.md`.
 
 ## Section Names
 
@@ -61,7 +57,6 @@ For informal scratch notes use `types/quick-note.md` instead.
 | Open Questions  | optional    |
 | Next Meeting    | optional    |
 
-The meeting details block carries `Facilitator`, `Minute Taker`, `Due Date`,
-and `Owner` as metadata fields, not sections.
+The meeting details block carries `Facilitator`, `Minute Taker`, `Due Date`, and `Owner` as metadata fields, not sections.
 
 Section names for other languages are declared in the matching `languages/<code>.md` file.

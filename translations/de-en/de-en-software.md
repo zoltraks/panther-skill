@@ -2,8 +2,7 @@
 
 ## Purpose
 
-> **Scope:** German-English terminology for software engineering and the software
-> development lifecycle
+> **Scope:** German-English terminology for software engineering and the software development lifecycle
 
 > **Key items:** domain signals, terminology table, context forms, calque traps, untranslated terms
 
@@ -16,12 +15,9 @@ Apply it for German to English translate tasks, per `process/translate-document.
 Apply this glossary when:
 
 - The request names a software, IT, or SDLC subject.
-- The document type is technical, specification, README, contributing, changelog, agent instruction,
-  format specification, or rules document for a software project.
-- The document's terminology is dominated by code, API, build, deploy, test,
-  or infrastructure vocabulary.
-- The document's terminology is dominated by AI-agent, agentic-SDLC,
-  or assistant-orchestration vocabulary.
+- The document type is technical, specification, README, contributing, changelog, agent instruction, format specification, or rules document for a software project.
+- The document's terminology is dominated by code, API, build, deploy, test, or infrastructure vocabulary.
+- The document's terminology is dominated by AI-agent, agentic-SDLC, or assistant-orchestration vocabulary.
 
 ## Terminology
 
@@ -115,8 +111,6 @@ Do not force one form everywhere:
 
 German loanwords and identifiers render back to their canonical English forms:
 
-- `Endpoint`, `Frontend`, `Backend`, `Commit`, `Merge`, `Pull Request`, `Lint`, `Fork`, `Framework`,
-  `Middleware`, `Staging`, `Backlog`, `Sprint`, `Prompt`, `Token`, `Workflow`, `Open Source`
-- Acronyms: `API`, `SDK`, `CLI`, `UI`, `URL`, `HTTP`, `JSON`, `YAML`, `XML`, `SQL`, `REST`, `IDE`,
-  `CI/CD`, `ASCII`, `UTF-8`, `CRLF`, `npm`, `git`, `LLM`
+- `Endpoint`, `Frontend`, `Backend`, `Commit`, `Merge`, `Pull Request`, `Lint`, `Fork`, `Framework`, `Middleware`, `Staging`, `Backlog`, `Sprint`, `Prompt`, `Token`, `Workflow`, `Open Source`
+- Acronyms: `API`, `SDK`, `CLI`, `UI`, `URL`, `HTTP`, `JSON`, `YAML`, `XML`, `SQL`, `REST`, `IDE`, `CI/CD`, `ASCII`, `UTF-8`, `CRLF`, `npm`, `git`, `LLM`
 - Product and technology names: `Docker`, `Kubernetes`, `Microsoft Fabric`, `Power BI`

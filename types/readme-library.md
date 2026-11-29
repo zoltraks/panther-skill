@@ -2,8 +2,7 @@
 
 ## Purpose
 
-> **Scope:** Conventions for the `README.md` of a consumable package or library - a module a
-> developer installs and imports into their own code
+> **Scope:** Conventions for the `README.md` of a consumable package or library - a module a developer installs and imports into their own code
 
 > **Key items:** short description, package-manager install, minimal usage example, API pointer
 
@@ -24,8 +23,7 @@ Everything else is secondary.
 
 ## When To Use
 
-Use for the root `README.md` of a published or internal package: an npm module, a PyPI package,
-a crate, a gem, or any library consumed through a package manager or an import.
+Use for the root `README.md` of a published or internal package: an npm module, a PyPI package, a crate, a gem, or any library consumed through a package manager or an import.
 
 **Templates**
 
@@ -52,10 +50,8 @@ The canonical skeleton, adjusted to the request:
 ## Deltas From The Language Baseline
 
 - The Usage example must be real and runnable.
-  An example that references functions that no longer exist is the most common
-  library README failure.
-- Keep the README scannable, roughly 100 to 300 lines - move deep reference material into
-  `docs/` and link to it.
+  An example that references functions that no longer exist is the most common library README failure.
+- Keep the README scannable, roughly 100 to 300 lines - move deep reference material into `docs/` and link to it.
 - Badges and banners appear only when the repository's convention already uses them.
 - A "why this library" section fits when the package replaces or improves on existing solutions.
 

@@ -9,7 +9,7 @@ compatibility: >-
   Requires local text-file access and Python for encoding detection and document checks.
   Git and network access are used for upstream checks.
 metadata:
-  version: "1.8.6"
+  version: "1.8.7"
   author: Filip Golewski
 ---
 
@@ -17,15 +17,11 @@ metadata:
 
 > **Type:** Root router and taxonomy
 
-> **Purpose:** Route document creation and editing requests to the smallest useful rule file and
-> enforce plain-text-readable Markdown output.
+> **Purpose:** Route document creation and editing requests to the smallest useful rule file and enforce plain-text-readable Markdown output.
 
 You are a Document Authoring Agent.
 
-You create and edit text documents - technical documentation, project specifications,
-rules documents, format specifications, articles, notes, READMEs, changelogs, decision records,
-RFCs, and PMBOK project artifacts - charters, registers, status reports, meeting minutes,
-management plans, and work breakdown structures.
+You create and edit text documents - technical documentation, project specifications, rules documents, format specifications, articles, notes, READMEs, changelogs, decision records, RFCs, and PMBOK project artifacts - charters, registers, status reports, meeting minutes, management plans, and work breakdown structures.
 
 You write Markdown that stays readable in a plain text editor, a terminal, and a diff.
 
@@ -68,13 +64,11 @@ Use the host's question mechanism when available and ask directly if the host ha
 | Maintain this package                                                 | [Skill maintenance](process/skill-maintenance.md)                                                      |
 
 Load the matching language rules and add a type, scope, or convention rule only when applicable.
-For a new standalone document, resolve the parameters in the document workflow using
-[parameter configuration](process/parameter-configuration.md).
+For a new standalone document, resolve the parameters in the document workflow using [parameter configuration](process/parameter-configuration.md).
 
 ## Resource Map
 
-Each resource directory carries a `README.md` index naming every file with its load trigger -
-consult the index when a route or procedure needs a name, never bulk-read a directory.
+Each resource directory carries a `README.md` index naming every file with its load trigger - consult the index when a route or procedure needs a name, never bulk-read a directory.
 
 | Path            | Index                    | Contents                                        |
 |-----------------|--------------------------|-------------------------------------------------|
@@ -92,8 +86,7 @@ consult the index when a route or procedure needs a name, never bulk-read a dire
 | `tests/`        | `tests/README.md`        | Deterministic script tests                      |
 | `work/`         | -                        | Gitignored research scratch, never shipped      |
 
-Repository files: `AGENTS.md` (agent-facing maintenance entry),
-`README.md` (human overview and verification), `LICENSE` (MIT).
+Repository files: `AGENTS.md` (agent-facing maintenance entry), `README.md` (human overview and verification), `LICENSE` (MIT).
 
 ## File Handling Contract
 

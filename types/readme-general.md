@@ -2,8 +2,7 @@
 
 ## Purpose
 
-> **Scope:** Conventions for repository and package `README.md` files with no more specific variant
-> - the default README type and the entry point that orients a reader in the project
+> **Scope:** Conventions for repository and package `README.md` files with no more specific variant - the default README type and the entry point that orients a reader in the project
 
 > **Key items:** title, purpose, contents, usage, license, conventional filename
 
@@ -20,18 +19,15 @@ A README is the first document a reader opens.
 
 It answers three questions fast: what is this, how do I use it, where do I look next.
 
-Typical shape: title, blockquote purpose, contents table, capability overview, usage table,
-directory tree, license - like this skill's own `README.md`.
+Typical shape: title, blockquote purpose, contents table, capability overview, usage table, directory tree, license - like this skill's own `README.md`.
 
 ## When To Use
 
-Use for the root `README.md` of a repository and for package-level READMEs in subdirectories when no
-more specific README variant applies.
+Use for the root `README.md` of a repository and for package-level READMEs in subdirectories when no more specific README variant applies.
 
 The detected scope selects the variant - see `process/document-workflow.md`.
 
-When the scope gives no signal and the request does not name a variant,
-ask the user or fall back to this general type.
+When the scope gives no signal and the request does not name a variant, ask the user or fall back to this general type.
 
 **Templates**
 
@@ -61,15 +57,11 @@ The canonical skeleton, adjusted to the request:
 
 - A blockquote purpose block is acceptable and common in READMEs.
 - A directory tree in an untagged fenced block may use box-drawing characters.
-- Trailing `#` comments on tree or listing lines align to a shared column per block - see
-  `conventions/plain-text-comments.md`.
-- A box-drawing flow diagram follows `conventions/ascii-diagrams.md` - one shared axis,
-  centered prose lines, tee and arrowhead connectors.
+- Trailing `#` comments on tree or listing lines align to a shared column per block - see `conventions/plain-text-comments.md`.
+- A box-drawing flow diagram follows `conventions/ascii-diagrams.md` - one shared axis, centered prose lines, tee and arrowhead connectors.
 - A "when to use" table is a good fit for the usage section.
-- Badges and HTML are allowed only when the repository's README convention already uses them - do
-  not introduce them unasked.
-- Keep the README honest: describe what exists, not what is planned,
-  unless a section is clearly marked as planned.
+- Badges and HTML are allowed only when the repository's README convention already uses them - do not introduce them unasked.
+- Keep the README honest: describe what exists, not what is planned, unless a section is clearly marked as planned.
 
 ## Section Names
 

@@ -2,16 +2,13 @@
 
 ## Purpose
 
-> **Scope:** Documents that extend an existing document with new material while continuing its
-> numbering and verdicts.
+> **Scope:** Documents that extend an existing document with new material while continuing its numbering and verdicts.
 
-> **Key items:** declared parent, continued ID sequences, extended matrices,
-> declared versus re-verified marking, updated conclusions.
+> **Key items:** declared parent, continued ID sequences, extended matrices, declared versus re-verified marking, updated conclusions.
 
 ## When To Use
 
-Use when the request asks to extend an existing document into a new file - "write a supplement",
-"extend this report", "continue this document with the new data".
+Use when the request asks to extend an existing document into a new file - "write a supplement", "extend this report", "continue this document with the new data".
 
 A rewrite that replaces the source is an Edit task, not this type.
 
@@ -30,12 +27,10 @@ It governs the continuation contract, naming, and freshness.
 ## Structure
 
 1. H1 title - `<source title> - <role marker>` in the output language.
-2. Document Information - a block naming the parent document, the parent's reference point,
-   and the reference point this supplement is written against.
+2. Document Information - a block naming the parent document, the parent's reference point, and the reference point this supplement is written against.
 3. Purpose - declares the parent and the continuation scope.
 4. Continuation Scope - what the supplement adds and what it deliberately leaves to the parent.
-5. Extended Content - the new material, organized like the parent's matching sections - matrices
-   gain a row or column rather than a rewrite.
+5. Extended Content - the new material, organized like the parent's matching sections - matrices gain a row or column rather than a rewrite.
 6. Continued Entries - new findings, risks, or records continuing the parent's ID sequences.
 7. Updated Conclusions - which parent conclusions change, which stand.
 

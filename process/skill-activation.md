@@ -8,19 +8,15 @@ Bare-activation standby procedure: a request that names Panther but no work.
 
 A phrase naming Panther ("use panther", "work on panther-skill") binds directly.
 
-A generic phrase ("use skill", "use this skill")
-binds only when context identifies Panther as the skill in play - otherwise ask which skill is meant
-through the host's question tool and wait.
+A generic phrase ("use skill", "use this skill") binds only when context identifies Panther as the skill in play - otherwise ask which skill is meant through the host's question tool and wait.
 
 A request that also names a task is a task request and skips this procedure.
 
-A named target, purpose qualifier, or mode without an operation stays here as standby,
-never a mode-selection question.
+A named target, purpose qualifier, or mode without an operation stays here as standby, never a mode-selection question.
 
 ## Procedure
 
-On a bare `use`, follow `process/skill-update.md` when the request names `improvement`,
-`development`, or `training`, or makes an explicit update request.
+On a bare `use`, follow `process/skill-update.md` when the request names `improvement`, `development`, or `training`, or makes an explicit update request.
 A request naming no mode uses the installed package.
 Reuse this session's result for the checkout when available.
 Continue with the installed package when the check cannot run.
@@ -32,11 +28,9 @@ Continue with the installed package when the check cannot run.
 
 ## Enablement Response
 
-One sentence confirms editorial support and names the version from `metadata.version`,
-folding in a named mode ("enabled in timing mode").
+One sentence confirms editorial support and names the version from `metadata.version`, folding in a named mode ("enabled in timing mode").
 
-One sentence describes the skill: plain-text-readable Markdown in English, Polish,
-German, French, or Spanish.
+One sentence describes the skill: plain-text-readable Markdown in English, Polish, German, French, or Spanish.
 
 | Operation | What it covers                                          |
 |-----------|---------------------------------------------------------|
@@ -50,15 +44,15 @@ German, French, or Spanish.
 | Discover  | Layout census and scope classification                  |
 | Maintain  | Changes and session reviews of this skill               |
 
-Close with a pointer to `process/operation-catalog.md` for the full list and an
-invitation to name the task.
+Close with a pointer to `process/operation-catalog.md` for the full list and an invitation to name the task.
 
 A target-scoped activation answers with one or two standby lines and no table.
 
 ## What Does Not Apply
 
 - No task classification, parameter resolution, encoding detection, or target scan runs.
-- No rule file loads beyond the router, this file, and an armed mode's own file.
+- No rule file loads beyond the router and this file, except `process/skill-update.md` when its trigger applies, `process/operation-timing.md` for `timing`, `context usage`, or `informational`, and `process/json-exchange.md` for `verbose`, `diagnostic`, or an explicit JSON request.
+- No README, directory index, sibling procedure, or target file loads for activation.
 - No file is written.
 
 ## Relation To The Modes

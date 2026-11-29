@@ -2,16 +2,13 @@
 
 ## Purpose
 
-> **Scope:** Conventions for file format specifications and protocol documents that describe a
-> binary or textual structure field by field
+> **Scope:** Conventions for file format specifications and protocol documents that describe a binary or textual structure field by field
 
 > **Key items:** document information, version history, overview, structure tables, value references
 
-A format specification describes a file format or protocol precisely enough to
-implement a reader or writer.
+A format specification describes a file format or protocol precisely enough to implement a reader or writer.
 
-Typical shape: a specification with a version history, a chunked or sectioned structure description,
-and per-variant field or register tables.
+Typical shape: a specification with a version history, a chunked or sectioned structure description, and per-variant field or register tables.
 
 ## When To Use
 
@@ -34,8 +31,7 @@ The canonical skeleton, adjusted to the request:
 3. `Version History` - table of dated versions, newest first.
 4. `Quick Overview` - one-paragraph summary of what the format is and how it differs from neighbors.
 5. `Design Principles` - the rules that shaped the format.
-6. Structure sections - one section per structural element (chunk, block, record),
-   each with its field tables.
+6. Structure sections - one section per structural element (chunk, block, record), each with its field tables.
 7. Reference tables - value enumerations, register maps, type codes.
 8. Implementation notes - reader/writer guidance.
 
@@ -73,12 +69,10 @@ Write multi-byte values with explicit endianness notes in prose under the table.
 
 ## Deltas From The Language Baseline
 
-- The `Document Information` and `Version History` sections are required for
-  this type, not optional.
+- The `Document Information` and `Version History` sections are required for this type, not optional.
 - Enumerated values get their own subsections or tables (for example one register map per chip).
 - Binary diagrams may use box-drawing or ASCII art inside code blocks.
-- Precision beats brevity: a field description may run longer than one line when the semantics
-  require it, keep the prose below the table instead.
+- Precision beats brevity: a field description may run longer than one line when the semantics require it, keep the prose below the table instead.
 
 ## Section Names
 

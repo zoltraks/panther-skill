@@ -85,12 +85,9 @@ Do not force one form everywhere:
 
 - `study` renders `badanie` for a trial and `opracowanie` for a publication or review.
 - `subject` renders `uczestnik badania` in trial text and `temat` in document metadata.
-- `dose` renders `dawka` for an amount and `porcja` colloquially - the register
-  follows the document.
-- `safety` renders `bezpieczeństwo` for patient safety and `profil bezpieczeństwa` for
-  the product profile.
-- `adverse event` renders `zdarzenie niepożądane`,
-  never `zdarzenie negatywne` - the regulated EMA rendering is required.
+- `dose` renders `dawka` for an amount and `porcja` colloquially - the register follows the document.
+- `safety` renders `bezpieczeństwo` for patient safety and `profil bezpieczeństwa` for the product profile.
+- `adverse event` renders `zdarzenie niepożądane`, never `zdarzenie negatywne` - the regulated EMA rendering is required.
 
 ## Calque Traps
 
@@ -107,8 +104,6 @@ Do not force one form everywhere:
 
 Settled terms stay in their canonical form in Polish output:
 
-- `SmPC` renders `ChPL` (Charakterystyka Produktu Leczniczego), `PIL` renders `ulotka dla pacjenta`,
-  `MAH` renders `podmiot odpowiedzialny`
-- `GCP` renders `Dobra Praktyka Kliniczna` (DPK), `GMP` renders `Dobra Praktyka Wytwarzania` (DPW),
-  `GLP` renders `Dobra Praktyka Laboratoryjna` (DPL)
+- `SmPC` renders `ChPL` (Charakterystyka Produktu Leczniczego), `PIL` renders `ulotka dla pacjenta`, `MAH` renders `podmiot odpowiedzialny`
+- `GCP` renders `Dobra Praktyka Kliniczna` (DPK), `GMP` renders `Dobra Praktyka Wytwarzania` (DPW), `GLP` renders `Dobra Praktyka Laboratoryjna` (DPL)
 - `EMA`, `FDA`, `WHO`, `MedDRA`, `ATC`, `INN`, `URPL` stay as institution or standard names

@@ -4,23 +4,19 @@
 
 > **Scope:** Direction contract for rendering a document from French into English
 
-> **Key items:** loading order, style adaptation, abbreviation mapping, terminology resolution,
-> untranslated set, output conventions
+> **Key items:** loading order, style adaptation, abbreviation mapping, terminology resolution, untranslated set, output conventions
 
 This file governs the French to English direction of document translation.
 
-Load it together with `languages/en.md` whenever a translate task renders a document into English,
-following `process/translate-document.md`.
+Load it together with `languages/en.md` whenever a translate task renders a document into English, following `process/translate-document.md`.
 
 ## Loading Order
 
 Apply the rule files in this order:
 
-1. `languages/en.md` - the English baseline: structure, headings, lists, tables, characters,
-   vocabulary, and file naming.
+1. `languages/en.md` - the English baseline: structure, headings, lists, tables, characters, vocabulary, and file naming.
 2. `translations/fr-en/fr-en-general.md` - this file: direction adaptation and terminology rules.
-3. `translations/fr-en/fr-en-<category>.md` - every glossary whose domain
-   signals match the document.
+3. `translations/fr-en/fr-en-<category>.md` - every glossary whose domain signals match the document.
 4. `types/<type>.md` - when the document matches a known type, for its structural deltas.
 5. `conventions/` files - only when the source document's dialect requires them.
 
@@ -49,11 +45,9 @@ It never overrides the baseline's structure rules.
 
 Headings keep their level, order, and numbering - only the text and case change.
 
-Proper nouns keep their native spelling - `Montréal`, `Québec`, `L'Étang` keep their diacritics
-as names.
+Proper nouns keep their native spelling - `Montréal`, `Québec`, `L'Étang` keep their diacritics as names.
 
-A French source using straight ASCII quotes already produces straight ASCII quotes - the document's
-own convention wins over the conversion row above.
+A French source using straight ASCII quotes already produces straight ASCII quotes - the document's own convention wins over the conversion row above.
 
 ## Abbreviation Mapping
 
@@ -71,13 +65,11 @@ French abbreviations map to their English equivalents:
 | `ibid.`        | `ibid.`          |
 | `s. o.`        | `not applicable` |
 
-Established French acronym glosses reverse to their canonical English forms - `SDP` becomes `WBS`,
-`RGPD` becomes `GDPR` when the matching glossary declares them.
+Established French acronym glosses reverse to their canonical English forms - `SDP` becomes `WBS`, `RGPD` becomes `GDPR` when the matching glossary declares them.
 
 ## Locale Conventions
 
-French locale facts - the decimal comma, space thousands grouping,
-and `JJ/MM/AAAA` dates - appear in the source data and stay untouched.
+French locale facts - the decimal comma, space thousands grouping, and `JJ/MM/AAAA` dates - appear in the source data and stay untouched.
 
 Numeric, date, and code values are preserved verbatim.
 
@@ -85,14 +77,11 @@ Translation changes the language of the document, never its data formats.
 
 ## Vocabulary And Register
 
-French loanwords in the source map back to their canonical English forms - `commit`, `pull request`,
-`merge`, `endpoint` stay English, never re-englized into coinages.
+French loanwords in the source map back to their canonical English forms - `commit`, `pull request`, `merge`, `endpoint` stay English, never re-englized into coinages.
 
-French multi-word terms resolve to the glossary's headword before rendering -
-`registre des risques` renders `risk register`, not a per-word literal.
+French multi-word terms resolve to the glossary's headword before rendering - `registre des risques` renders `risk register`, not a per-word literal.
 
-Write plain English per `languages/en.md` - `use`, not `utilize`, `because`,
-not `due to the fact that`.
+Write plain English per `languages/en.md` - `use`, not `utilize`, `because`, not `due to the fact that`.
 
 Keep one register per document.
 
@@ -114,18 +103,14 @@ The following elements are copied verbatim:
 
 Apply terms in this precedence order:
 
-1. Terminology the document or the project already establishes - a glossary section,
-   a sibling English document, or a project dictionary wins over every default and is
-   recorded in the report.
+1. Terminology the document or the project already establishes - a glossary section, a sibling English document, or a project dictionary wins over every default and is recorded in the report.
 2. The matching `translations/fr-en/fr-en-<category>.md` glossaries.
 3. The `en.md` vocabulary table and this file's rules.
 4. A faithful literal rendering when no entry exists - never invent an equivalent.
 
-One French term maps to one English rendering inside a document,
-except entries a glossary marks as context-dependent.
+One French term maps to one English rendering inside a document, except entries a glossary marks as context-dependent.
 
-Record notable choices - project terminology, conflict resolutions,
-literal renders - for the delivery report.
+Record notable choices - project terminology, conflict resolutions, literal renders - for the delivery report.
 
 ## Heading Translation
 
@@ -133,24 +118,19 @@ Translate every heading's text and apply Title Case.
 
 Keep heading depth unchanged - an H2 stays an H2.
 
-Map `fr.md` section names back to their English type-table names - `## Objet` becomes `## Purpose`
-for an agent-instruction document.
+Map `fr.md` section names back to their English type-table names - `## Objet` becomes `## Purpose` for an agent-instruction document.
 
-A section name the tables do not cover is rendered faithfully - `## Notes de déploiement` becomes
-`## Deployment Notes`.
+A section name the tables do not cover is rendered faithfully - `## Notes de déploiement` becomes `## Deployment Notes`.
 
 ## Output Conventions
 
-Write the translated document to a sibling file carrying the language code - `guide.md` produces
-`guide-en.md`, `README-fr.md` produces `README.md`.
+Write the translated document to a sibling file carrying the language code - `guide.md` produces `guide-en.md`, `README-fr.md` produces `README.md`.
 
 Create the file in UTF-8 without BOM and with LF line endings.
 
-Translate link text but keep link targets - URL, file path,
-and anchors stay intact unless they are internal heading anchors.
+Translate link text but keep link targets - URL, file path, and anchors stay intact unless they are internal heading anchors.
 
-Recompute internal `#anchor` links against the translated headings using the host
-platform's slug convention.
+Recompute internal `#anchor` links against the translated headings using the host platform's slug convention.
 
 Keep the document's own conventions where they exist.
 
@@ -164,5 +144,4 @@ The pair covers whole-document rendering.
 
 A mixed-language source gets only its French segments translated - report the rest.
 
-Translate asks for a different language of the same document - improving, restructuring,
-or summarizing the content is out of scope.
+Translate asks for a different language of the same document - improving, restructuring, or summarizing the content is out of scope.

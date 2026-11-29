@@ -2,13 +2,11 @@
 
 ## Purpose
 
-> **Scope:** Vulnerability disclosure channel and response expectations for the
-> panther-skill repository
+> **Scope:** Vulnerability disclosure channel and response expectations for the panther-skill repository
 
 > **Key items:** GitHub Issues reporting, update-path trust boundary, supported versions
 
-This file defines how to report a security defect in the skill repository itself - the `SKILL.md`
-router, the rule corpus, and the `scripts/` tooling.
+This file defines how to report a security defect in the skill repository itself - the `SKILL.md` router, the rule corpus, and the `scripts/` tooling.
 
 It does not cover documents produced by the skill.
 
@@ -28,8 +26,7 @@ Include:
 - A reproduction path or a concrete example of the defect.
 - The impact you believe it carries.
 
-Do not file a public issue for defects that expose user secrets or private repository content before
-contacting the maintainer through the repository profile.
+Do not file a public issue for defects that expose user secrets or private repository content before contacting the maintainer through the repository profile.
 
 This is a single-maintainer project.
 
@@ -37,27 +34,21 @@ There is no guaranteed response SLA, but security reports take priority over fea
 
 ## Update-Path Trust Boundary
 
-The explicit upstream check in `SKILL.md` offers `git merge --ff-only <tip_sha>` from the
-configured upstream.
+The explicit upstream check in `SKILL.md` offers `git merge --ff-only <tip_sha>` from the configured upstream.
 
 The merge path applies no cryptographic verification of merged content.
 
-The `tip_sha` and `tip_date` details in the update verdicts identify the incoming upstream tip
-commit, which serves as the review anchor for deciding whether to merge.
+The `tip_sha` and `tip_date` details in the update verdicts identify the incoming upstream tip commit, which serves as the review anchor for deciding whether to merge.
 
-Approve updates only from upstreams you trust,
-and review `git log HEAD..@{u}` diffs before merging when unsure.
+Approve updates only from upstreams you trust, and review `git log HEAD..@{u}` diffs before merging when unsure.
 The merge fast-forwards to the reported `tip_sha`, never a later tip.
 
 ## Accepted Posture
 
-The update path deliberately relies on `--ff-only` merges, dirty-tree and diverged refusal,
-the verdict's `incoming_*` and `changed_scripts` / `changed_skill` review payload,
-and explicit per-session user approval rather than signed commits or tags.
+The update path deliberately relies on `--ff-only` merges, dirty-tree and diverged refusal, the verdict's `incoming_*` and `changed_scripts` / `changed_skill` review payload, and explicit per-session user approval rather than signed commits or tags.
 
 Commit-hash anchoring per `docs/VERSIONING.md` is the integrity anchor consumers verify against.
 
-The regression gate is intentionally manual - no CI pipeline or hook automation runs it,
-per `docs/MAINTENANCE.md`.
+The regression gate is intentionally manual - no CI pipeline or hook automation runs it, per `docs/MAINTENANCE.md`.
 
 These postures are standing accepted decisions, revisited at each audit.

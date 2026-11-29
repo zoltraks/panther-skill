@@ -2,34 +2,25 @@
 
 ## Purpose
 
-> **Scope:** Conventions for documents an AI coding agent executes - preparation procedures,
-> operational specifications, and instruction documents that also serve human readers
+> **Scope:** Conventions for documents an AI coding agent executes - preparation procedures, operational specifications, and instruction documents that also serve human readers
 
-> **Key items:** dual audience, activation routing, decision menus, staged procedures,
-> validation checklists, embedded templates
+> **Key items:** dual audience, activation routing, decision menus, staged procedures, validation checklists, embedded templates
 
 An agent instruction document tells an AI coding agent what to do.
 
 It is written to be executed, not only read.
 
-It carries triggers, mandatory questions, staged procedures,
-and a done-condition the agent must satisfy.
+It carries triggers, mandatory questions, staged procedures, and a done-condition the agent must satisfy.
 
-Many such documents serve two audiences: human readers who review or maintain the document,
-and agents who execute it.
+Many such documents serve two audiences: human readers who review or maintain the document, and agents who execute it.
 
 ## When To Use
 
-Use for preparation and bootstrap documents, agent-operational procedures,
-and self-contained specifications that instruct an agent to set up, transform, or verify a project.
+Use for preparation and bootstrap documents, agent-operational procedures, and self-contained specifications that instruct an agent to set up, transform, or verify a project.
 
-A document belongs to this type when it defines executable machinery - trigger phrases,
-routing between procedures, decision menus, validation checklists,
-or embedded templates the agent must instantiate.
+A document belongs to this type when it defines executable machinery - trigger phrases, routing between procedures, decision menus, validation checklists, or embedded templates the agent must instantiate.
 
-A long guide that defines its own section vocabulary across multiple operating modes belongs to
-`types/procedure-manual.md` instead - its open heading set covers manuals that also instruct an
-agent but do not fit this type's fixed sections.
+A long guide that defines its own section vocabulary across multiple operating modes belongs to `types/procedure-manual.md` instead - its open heading set covers manuals that also instruct an agent but do not fit this type's fixed sections.
 
 **Templates**
 
@@ -43,15 +34,13 @@ agent but do not fit this type's fixed sections.
 
 Declare the audiences near the top when the document serves both humans and agents.
 
-State what each audience uses the document for - for example the human reads it as a reference,
-while the agent treats one named section as an executable instruction.
+State what each audience uses the document for - for example the human reads it as a reference, while the agent treats one named section as an executable instruction.
 
 Write agent-facing parts as imperative, checkable instructions.
 
 Write human-facing parts as explanations.
 
-A rule that applies to both audiences is stated once and referenced,
-never restated in two diverging forms.
+A rule that applies to both audiences is stated once and referenced, never restated in two diverging forms.
 
 ## Structure
 
@@ -68,37 +57,28 @@ The canonical skeleton, adjusted to the request:
 
 ## Writing Rules
 
-Give every decision question literal wording in quotes, an explicit option list,
-a recommended default, and an escape hatch such as accepting all defaults.
+Give every decision question literal wording in quotes, an explicit option list, a recommended default, and an escape hatch such as accepting all defaults.
 
 Keep the document self-contained. The agent should not need external files to execute it.
 
-When the document defines a governed set - canonical files, directories, rule owners,
-or options - keep every enumeration of that set identical across tables, lists, menus, checklists,
-and embedded examples.
+When the document defines a governed set - canonical files, directories, rule owners, or options - keep every enumeration of that set identical across tables, lists, menus, checklists, and embedded examples.
 
-Keep each rule in exactly one place - other sections reference the owning section instead
-of repeating the rule.
+Keep each rule in exactly one place - other sections reference the owning section instead of repeating the rule.
 
 Keep embedded templates consistent with the normative text they implement.
 
 ## Embedded Templates
 
-A ` ``` markdown ` fenced block that carries a complete document skeleton is a payload region with
-its own conventions.
+A ` ``` markdown ` fenced block that carries a complete document skeleton is a payload region with its own conventions.
 
-Preserve payload interiors on edit - reformat them only when the request covers them,
-see `conventions/markdown-dialects.md`.
+Preserve payload interiors on edit - reformat them only when the request covers them, see `conventions/markdown-dialects.md`.
 
 ## Deltas From The Language Baseline
 
 - The document may address an AI agent directly, rules phrased as commands are acceptable.
-- Quoted decision wording and embedded ` ``` markdown ` templates are payload regions -
-  preserve them on edit.
+- Quoted decision wording and embedded ` ``` markdown ` templates are payload regions - preserve them on edit.
 - A document long enough to need navigation carries a Contents table.
-- A version marker such as an HTML version comment is updated only when the request or the
-  document's own versioning rule requires it - the marker's numbering is three-part single-digit
-  rolling over at 9 unless the project declares a different scheme.
+- A version marker such as an HTML version comment is updated only when the request or the document's own versioning rule requires it - the marker's numbering is three-part single-digit rolling over at 9 unless the project declares a different scheme.
 
 ## Section Names
 

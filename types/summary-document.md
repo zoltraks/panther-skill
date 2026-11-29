@@ -2,16 +2,13 @@
 
 ## Purpose
 
-> **Scope:** Documents derived from an existing document by compression - summaries,
-> briefs, and abstracts.
+> **Scope:** Documents derived from an existing document by compression - summaries, briefs, and abstracts.
 
-> **Key items:** declared source, compression tiers, carried verdict, verbatim identifiers,
-> localized role marker.
+> **Key items:** declared source, compression tiers, carried verdict, verbatim identifiers, localized role marker.
 
 ## When To Use
 
-Use when the request asks for a document that compresses an existing document into a file -
-"summarize this report to a file", "write a brief of this document", "abridge this document".
+Use when the request asks for a document that compresses an existing document into a file - "summarize this report to a file", "write a brief of this document", "abridge this document".
 
 An inline summary without a file is a Describe response, not this type.
 
@@ -29,8 +26,7 @@ It governs derivation, tiers, naming, and freshness.
 
 ## Structure
 
-1. H1 title - `<source title> - <role marker>` in the output language,
-   for example `# Quarterly Review - Summary`.
+1. H1 title - `<source title> - <role marker>` in the output language, for example `# Quarterly Review - Summary`.
 2. Purpose - declares the source file, the role, and the tier contract with its caps.
 3. Abstract - the top tier, at most ten sentences, verdict and key facts only.
 4. Summary - the middle tier, at most fifty sentences, conclusions plus key reasoning.

@@ -4,13 +4,11 @@
 
 > **Scope:** Periodic project health reports that compare the project to its baselines.
 
-> **Key items:** RAG ratings, variance metrics, decisions needed, fixed structure,
-> period identification.
+> **Key items:** RAG ratings, variance metrics, decisions needed, fixed structure, period identification.
 
 ## When To Use
 
-Use for the PMBOK report family - status, variance, forecasting, and quality reports on a weekly,
-biweekly, or monthly cadence.
+Use for the PMBOK report family - status, variance, forecasting, and quality reports on a weekly, biweekly, or monthly cadence.
 
 **Templates**
 
@@ -36,10 +34,8 @@ biweekly, or monthly cadence.
 
 ## Deltas From The Language Baseline
 
-- The structure stays fixed across periods. Readers compare reports,
-  so sections keep their names and order.
-- Newest period first when one file aggregates several reports,
-  one file per period otherwise - `docs/report/<date>/` in guided projects.
+- The structure stays fixed across periods. Readers compare reports, so sections keep their names and order.
+- Newest period first when one file aggregates several reports, one file per period otherwise - `docs/report/<date>/` in guided projects.
 - Define the RAG legend once per project and reference it.
   Do not re-explain the colors in every report.
 - Reference register IDs instead of restating entries - `R-03`, `I-12`.

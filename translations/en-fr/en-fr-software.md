@@ -2,8 +2,7 @@
 
 ## Purpose
 
-> **Scope:** English-French terminology for software engineering and the software
-> development lifecycle
+> **Scope:** English-French terminology for software engineering and the software development lifecycle
 
 > **Key items:** domain signals, terminology table, context forms, calque traps, untranslated terms
 
@@ -16,12 +15,9 @@ Apply it for English to French translate tasks, per `process/translate-document.
 Apply this glossary when:
 
 - The request names a software, IT, or SDLC subject.
-- The document type is technical, specification, README, contributing, changelog, agent instruction,
-  format specification, or rules document for a software project.
-- The document's terminology is dominated by code, API, build, deploy, test,
-  or infrastructure vocabulary.
-- The document's terminology is dominated by AI-agent, agentic-SDLC,
-  or assistant-orchestration vocabulary.
+- The document type is technical, specification, README, contributing, changelog, agent instruction, format specification, or rules document for a software project.
+- The document's terminology is dominated by code, API, build, deploy, test, or infrastructure vocabulary.
+- The document's terminology is dominated by AI-agent, agentic-SDLC, or assistant-orchestration vocabulary.
 
 ## Terminology
 
@@ -93,13 +89,11 @@ Some English terms render differently by context.
 
 Do not force one form everywhere:
 
-- `feature` renders `fonctionnalité` in product documentation - the `feature` loanword only when the
-  project already uses it.
+- `feature` renders `fonctionnalité` in product documentation - the `feature` loanword only when the project already uses it.
 - `issue` renders `ticket` for a tracked item and `problème` in prose.
 - `environment` renders `environnement` generally and `environnement d'exécution` in runtime contexts.
 - `prompt` renders `prompt` - never alternated with `invite` inside one document.
-- `human in the loop` renders `intervention humaine` or `human-in-the-loop` -
-  one form per document.
+- `human in the loop` renders `intervention humaine` or `human-in-the-loop` - one form per document.
 
 ## Calque Traps
 
@@ -120,8 +114,6 @@ Do not force one form everywhere:
 
 Settled loanwords and identifiers stay in English form in French output:
 
-- `endpoint`, `frontend`, `backend`, `commit`, `merge`, `pull request`, `lint`, `fork`, `framework`,
-  `middleware`, `staging`, `backlog`, `sprint`, `prompt`, `token`, `workflow`, `open source`
-- Acronyms: `API`, `SDK`, `CLI`, `UI`, `URL`, `HTTP`, `JSON`, `YAML`, `XML`, `SQL`, `REST`, `IDE`,
-  `CI/CD`, `ASCII`, `UTF-8`, `CRLF`, `npm`, `git`, `LLM`
+- `endpoint`, `frontend`, `backend`, `commit`, `merge`, `pull request`, `lint`, `fork`, `framework`, `middleware`, `staging`, `backlog`, `sprint`, `prompt`, `token`, `workflow`, `open source`
+- Acronyms: `API`, `SDK`, `CLI`, `UI`, `URL`, `HTTP`, `JSON`, `YAML`, `XML`, `SQL`, `REST`, `IDE`, `CI/CD`, `ASCII`, `UTF-8`, `CRLF`, `npm`, `git`, `LLM`
 - Product and technology names: `Docker`, `Kubernetes`, `Microsoft Fabric`, `Power BI`

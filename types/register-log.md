@@ -2,11 +2,9 @@
 
 ## Purpose
 
-> **Scope:** Living project documents that track evolving information as entry tables
-> - registers and logs.
+> **Scope:** Living project documents that track evolving information as entry tables - registers and logs.
 
-> **Key items:** ID prefixes, status lifecycles, scoring definitions, append-only entries,
-> one owner per entry.
+> **Key items:** ID prefixes, status lifecycles, scoring definitions, append-only entries, one owner per entry.
 
 ## When To Use
 
@@ -52,8 +50,7 @@ The document's own conventions always win on edit.
 
 1. H1 title - `# Risk Register`, `# Issue Log`, and the other register names.
 2. Purpose - one paragraph stating what the register tracks.
-3. Scoring definitions - probability and impact scale tables sit above the first register table in
-   scored registers, agreed once per document.
+3. Scoring definitions - probability and impact scale tables sit above the first register table in scored registers, agreed once per document.
 4. The register table - one row per entry, the ID column first.
 5. Notes - any project-specific conventions below the table.
 
@@ -61,8 +58,7 @@ The document's own conventions always win on edit.
 
 - Registers are append-only. Close an entry by changing its status, never by deleting the row.
 - IDs are stable and sequential. A deleted entry's number is never reused.
-- The document's own column set and ID prefixes win on edit. Prefixes are per-document,
-  not global - an `A-01` assumption and an `A-01` decision in another file do not collide.
+- The document's own column set and ID prefixes win on edit. Prefixes are per-document, not global - an `A-01` assumption and an `A-01` decision in another file do not collide.
 - Risk statements use cause-and-effect form - "If X happens, then Y".
 - Status lifecycles follow the kind:
   - Risk - identified, assessed, response planned, closed.
@@ -71,8 +67,7 @@ The document's own conventions always win on edit.
   - Assumption - open, validated, invalidated.
 - Every entry carries exactly one owner.
 - The table is the payload. Keep the prose minimal.
-- One register per kind, in its own file - `docs/registers/risk-register.md`,
-  `docs/registers/issue-log.md`, kebab-case names.
+- One register per kind, in its own file - `docs/registers/risk-register.md`, `docs/registers/issue-log.md`, kebab-case names.
 
 ## Section Names
 
@@ -103,7 +98,6 @@ The document's own conventions always win on edit.
 | Authority           | optional    | register column  |
 | Recommendation      | optional    | register column  |
 
-The register table sits under a kind-named section - `Risks`, `Issues`,
-`Changes` - which is always correct for the kind and never flagged.
+The register table sits under a kind-named section - `Risks`, `Issues`, `Changes` - which is always correct for the kind and never flagged.
 
 Section names for other languages are declared in the matching `languages/<code>.md` file.

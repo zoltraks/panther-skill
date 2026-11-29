@@ -6,8 +6,7 @@
 
 > **Key items:** one baseline per ISO code, activation phrases
 
-Load exactly one file, matching the document language - each baseline is self-contained: structure,
-headings, lists, tables, characters, vocabulary, file naming, and the language's activation phrases.
+Load exactly one file, matching the document language - each baseline is self-contained: structure, headings, lists, tables, characters, vocabulary, file naming, and the language's activation phrases.
 
 ## Index
 
@@ -19,5 +18,4 @@ headings, lists, tables, characters, vocabulary, file naming, and the language's
 | `fr.md` | French   | The document language is French  |
 | `es.md` | Spanish  | The document language is Spanish |
 
-Each language file runs past 900 lines, so open its Contents table first,
-then read only the sections the task matches, never the whole file.
+Each language file runs past 900 lines, so open its Contents table first, then read only the sections the task matches, never the whole file.

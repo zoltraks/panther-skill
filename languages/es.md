@@ -8,14 +8,11 @@ native-name: español
 
 ## Propósito
 
-Este documento define el estilo del texto y las reglas de formato de los documentos
-Markdown redactados en español.
+Este documento define el estilo del texto y las reglas de formato de los documentos Markdown redactados en español.
 
-Se aplica a toda la documentación del proyecto, incluidas las directrices, las normas,
-las plantillas, las notas y los documentos de referencia.
+Se aplica a toda la documentación del proyecto, incluidas las directrices, las normas, las plantillas, las notas y los documentos de referencia.
 
-Se dirige a las herramientas que generan contenido y a los agentes de IA, pero sigue
-siendo legible para las personas.
+Se dirige a las herramientas que generan contenido y a los agentes de IA, pero sigue siendo legible para las personas.
 
 Las reglas descritas a continuación se aplican también a este propio documento.
 
@@ -23,27 +20,27 @@ Las reglas descritas a continuación se aplican también a este propio documento
 
 | Sección                                    | Línea | Contenido                                               |
 |--------------------------------------------|-------|---------------------------------------------------------|
-| Estructura del documento                   | 48    | Título, propósito y esquema del documento               |
-| Títulos                                    | 67    | Capitalización y calificadores                          |
-| Numeración de las secciones                | 101   | Reglas de numeración de las secciones                   |
-| Reglas de la tabla de contenidos           | 117   | Cuándo insertar una tabla de contenidos                 |
+| Estructura del documento                   | 45    | Título, propósito y esquema del documento               |
+| Títulos                                    | 63    | Capitalización y calificadores                          |
+| Numeración de las secciones                | 95    | Reglas de numeración de las secciones                   |
+| Reglas de la tabla de contenidos           | 121   | Cuándo insertar una tabla de contenidos                 |
 | Párrafos y frases                          | 135   | Construcción de frases y párrafos                       |
-| Salto de línea                             | 150   | Líneas lógicas y saltos de línea forzados               |
-| Listas                                     | 184   | Viñetas, numeración y espaciado                         |
-| Líneas en blanco y espaciado               | 210   | Reglas de espaciado                                     |
-| Bloques de código                          | 224   | Delimitadores, marcadores de lenguaje y código en línea |
-| Formato en línea                           | 242   | Comillas, negrita y cursiva                             |
-| Punto y coma                               | 263   | Prohibición del punto y coma en el texto                |
-| Caracteres especiales                      | 290   | Caracteres de cuadros y emoji                           |
-| Vocabulario español                        | 299   | Términos preferidos y calcos                            |
-| Nombres de secciones por tipo de documento | 336   | Nombres de secciones y elementos de los tipos           |
-| Rasgos tipográficos propios                | 684   | Numeración de capítulos y pseudotítulos                 |
-| Tablas                                     | 704   | Alineación según el texto fuente                        |
-| Nombres de archivos                        | 845   | Denominación de los nuevos archivos de documentación    |
-| Ejemplo                                    | 860   | Ejemplo correcto y ejemplo incorrecto                   |
-| Mantenimiento de los archivos              | 894   | Codificación y fines de línea                           |
-| Pregunta de actualización                  | 906   | Formulación española de la pregunta de actualización    |
-| Frases de activación                       | 914   | Frases españolas y equivalentes ingleses                |
+| Salto de línea                             | 159   | Líneas lógicas y saltos de línea forzados               |
+| Listas                                     | 181   | Viñetas, numeración y espaciado                         |
+| Líneas en blanco y espaciado               | 209   | Reglas de espaciado                                     |
+| Bloques de código                          | 227   | Delimitadores, marcadores de lenguaje y código en línea |
+| Formato en línea                           | 253   | Comillas, negrita y cursiva                             |
+| Punto y coma                               | 261   | Prohibición del punto y coma en el texto                |
+| Caracteres especiales                      | 291   | Caracteres de cuadros y emoji                           |
+| Vocabulario español                        | 291   | Términos preferidos y calcos                            |
+| Nombres de secciones por tipo de documento | 291   | Nombres de secciones y elementos de los tipos           |
+| Rasgos tipográficos propios                | 655   | Numeración de capítulos y pseudotítulos                 |
+| Tablas                                     | 655   | Alineación según el texto fuente                        |
+| Nombres de archivos                        | 835   | Denominación de los nuevos archivos de documentación    |
+| Ejemplo                                    | 835   | Ejemplo correcto y ejemplo incorrecto                   |
+| Mantenimiento de los archivos              | 835   | Codificación y fines de línea                           |
+| Pregunta de actualización                  | 835   | Formulación española de la pregunta de actualización    |
+| Frases de activación                       | 835   | Frases españolas y equivalentes ingleses                |
 
 ## Estructura del documento
 
@@ -57,8 +54,7 @@ Las secciones **Información del documento**e**Historial de versiones** son opci
 
 No añada estas secciones a un documento existente.
 
-No las inserte tampoco en un documento nuevo,
-salvo que la orden de creación lo exija explícitamente.
+No las inserte tampoco en un documento nuevo, salvo que la orden de creación lo exija explícitamente.
 
 Si el documento ya las contiene, actualícelas en cada modificación de contenido.
 
@@ -66,13 +62,11 @@ No utilice títulos del nivel H4 ni más profundos.
 
 ## Títulos
 
-Escriba los nombres de secciones y subsecciones con una mayúscula inicial y siga para
-las demás palabras la ortografía española normal.
+Escriba los nombres de secciones y subsecciones con una mayúscula inicial y siga para las demás palabras la ortografía española normal.
 
 No aplique la capitalización de título inglesa, que pone una mayúscula en cada palabra.
 
-Los nombres propios, las siglas y los nombres de tecnologías conservan su ortografía,
-por ejemplo "Formato XML", "Integración con Microsoft Fabric", "Capa gold en el Lakehouse".
+Los nombres propios, las siglas y los nombres de tecnologías conservan su ortografía, por ejemplo "Formato XML", "Integración con Microsoft Fabric", "Capa gold en el Lakehouse".
 
 Mantenga cortos los nombres de las secciones.
 
@@ -102,33 +96,25 @@ No termine un título con un signo de puntuación.
 
 No numere las secciones por defecto.
 
-La ausencia de numeración simplifica la reorganización de un documento,
-porque el desplazamiento de una sección no exige renumerar las demás.
+La ausencia de numeración simplifica la reorganización de un documento, porque el desplazamiento de una sección no exige renumerar las demás.
 
-Si el documento editado contiene ya una numeración de secciones,
-consérvela y respete el orden correcto de los números.
+Si el documento editado contiene ya una numeración de secciones, consérvela y respete el orden correcto de los números.
 
-Tras añadir, eliminar o desplazar una sección, renumere las secciones
-de modo que los números sigan siendo continuos y respeten el orden del documento.
+Tras añadir, eliminar o desplazar una sección, renumere las secciones de modo que los números sigan siendo continuos y respeten el orden del documento.
 
-El número de una subsección retoma el número de la sección superior,
-por ejemplo `3.1.` bajo la sección `3.`.
+El número de una subsección retoma el número de la sección superior, por ejemplo `3.1.` bajo la sección `3.`.
 
 ## Reglas de la tabla de contenidos
 
 No añada una tabla de contenidos por defecto.
 
-Inserte una tabla de contenidos solo cuando se pida y solo
-si las secciones del documento están numeradas.
+Inserte una tabla de contenidos solo cuando se pida y solo si las secciones del documento están numeradas.
 
-Un archivo de referencia de más de 300 líneas puede contener una tabla de contenidos
-incluso sin numeración de secciones.
+Un archivo de referencia de más de 300 líneas puede contener una tabla de contenidos incluso sin numeración de secciones.
 
-Colóquela al principio del documento, inmediatamente después de la sección opcional
-Información del documento y de la sección opcional Historial de versiones.
+Colóquela al principio del documento, inmediatamente después de la sección opcional Información del documento y de la sección opcional Historial de versiones.
 
-Si esas secciones están ausentes, la tabla de contenidos es la primera sección
-después del título H1.
+Si esas secciones están ausentes, la tabla de contenidos es la primera sección después del título H1.
 
 Actualice la tabla de contenidos tras cada cambio en la estructura del documento.
 
@@ -138,8 +124,7 @@ Escriba frases cortas.
 
 Para las descripciones técnicas, utilice una frase por párrafo.
 
-Esta disposición sigue siendo legible en los editores de texto, en la terminal y en
-las diferencias de versiones.
+Esta disposición sigue siendo legible en los editores de texto, en la terminal y en las diferencias de versiones.
 
 Separe cada frase con una línea en blanco.
 
@@ -153,33 +138,23 @@ No corte el texto a un ancho de columna fijo.
 
 Cada frase ocupa una línea lógica.
 
-Una frase puede ser larga cuando el pensamiento es largo,
-el editor o el navegador corta el texto al mostrarlo.
+Una frase puede ser larga cuando el pensamiento es largo, el editor o el navegador corta el texto al mostrarlo.
 
-Inserte un salto de línea forzado solo cuando el contenido fuente lo exija,
-por ejemplo en un bloque de código o en un diagrama.
+Inserte un salto de línea forzado solo cuando el contenido fuente lo exija, por ejemplo en un bloque de código o en un diagrama.
 
 Para un documento existente, su propia convención de corte prevalece sobre esta regla.
 
-Detecte si el documento corta la prosa a un ancho fijo o si conserva líneas lógicas,
-mantenga esa convención y no la cambie salvo que la orden la cubra.
+Detecte si el documento corta la prosa a un ancho fijo o si conserva líneas lógicas, mantenga esa convención y no la cambie salvo que la orden la cubra.
 
-Las reglas del repositorio, como un `STYLE.md` que exige líneas de como máximo
-100 caracteres, fijan la convención para los archivos nuevos y deciden los casos ambiguos.
+Las reglas del repositorio, como un `STYLE.md` que exige líneas de como máximo 100 caracteres, fijan la convención para los archivos nuevos y deciden los casos ambiguos.
 
-Utilice `scripts/reflow-prose.py --wrap --width N` para aplicar un ancho fijo
-y `scripts/reflow-prose.py --unwrap` para reunir las líneas cortadas en líneas lógicas.
+Utilice `scripts/reflow-prose.py --wrap --width N` para aplicar un ancho fijo y `scripts/reflow-prose.py --unwrap` para reunir las líneas cortadas en líneas lógicas.
 
-El modo wrap solo corta las líneas, el modo unwrap solo las reúne,
-y ambos dejan intactas las tablas, los bloques de código y los bloques de código indentados.
+El modo wrap solo corta las líneas, el modo unwrap solo las reúne, y ambos dejan intactas las tablas, los bloques de código y los bloques de código indentados.
 
-La maquetación de un documento producido sigue `conventions/prose-layout.md` - esta base
-describe la convención `separated`, y los parámetros de admisión `line-wrapping`,
-`sentence-spacing` y `wrap-width` pueden elegir `flowing`,
-`bounded` o `justified` en la creación.
+La maquetación de un documento producido sigue `conventions/prose-layout.md` - esta base describe la convención `separated`, y los parámetros de admisión `line-wrapping`, `sentence-spacing` y `wrap-width` pueden elegir `flowing`, `bounded` o `justified` en la creación.
 
-La detección de la maquetación de un documento existente sigue `conventions/prose-layout.md`
-y nunca presupone una convención por defecto.
+La detección de la maquetación de un documento existente sigue `conventions/prose-layout.md` y nunca presupone una convención por defecto.
 
 ## Listas
 
@@ -187,12 +162,9 @@ Utilice el guion (`-`) para los elementos con viñeta.
 
 No numere los elementos de lista por defecto.
 
-Utilice una numeración para pasos ejecutados en secuencia,
-cuando el documento editado ya la emplea en la lista en cuestión o cuando la orden
-de modificación lo exige explícitamente.
+Utilice una numeración para pasos ejecutados en secuencia, cuando el documento editado ya la emplea en la lista en cuestión o cuando la orden de modificación lo exige explícitamente.
 
-Si la lista está numerada, mantenga los números continuos tras añadir o eliminar
-elementos.
+Si la lista está numerada, mantenga los números continuos tras añadir o eliminar elementos.
 
 Inserte una línea en blanco antes de la lista y una línea en blanco después.
 
@@ -204,8 +176,7 @@ Inserte una línea en blanco entre un elemento padre y su sublista.
 
 Indente la sublista al nivel del elemento padre.
 
-Escriba las listas de tareas como `- [ ]` para un elemento abierto y `- [x]` para
-un elemento terminado.
+Escriba las listas de tareas como `- [ ]` para un elemento abierto y `- [x]` para un elemento terminado.
 
 ## Líneas en blanco y espaciado
 
@@ -225,34 +196,27 @@ No deje espacios al final de una línea.
 
 Delimite cada bloque de código con tres comillas invertidas.
 
-Indique el marcador de lenguaje solo cuando el bloque contenga código en un lenguaje
-de programación, de marcado o de datos.
+Indique el marcador de lenguaje solo cuando el bloque contenga código en un lenguaje de programación, de marcado o de datos.
 
-Los bloques de texto plano, de prompts, de salidas de consola o stdout, de árboles de
-directorios, de diagramas o de tablas quedan sin marcador - `text` y `txt` también
-cuentan como marcadores, y un documento que los emplea de forma coherente conserva su convención.
+Los bloques de texto plano, de prompts, de salidas de consola o stdout, de árboles de directorios, de diagramas o de tablas quedan sin marcador - `text` y `txt` también cuentan como marcadores, y un documento que los emplea de forma coherente conserva su convención.
 
 No deje una línea en blanco en primera ni en última posición dentro del bloque.
 
 Mantenga los bloques de código concisos y ligados al tema descrito.
 
-Escriba los nombres de archivos y de directorios, los comandos, los nombres de columnas
-y los valores como código en línea, por ejemplo `docs/directrices`, `SELECT`, `Fact_Sales`.
+Escriba los nombres de archivos y de directorios, los comandos, los nombres de columnas y los valores como código en línea, por ejemplo `docs/directrices`, `SELECT`, `Fact_Sales`.
 
 ## Formato en línea
 
 Para el texto normal, utilice los caracteres básicos sin variantes tipográficas.
 
-Utilice las comillas dobles rectas ASCII (`"`)
-en lugar de las variantes tipográficas como las comillas latinas.
+Utilice las comillas dobles rectas ASCII (`"`) en lugar de las variantes tipográficas como las comillas latinas.
 
 Utilice el apóstrofo recto ASCII (`'`) en lugar del apóstrofo tipográfico.
 
-La ortografía española abre las interrogaciones y las exclamaciones con los signos
-`¿` y `¡`, que son signos ortográficos y no variantes tipográficas.
+La ortografía española abre las interrogaciones y las exclamaciones con los signos `¿` y `¡`, que son signos ortográficos y no variantes tipográficas.
 
-Si el documento editado sigue de forma coherente otra convención,
-conserve la convención de ese documento.
+Si el documento editado sigue de forma coherente otra convención, conserve la convención de ese documento.
 
 Escriba las definiciones de términos en negrita de la forma **Término**: definición.
 
@@ -268,8 +232,7 @@ Enlace dos oraciones estrechamente relacionadas con una coma.
 
 Cuando las oraciones expresan pensamientos distintos, divídalas en frases separadas.
 
-La regla no se aplica a los bloques de código, al código en línea ni a las rutas de
-archivos.
+La regla no se aplica a los bloques de código, al código en línea ni a las rutas de archivos.
 
 ### Correcto
 
@@ -289,8 +252,7 @@ El nombre lleva el sentido; el comentario lleva la justificación.
 
 ## Caracteres especiales
 
-Los caracteres de dibujo de cuadros están permitidos en los bloques de código, los
-diagramas y los esquemas.
+Los caracteres de dibujo de cuadros están permitidos en los bloques de código, los diagramas y los esquemas.
 
 No sustituya los caracteres de cuadros por `+`, `-` u otras aproximaciones ASCII.
 
@@ -300,8 +262,7 @@ No utilice emoji salvo que se pida explícitamente.
 
 Escriba un español correcto y evite los calcos aleatorios del inglés.
 
-No añada terminaciones españolas a palabras inglesas
-cuando existe un equivalente español natural.
+No añada terminaciones españolas a palabras inglesas cuando existe un equivalente español natural.
 
 | En lugar de      | Utilice              |
 |------------------|----------------------|
@@ -319,19 +280,13 @@ cuando existe un equivalente español natural.
 | el deadline      | la fecha límite      |
 | soportar         | admitir              |
 
-Los nombres propios establecidos, los nombres de productos y los términos de arquitectura
-conservan su forma original, por ejemplo Microsoft Fabric, Lakehouse, Warehouse,
-Power BI, Workspace.
+Los nombres propios establecidos, los nombres de productos y los términos de arquitectura conservan su forma original, por ejemplo Microsoft Fabric, Lakehouse, Warehouse, Power BI, Workspace.
 
-Los términos técnicos establecidos como préstamos también quedan inalterados, por
-ejemplo commit, pull request, merge, branch, repository, pipeline, cache, backend,
-frontend, framework, endpoint, backlog y ticket.
+Los términos técnicos establecidos como préstamos también quedan inalterados, por ejemplo commit, pull request, merge, branch, repository, pipeline, cache, backend, frontend, framework, endpoint, backlog y ticket.
 
-Escriba los nombres técnicos procedentes del sistema fuente exactamente como aparecen
-en él.
+Escriba los nombres técnicos procedentes del sistema fuente exactamente como aparecen en él.
 
-En los títulos de los ejemplos, utilice los nombres de secciones españoles,
-por ejemplo "Contenido de ejemplo", "Correcto" e "Incorrecto".
+En los títulos de los ejemplos, utilice los nombres de secciones españoles, por ejemplo "Contenido de ejemplo", "Correcto" e "Incorrecto".
 
 ## Nombres de secciones por tipo de documento
 
@@ -666,8 +621,7 @@ Elija el nombre de sección español según el tipo de documento en la tabla sig
 
 ### Elementos propios de los tipos
 
-Algunos tipos de documento fijan también títulos, esquemas de títulos y claves de
-campos españoles.
+Algunos tipos de documento fijan también títulos, esquemas de títulos y claves de campos españoles.
 
 | Tipo de documento        | Elemento                                | Forma española                                                                      |
 |--------------------------|-----------------------------------------|-------------------------------------------------------------------------------------|
@@ -683,14 +637,11 @@ campos españoles.
 
 ## Rasgos tipográficos propios
 
-Los documentos formales españoles numeran a menudo los capítulos y los subcapítulos,
-por ejemplo `# 1 Datos generales` y `## 1.1 Objeto`.
+Los documentos formales españoles numeran a menudo los capítulos y los subcapítulos, por ejemplo `# 1 Datos generales` y `## 1.1 Objeto`.
 
-También pueden emplear pseudotítulos en negrita como `**Nota**`,
-`**Importante**` o `**Descripción:**` en lugar de títulos de secciones.
+También pueden emplear pseudotítulos en negrita como `**Nota**`, `**Importante**` o `**Descripción:**` en lugar de títulos de secciones.
 
-Una tabla de metadatos con encabezado vacío puede sustituir al comentario de versión
-en la convención española del documento de proyecto.
+Una tabla de metadatos con encabezado vacío puede sustituir al comentario de versión en la convención española del documento de proyecto.
 
 ```markdown
 |                      |                          |
@@ -703,37 +654,29 @@ Conserve estos rasgos al editar según `conventions/markdown-dialects.md`.
 
 ## Tablas
 
-Las tablas deben seguir siendo legibles en la vista de texto antes de que un lector
-Markdown las procese.
+Las tablas deben seguir siendo legibles en la vista de texto antes de que un lector Markdown las procese.
 
-La alineación de las columnas y el relleno uniforme de las celdas son el objetivo
-principal del formateo.
+La alineación de las columnas y el relleno uniforme de las celdas son el objetivo principal del formateo.
 
 ### Delimitadores
 
 Separe las columnas con la barra vertical (`|`).
 
-Ponga un espacio después de la barra que abre una celda y un espacio antes de la barra
-que la cierra.
+Ponga un espacio después de la barra que abre una celda y un espacio antes de la barra que la cierra.
 
 No añada más espacios alrededor de las barras que el único requerido.
 
-Comience cada línea - encabezado, línea de separación y línea de datos - con una sola
-barra vertical.
+Comience cada línea - encabezado, línea de separación y línea de datos - con una sola barra vertical.
 
 Una doble barra al principio de la línea (`||`) se interpreta como una primera celda vacía.
 
-La herramienta de formateo la convierte entonces en una columna vacía adicional,
-lo que daña la estructura de la tabla sin limitarse a desplazarla.
+La herramienta de formateo la convierte entonces en una columna vacía adicional, lo que daña la estructura de la tabla sin limitarse a desplazarla.
 
-Escriba una primera celda deliberadamente vacía como `| |` y solo
-cuando la tabla la necesite de verdad.
+Escriba una primera celda deliberadamente vacía como `| |` y solo cuando la tabla la necesite de verdad.
 
-Una celda vacía solo está permitida en una columna que la línea de separación declara -
-su celda de separación debe contener al menos un guion.
+Una celda vacía solo está permitida en una columna que la línea de separación declara - su celda de separación debe contener al menos un guion.
 
-Una columna vacía en todas las líneas, incluido el encabezado, no está nunca permitida -
-retírela.
+Una columna vacía en todas las líneas, incluido el encabezado, no está nunca permitida - retírela.
 
 ### Línea de separación
 
@@ -741,15 +684,13 @@ Coloque la línea de separación inmediatamente después del encabezado.
 
 La línea de separación contiene únicamente guiones y barras verticales.
 
-Cada celda de la línea de separación contiene al menos un guion - una celda de espacios
-no declara la columna.
+Cada celda de la línea de separación contiene al menos un guion - una celda de espacios no declara la columna.
 
 Los guiones llegan hasta las barras verticales sin espacio.
 
 La anchura de un separador de columna equivale a la anchura de la columna más dos guiones.
 
-Los dos guiones adicionales representan el espacio antes del valor de la celda y
-el espacio después.
+Los dos guiones adicionales representan el espacio antes del valor de la celda y el espacio después.
 
 La anchura mínima de una columna es de tres caracteres.
 
@@ -767,47 +708,36 @@ Utilice la alineación a la izquierda en todas las celdas.
 
 ### Anchura de las columnas
 
-La anchura de una columna es el mayor número de caracteres de todas las celdas de esa
-columna, incluida la celda de encabezado.
+La anchura de una columna es el mayor número de caracteres de todas las celdas de esa columna, incluida la celda de encabezado.
 
-Mida la anchura como la longitud del **texto fuente** de la celda,
-no del texto mostrado.
+Mida la anchura como la longitud del **texto fuente** de la celda, no del texto mostrado.
 
 Esta es la regla más importante del formateo de tablas.
 
-Cuente cada carácter presente en la fuente Markdown, incluidos todos los caracteres
-de formato.
+Cuente cada carácter presente en la fuente Markdown, incluidos todos los caracteres de formato.
 
 No retire, no interprete ni agrupe ningún carácter antes de medir.
 
-El lector Markdown oculta las comillas invertidas y los asteriscos,
-esos caracteres están sin embargo presentes en la fuente y deben contarse.
+El lector Markdown oculta las comillas invertidas y los asteriscos, esos caracteres están sin embargo presentes en la fuente y deben contarse.
 
-Los elementos siguientes forman parte del contenido de la celda y entran en la medida
-de la anchura.
+Los elementos siguientes forman parte del contenido de la celda y entran en la medida de la anchura.
 
 - Las comillas invertidas del código en línea, por ejemplo la celda `` `nombre.valor` `` a 13 caracteres, no 11.
-- Las dobles comillas invertidas alrededor de valores como códigos y números,
-  por ejemplo la celda `` `` 00 `` `` a 6 caracteres, no 2.
+- Las dobles comillas invertidas alrededor de valores como códigos y números, por ejemplo la celda `` `` 00 `` `` a 6 caracteres, no 2.
 - Los asteriscos de la cursiva, por ejemplo la celda `*cursiva*` a 9 caracteres, no 7.
 - Los dobles asteriscos de la negrita, por ejemplo la celda `**negrita**` a 11 caracteres, no 7.
 - Los guiones bajos del formato, por ejemplo la celda `_texto_` a 7 caracteres, no 5.
 - Los espacios, la puntuación y todos los demás caracteres visibles en la fuente.
 
-Las letras acentuadas y la ñ cuentan cada una como un carácter,
-por ejemplo la palabra `Frecuencia` tiene 10 caracteres.
+Las letras acentuadas y la ñ cuentan cada una como un carácter, por ejemplo la palabra `Frecuencia` tiene 10 caracteres.
 
-Escriba las letras acentuadas en forma compuesta, como un único carácter Unicode,
-para que la medida de la anchura coincida con el número de caracteres visibles.
+Escriba las letras acentuadas en forma compuesta, como un único carácter Unicode, para que la medida de la anchura coincida con el número de caracteres visibles.
 
-El error de formateo más frecuente consiste en medir la anchura del texto mostrado
-en lugar de la del texto fuente.
+El error de formateo más frecuente consiste en medir la anchura del texto mostrado en lugar de la del texto fuente.
 
-La celda `` ` api/configuracion ` `` tiene 21 caracteres en la fuente,
-el lector sin embargo solo muestra 19.
+La celda `` ` api/configuracion ` `` tiene 21 caracteres en la fuente, el lector sin embargo solo muestra 19.
 
-El uso de 19 en lugar de 21 produce una columna demasiado estrecha y barras verticales
-desplazadas en la vista de texto.
+El uso de 19 en lugar de 21 produce una columna demasiado estrecha y barras verticales desplazadas en la vista de texto.
 
 ### Compactado
 
@@ -817,8 +747,7 @@ Retire el relleno que sobrepasa la celda más ancha de cada columna.
 
 Recalcule tras el compactado la línea de separación y el relleno de todas las celdas.
 
-Una tabla compactada tiene las menores anchuras de columna que bastan para mostrar
-correctamente todas las celdas.
+Una tabla compactada tiene las menores anchuras de columna que bastan para mostrar correctamente todas las celdas.
 
 La versión compactada es la versión correcta.
 
@@ -826,8 +755,7 @@ La versión compactada es la versión correcta.
 
 Evite las celdas multilínea.
 
-Si una celda debe cortarse,
-aplique las mismas reglas de formateo en todas las líneas de la tabla.
+Si una celda debe cortarse, aplique las mismas reglas de formateo en todas las líneas de la tabla.
 
 ### Contenido de ejemplo
 
@@ -844,16 +772,13 @@ Las anchuras de columna son de 10, 8 y 13 caracteres.
 
 ## Nombres de archivos
 
-Escriba los nombres de los nuevos archivos de documentación en minúsculas y separe las
-palabras con guiones bajos, por ejemplo `especificacion_tecnica.md`.
+Escriba los nombres de los nuevos archivos de documentación en minúsculas y separe las palabras con guiones bajos, por ejemplo `especificacion_tecnica.md`.
 
 No utilice letras acentuadas ni espacios en los nombres de los archivos nuevos.
 
-Conserve los nombres convenidos en su forma original, por ejemplo `README.md`,
-`CHANGELOG.md` o `ESPECIFICACION.md`.
+Conserve los nombres convenidos en su forma original, por ejemplo `README.md`, `CHANGELOG.md` o `ESPECIFICACION.md`.
 
-Prefiera las palabras completas a las abreviaturas que la petición no emplea,
-por ejemplo `informe_de_fusion.md` en lugar de `idf_informe.md`.
+Prefiera las palabras completas a las abreviaturas que la petición no emplea, por ejemplo `informe_de_fusion.md` en lugar de `idf_informe.md`.
 
 El nombre del archivo debe corresponder al tema del documento.
 
@@ -897,17 +822,13 @@ Conserve el estilo de los fines de línea y la codificación del documento que e
 
 Cree los archivos nuevos con codificación UTF-8.
 
-No cambie las convenciones de un documento existente para la numeración de secciones,
-la numeración de listas y las secciones opcionales, salvo que la orden de modificación
-las cubra.
+No cambie las convenciones de un documento existente para la numeración de secciones, la numeración de listas y las secciones opcionales, salvo que la orden de modificación las cubra.
 
 Al editar, limite los cambios al alcance de la orden.
 
 ## Pregunta de actualización
 
-Cuando haya cambios entrantes listos para recuperarse en el repositorio de la habilidad,
-la pregunta de actualización es
-`Hay una actualización de la habilidad disponible (<n> commits nuevos). ¿Actualizar ahora u omitir en esta sesión?`.
+Cuando haya cambios entrantes listos para recuperarse en el repositorio de la habilidad, la pregunta de actualización es `Hay una actualización de la habilidad disponible (<n> commits nuevos). ¿Actualizar ahora u omitir en esta sesión?`.
 
 Las opciones de respuesta son `Actualizar ahora` y `Omitir en esta sesión`.
 
@@ -915,8 +836,7 @@ Las opciones de respuesta son `Actualizar ahora` y `Omitir en esta sesión`.
 
 Las peticiones dirigidas a esta habilidad pueden formularse en español.
 
-Las frases siguientes activan la habilidad del mismo modo que sus equivalentes
-ingleses en `languages/en.md`.
+Las frases siguientes activan la habilidad del mismo modo que sus equivalentes ingleses en `languages/en.md`.
 
 Trate una petición que coincida con una frase de la tabla como su equivalente inglés.
 
