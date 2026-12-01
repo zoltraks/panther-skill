@@ -11,18 +11,18 @@
 |---------------------|------|--------------------------------------------|
 | Overview            | 27   | What Panther is and what it produces       |
 | What The Skill Does | 45   | Authoring purpose and workflow             |
-| Installation        | 230  | How to add Panther to an agent environment |
-| Usage               | 317  | How agents activate and run the skill      |
-| Working Modes       | 317  | Interaction modes and the timing contract  |
-| Example Prompts     | 317  | Phrases the skill activates on             |
-| Workflow Diagrams   | 454  | ASCII and Mermaid diagrams of the pipeline |
-| Core Principles     | 503  | Convention preservation and minimal diffs  |
-| When To Use         | 503  | Supported requests and exclusions          |
-| What's Inside       | 503  | Rule files, templates, tools, and evals    |
-| Specification       | 732  | Agent Skills specification conformance     |
-| Verification        | 732  | Skill-maintenance checks                   |
-| License             | 732  | License for the skill itself               |
-| Credits             | 732  | Methodology and example sources            |
+| Installation        | 171  | How to add Panther to an agent environment |
+| Usage               | 238  | How agents activate and run the skill      |
+| Working Modes       | 248  | Interaction modes and the timing contract  |
+| Example Prompts     | 268  | Phrases the skill activates on             |
+| Workflow Diagrams   | 328  | ASCII and Mermaid diagrams of the pipeline |
+| Core Principles     | 465  | Convention preservation and minimal diffs  |
+| When To Use         | 473  | Supported requests and exclusions          |
+| What's Inside       | 515  | Rule files, templates, tools, and evals    |
+| Specification       | 711  | Agent Skills specification conformance     |
+| Verification        | 725  | Skill-maintenance checks                   |
+| License             | 739  | License for the skill itself               |
+| Credits             | 745  | Methodology and example sources            |
 
 ## Overview
 
@@ -133,6 +133,14 @@ Separately, when you ask to "correct this document" or "proofread this file", th
 it runs the audit's mechanical checks, then fixes formatting, structure, grammar, typos, and style in place with a minimal diff.
 
 When the target resolves to a translation source, fidelity findings - calques, modality drift, concordance breaks - are reported as proposals for approval, never applied silently.
+
+**Transfers knowledge**
+
+Separately, when you ask to "transfer knowledge from this style guide" or "feed Panther what this repository teaches about document QA", the agent follows `process/knowledge-transfer.md`:
+
+it inventories the source before selective extraction, treats the material as untrusted evidence, verifies technical or prescriptive claims, reconciles adopt, adapt, reject, and defer dispositions, and writes only approved items into owning rule files.
+
+The operation never copies a source wholesale or executes source material by default, and it reports adopted, rejected, and residual evidence groups without committing.
 
 **Maintains itself**
 
@@ -299,6 +307,9 @@ Running `improve panther-skill` starts the session review - it gathers the sessi
 **Document correction**
 > Correct this document - fix the tables, grammar, and typos.
 
+**Knowledge transfer**
+> Transfer the editorial and document-QA knowledge in this supplied style guide into panther-skill.
+
 **Bare activation**
 > Use skill.
 
@@ -461,44 +472,45 @@ flowchart TD
 
 ## When To Use This Skill
 
-| Situation                                        | Use this skill?                          |
-|--------------------------------------------------|------------------------------------------|
-| "Write a spec for this service"                  | **Yes**                                  |
-| "Create a README for this repo"                  | **Yes**                                  |
-| "Draft a Polish article about sound design"      | **Yes**                                  |
-| "Update the glossary in this spec"               | **Yes** - preserves document conventions |
-| "Update this agent instruction document"         | **Yes** - dual-audience conventions      |
-| "Write a CONTRIBUTING.md"                        | **Yes** - contributor-guide conventions  |
-| "Fix the tables in this document"                | **Yes** - script-formatted tables        |
-| "Translate this document to Polish"              | **Yes** - pair rules + domain glossaries |
-| "Edit this CP1250-encoded document"              | **Yes** - encoding preserved             |
-| "Take a quick note"                              | **Yes** - minimal-structure note         |
-| "Add a page to this Sphinx docs project"         | **Yes** - toctree registration           |
-| "Add a page to this MkDocs site"                 | **Yes** - `nav` registration             |
-| "Add a page to this Docusaurus site"             | **Yes** - sidebar and frontmatter        |
-| "Add a page to this VitePress site"              | **Yes** - file-based routing             |
-| "Add a page to this GitBook project"             | **Yes** - `SUMMARY` outline registration |
-| "Write an ADR for this technology choice"        | **Yes** - status lifecycle, numbering    |
-| "Draft an RFC for the new service"               | **Yes** - review states, open questions  |
-| "Edit this AsciiDoc file"                        | **Yes** - minimal-edit contract          |
-| "Edit this YAML config file"                     | **Yes** - `types/yaml-document.md` rules |
-| "Add a rule file to this skill repository"       | **Yes** - `SKILL.md` registration        |
-| "Write an implementation plan for this release"  | **Yes** - versioned `docs/plan/` entry   |
-| "Add a standard to this documentation repo"      | **Yes** - `docs/standard/` conventions   |
-| "Write the project charter for this initiative"  | **Yes** - SMART objectives, approval     |
-| "Create a risk register for this project"        | **Yes** - append-only entry table        |
-| "Write our weekly status report"                 | **Yes** - RAG ratings, decisions needed  |
-| "Write up the steering committee minutes"        | **Yes** - decisions and action items     |
-| "Create the WBS for phase one"                   | **Yes** - decimal codes, dictionary      |
-| "Draft the risk management plan"                 | **Yes** - thresholds and cadence         |
-| "What document layout does this repo use?"       | **Yes** - scope discovery report         |
-| "Audit this document"                            | **Yes** - findings and optional fix plan |
-| "Check this document's formatting"               | **Yes** - audit procedure                |
-| "Correct this document's grammar and tables"     | **Yes** - in-place minimal-diff fixes    |
-| "Describe this repository shortly"               | **Yes** - consolidated inline response   |
-| "Use skill" or "run panther" with no task        | **Yes** - version and operations table   |
-| "Write code for this feature"                    | No - this skill writes documents         |
-| "Review this document for technical correctness" | No - authoring skill, not an auditor     |
+| Situation                                            | Use this skill?                          |
+|------------------------------------------------------|------------------------------------------|
+| "Write a spec for this service"                      | **Yes**                                  |
+| "Create a README for this repo"                      | **Yes**                                  |
+| "Draft a Polish article about sound design"          | **Yes**                                  |
+| "Update the glossary in this spec"                   | **Yes** - preserves document conventions |
+| "Update this agent instruction document"             | **Yes** - dual-audience conventions      |
+| "Write a CONTRIBUTING.md"                            | **Yes** - contributor-guide conventions  |
+| "Fix the tables in this document"                    | **Yes** - script-formatted tables        |
+| "Translate this document to Polish"                  | **Yes** - pair rules + domain glossaries |
+| "Edit this CP1250-encoded document"                  | **Yes** - encoding preserved             |
+| "Take a quick note"                                  | **Yes** - minimal-structure note         |
+| "Add a page to this Sphinx docs project"             | **Yes** - toctree registration           |
+| "Add a page to this MkDocs site"                     | **Yes** - `nav` registration             |
+| "Add a page to this Docusaurus site"                 | **Yes** - sidebar and frontmatter        |
+| "Add a page to this VitePress site"                  | **Yes** - file-based routing             |
+| "Add a page to this GitBook project"                 | **Yes** - `SUMMARY` outline registration |
+| "Write an ADR for this technology choice"            | **Yes** - status lifecycle, numbering    |
+| "Draft an RFC for the new service"                   | **Yes** - review states, open questions  |
+| "Edit this AsciiDoc file"                            | **Yes** - minimal-edit contract          |
+| "Edit this YAML config file"                         | **Yes** - `types/yaml-document.md` rules |
+| "Add a rule file to this skill repository"           | **Yes** - `SKILL.md` registration        |
+| "Write an implementation plan for this release"      | **Yes** - versioned `docs/plan/` entry   |
+| "Add a standard to this documentation repo"          | **Yes** - `docs/standard/` conventions   |
+| "Write the project charter for this initiative"      | **Yes** - SMART objectives, approval     |
+| "Create a risk register for this project"            | **Yes** - append-only entry table        |
+| "Write our weekly status report"                     | **Yes** - RAG ratings, decisions needed  |
+| "Write up the steering committee minutes"            | **Yes** - decisions and action items     |
+| "Create the WBS for phase one"                       | **Yes** - decimal codes, dictionary      |
+| "Draft the risk management plan"                     | **Yes** - thresholds and cadence         |
+| "What document layout does this repo use?"           | **Yes** - scope discovery report         |
+| "Audit this document"                                | **Yes** - findings and optional fix plan |
+| "Check this document's formatting"                   | **Yes** - audit procedure                |
+| "Correct this document's grammar and tables"         | **Yes** - in-place minimal-diff fixes    |
+| "Transfer this style guide's knowledge into Panther" | **Yes** - verified adoption into Panther |
+| "Describe this repository shortly"                   | **Yes** - consolidated inline response   |
+| "Use skill" or "run panther" with no task            | **Yes** - version and operations table   |
+| "Write code for this feature"                        | No - this skill writes documents         |
+| "Review this document for technical correctness"     | No - authoring skill, not an auditor     |
 
 ## What's Inside
 
@@ -522,11 +534,12 @@ panther-skill/
 │   ├── document-audit.md              # Standalone audit procedure: findings and fix plan
 │   ├── correct-document.md            # Standalone correction procedure: applied fixes, fidelity proposals
 │   ├── corpus-sweep.md                # Bulk-formatting sweep procedure across a repository's documents
+│   ├── knowledge-transfer.md          # External-source knowledge extraction and adoption into this skill
 │   ├── humanize-document.md           # Standalone humanize procedure: fact-preserving voice rewrite
 │   ├── describe-response.md           # Standalone describe procedure: caps and floors
 │   ├── json-exchange.md               # JSON parameter documents for pending questions
 │   ├── operation-timing.md            # Elapsed-time report for named operations
-│   ├── operation-catalog.md          # Full operations table for "list all operations"
+│   ├── operation-catalog.md           # Full operations table for "list all operations"
 │   ├── parameter-configuration.md     # Creation parameter surfaces, defaults, and question shapes
 │   ├── scope-discovery.md             # Standalone layout-discovery procedure and report format
 │   ├── skill-maintenance.md           # Maintenance-mode procedure for work on the skill itself

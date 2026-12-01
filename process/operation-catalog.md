@@ -83,6 +83,7 @@ Answer with the operations table below, reproduced inline and re-aligned to sour
 | supplement               | Derive    | documents continuing a parent's numbering                                       |
 | layout discovery         | Discover  | document-layout census and scope classification                                 |
 | skill adjustment         | Maintain  | changes to this skill repository                                                |
+| knowledge transfer       | Maintain  | verified external-source knowledge adopted into owning Panther rule files       |
 | session review           | Maintain  | session lessons harvested into the rule corpus                                  |
 | enablement               | Enable    | bare-activation standby with version and operations table                       |
 | self-update check        | Enable    | upstream check on working modes or explicit request                             |

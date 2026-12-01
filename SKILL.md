@@ -4,12 +4,13 @@ description: >-
   Write, edit, reformat, audit, or translate plain-text-readable Markdown and preserve existing
   document conventions. Use for README files, agent instructions, notes, or technical prose
   in English, Polish, German, French, and Spanish. Supports minimal edits in AsciiDoc and reST.
+  Transfer verified external editorial, Markdown, translation, or document-QA knowledge into the skill.
 license: MIT
 compatibility: >-
   Requires local text-file access and Python for encoding detection and document checks.
   Git and network access are used for upstream checks.
 metadata:
-  version: "1.8.8"
+  version: "1.8.9"
   author: Filip Golewski
 ---
 
@@ -61,6 +62,7 @@ Use the host's question mechanism when available and ask directly if the host ha
 |-----------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------|
 | Create or edit a document                                             | [Authoring rules](principles/authoring-rules.md) and [document workflow](process/document-workflow.md) |
 | Translate, reformat, correct, audit, or describe an existing document | Select the procedure from the [process index](process/README.md).                                      |
+| Transfer external knowledge into this skill                           | [Knowledge transfer](process/knowledge-transfer.md)                                                    |
 | Maintain this package                                                 | [Skill maintenance](process/skill-maintenance.md)                                                      |
 
 Load the matching language rules and add a type, scope, or convention rule only when applicable.

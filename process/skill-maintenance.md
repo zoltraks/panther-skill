@@ -50,6 +50,7 @@ Every "work on panther-skill" trigger opens the maintenance menu - an informatio
   The request then leaves maintenance mode and follows `process/document-workflow.md`, using the installed package.
 - **Adjust the skill** - the user describes a behavior change or new rules.
   Continue under this file: read the governing set in Intake, then apply the change.
+  When the described change adopts external knowledge, follow `process/knowledge-transfer.md` as the specialized adjustment procedure.
 - **Improve the skill from this session** - review the session's conversation, gather the lessons, and land them in the rule corpus. Follow `process/session-review.md`.
 
 The list is informational - present it, then wait for the user's pick.
