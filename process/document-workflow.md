@@ -300,6 +300,8 @@ The detected scope decides the target directory for new documents, overrides the
 
 Apply the language file rules to the content you write even inside a dialect document - sentence shape, vocabulary, and terminology still follow the language rules.
 
+On documents spanning several sections, run the language linter on the draft before the closeout battery - `scripts/lint-english.py` catches spaced-hyphen clause joins and stray semicolons early, and fixing them per section beats finding ten at delivery.
+
 For a requested reformatting, prefer the dedicated tools over hand edits:
 
 The `scripts/normalize-chars.py` tool maps typographic characters to ASCII, `scripts/split-sentences.py` separates packed sentences onto individual logical lines, `scripts/reflow-prose.py --wrap --width N` wraps prose and `--unwrap` joins wrapped continuations back into logical lines, `scripts/format-table.py` realigns tables, `scripts/align-comments.py` aligns `#` comments inside plain-text and shell blocks.
