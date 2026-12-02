@@ -38,6 +38,12 @@ Use one sentence per paragraph for technical descriptions - the `separated` pros
 
 Separate every sentence with a blank line.
 
+A standalone information item - a date, a method statement, a scope note - gets its own paragraph, so related items still render on separate lines in formatted output.
+
+Adjacent non-blank lines collapse into a single paragraph under HTML rendering conventions, so a blank line is the only separator that produces separate rendered lines.
+
+Write a labeled information item in the plain form `Label: value.` - the label leads as a plain word, not bold or code formatting, so the sentence opens with a word.
+
 A sentence may contain several related clauses if they express a single thought.
 
 ## The Document's Own Conventions Win
@@ -146,6 +152,8 @@ A `types/` file may add or override rules for its document type, it never replac
 Use straight ASCII double quotes (`"`) and apostrophes (`'`) in prose, unless the edited document consistently follows another convention.
 
 Do not use the semicolon character in running prose, join related clauses with a comma or split them into sentences.
+
+When an enumeration grows beyond a few items, write it as a list rather than chaining clauses with semicolons or commas.
 
 Do not use emoji unless explicitly requested.
 

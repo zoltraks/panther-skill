@@ -16,16 +16,16 @@ Follow it for every document task, whether the result is a new file, an edit to 
 |----------------------------|------|----------------------------------------------------|
 | Intake                     | 30   | Task classification and mode routing               |
 | Parameter Resolution       | 67   | Defaults, acceptance gate, and parameter questions |
-| Question Surfaces          | 151  | Answer caps, guessed options, Cancel, ordering     |
-| Detection                  | 193  | Encoding, dialect, and convention detection        |
-| Scope Detection            | 227  | Project-layout signals and scope selection         |
-| Rule Selection             | 271  | Layered rule-file loading order                    |
-| Section Plan               | 313  | Type-driven structure, selection, and format       |
-| Plan Confirmation          | 357  | The pre-execution proceed/adjust/cancel gate       |
-| Drafting And Editing       | 369  | Templates, minimal diff, and reformatting tools    |
-| Editing Governed Documents | 369  | Governed-set inventory and rename discipline       |
-| Validation                 | 369  | Mechanical checks before delivery                  |
-| Delivery                   | 369  | Confirmation gates and reporting                   |
+| Question Surfaces          | 118  | Answer caps, guessed options, Cancel, ordering     |
+| Detection                  | 151  | Encoding, dialect, and convention detection        |
+| Scope Detection            | 193  | Project-layout signals and scope selection         |
+| Rule Selection             | 227  | Layered rule-file loading order                    |
+| Section Plan               | 252  | Type-driven structure, selection, and format       |
+| Plan Confirmation          | 271  | The pre-execution proceed/adjust/cancel gate       |
+| Drafting And Editing       | 287  | Templates, minimal diff, and reformatting tools    |
+| Editing Governed Documents | 317  | Governed-set inventory and rename discipline       |
+| Validation                 | 339  | Mechanical checks before delivery                  |
+| Delivery                   | 361  | Confirmation gates and reporting                   |
 
 ## Intake
 
@@ -311,6 +311,8 @@ Order mutating passes so content-changing fixes come first - character normaliza
 The `scripts/lint-polish.py` tool therefore belongs in the fix phase, not only in the final validation sweep.
 
 Pass `--payload-markdown` to the payload-aware tools only when the request covers embedded payload documents - payload content stays opaque otherwise.
+
+A long document is drafted in parts - delegate named regions to `section-draft` scouts per `process/parallel-execution.md` when the host supports subagents, then merge the drafts in document order and run the mandatory global reconciliation pass.
 
 ## Editing Governed Documents
 

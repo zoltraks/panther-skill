@@ -14,7 +14,7 @@ It applies inside the document workflows - the procedure order and output contra
 
 Use parallel execution when two conditions hold.
 
-- The work surface is large - a document past roughly two thousand lines, a multi-document review, or a repository-wide evidence sweep.
+- The work surface is large - a document past roughly two thousand lines, a long-form document whose drafting benefits from section splits, a multi-document review, or a repository-wide evidence sweep.
 - The host agent supports delegating bounded tasks to subagents or equivalent parallel workers.
 
 When either condition fails, the workflow runs sequentially unchanged.

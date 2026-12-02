@@ -323,6 +323,8 @@ Prefer plain, established terms over corporate jargon or ad-hoc coinages.
 
 Keep established proper nouns, product names, and architecture element names in their original form, for example Microsoft Fabric, Lakehouse, Warehouse, Power BI, workspace.
 
+Write foreign legal and regulatory terms English-first with the local-language term preserved in parentheses on first use, for example `essential entity (podmiot kluczowy)`, and use the English term thereafter. Never leave a bare foreign legal term unexplained in English prose. Quoted source titles, official register names, and glossary entries keep their original form.
+
 Write technical names taken from a source system exactly as they appear in that system.
 
 In example headings, use English section names such as "Example Content", "Correct", and "Incorrect".
