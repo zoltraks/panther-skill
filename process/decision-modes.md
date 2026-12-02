@@ -18,7 +18,7 @@ Classify the request first, then record the interaction mode once at intake and 
 
 - `autonomous`, `automatic`, `unattended`, `non-interactive`, or `fully autonomous` wording selects the autonomous mode.
   Panther keeps a single no-questions tier - `fully autonomous` resolves to the same `autonomous` mode, no stronger mode exists.
-- `verbose`, `informational`, `diagnostic`, and `timing` are reporting flags that change what the task emits, never what it decides or is permitted to do, per `process/json-exchange.md` and `process/operation-timing.md`.
+- `verbose`, `informational`, `diagnostic`, `json`, and `timing` are reporting flags that change what the task emits, never what it decides or is permitted to do, per `process/json-exchange.md`, `process/operation-timing.md`, and `process/context-usage.md`.
 - Explicit parameter statements in the request outrank every detected or default resolution.
 - A bare activation with no task stays informational standby in every mode - no question surfaces exist to resolve.
 
@@ -65,7 +65,11 @@ An upstream check follows `SKILL.md`. Apply an update only with user approval.
 
 The `verbose` mode adds the offered options and the rationale to every resolved surface and never changes a selection or a gate.
 
-The `informational` mode arms the timing report alone, `timing` and `context usage` add only the operations table, and `diagnostic` also emits the `process/json-exchange.md` parameter document for every pending surface.
+The `informational` mode arms the timing report alone, `timing` adds only the operations table, and `context usage` adds only the context report of `process/context-usage.md`.
+
+The `verbose` mode also closes with the context report and the operations table, and never emits a parameter document.
+
+Only `json` mode and `diagnostic` mode - `verbose` plus the document - emit the `process/json-exchange.md` parameter document for every pending surface.
 
 ## Permission Boundary
 

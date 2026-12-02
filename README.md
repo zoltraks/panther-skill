@@ -14,15 +14,15 @@
 | Installation        | 171  | How to add Panther to an agent environment |
 | Usage               | 238  | How agents activate and run the skill      |
 | Working Modes       | 248  | Interaction modes and the timing contract  |
-| Example Prompts     | 268  | Phrases the skill activates on             |
-| Workflow Diagrams   | 328  | ASCII and Mermaid diagrams of the pipeline |
-| Core Principles     | 465  | Convention preservation and minimal diffs  |
-| When To Use         | 473  | Supported requests and exclusions          |
-| What's Inside       | 515  | Rule files, templates, tools, and evals    |
-| Specification       | 711  | Agent Skills specification conformance     |
-| Verification        | 725  | Skill-maintenance checks                   |
-| License             | 739  | License for the skill itself               |
-| Credits             | 745  | Methodology and example sources            |
+| Example Prompts     | 272  | Phrases the skill activates on             |
+| Workflow Diagrams   | 332  | ASCII and Mermaid diagrams of the pipeline |
+| Core Principles     | 469  | Convention preservation and minimal diffs  |
+| When To Use         | 477  | Supported requests and exclusions          |
+| What's Inside       | 519  | Rule files, templates, tools, and evals    |
+| Specification       | 716  | Agent Skills specification conformance     |
+| Verification        | 730  | Skill-maintenance checks                   |
+| License             | 744  | License for the skill itself               |
+| Credits             | 750  | Methodology and example sources            |
 
 ## Overview
 
@@ -58,7 +58,7 @@ Every question offers at most four answers - up to three options guessed from th
 
 After the type resolves, a section-plan question chooses which required, recommended, and optional sections the document carries, and before writing, the agent describes the plan and asks to proceed, adjust, or cancel.
 
-A request for parameters in JSON emits a machine-readable intake document per `process/json-exchange.md`, and JSON answers are accepted in reply.
+A request for parameters in JSON, or a named `json` or `diagnostic` mode, emits a machine-readable intake document per `process/json-exchange.md`, and JSON answers are accepted in reply.
 
 For an edit it skips the questions and follows the document's own conventions.
 
@@ -249,17 +249,21 @@ The skill resolves parameters, detects conventions and scope, selects rule files
 
 Every operation runs in interactive mode by default: recommendations are shown and material checkpoints ask through the host's question mechanism.
 
-| Mode                  | Request words                                                           | Effect                                                                                |
-|-----------------------|-------------------------------------------------------------------------|---------------------------------------------------------------------------------------|
-| Interactive (default) | -                                                                       | Recommendations shown, material decisions ask                                         |
-| Autonomous            | `autonomous`, `automatic`, `unattended`, `non-interactive`, `automated` | Gates resolve to the recommended answer, recorded in a `Decisions:` list              |
-| Verbose               | `verbose`                                                               | Full option menus and rationale reported, JSON parameter document on pending surfaces |
-| Diagnostic            | `diagnostic`                                                            | The verbose parameter surface plus the operations table                               |
-| Timing                | `timing`, `context usage`                                               | The operations table, no JSON parameter document                                      |
-| Informational         | `informational`                                                         | The elapsed-time report alone                                                         |
-| Timing opt-out        | `no timing`                                                             | Disarms the timing report for that request                                            |
+| Mode                  | Request words                                                           | Effect                                                                                           |
+|-----------------------|-------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------|
+| Interactive (default) | -                                                                       | Recommendations shown, material decisions ask                                                    |
+| Autonomous            | `autonomous`, `automatic`, `unattended`, `non-interactive`, `automated` | Gates resolve to the recommended answer, recorded in a `Decisions:` list                         |
+| Verbose               | `verbose`                                                               | Full option menus and rationale, the context report, and the operations table - no JSON document |
+| Diagnostic            | `diagnostic`, `debugging`                                               | The verbose report plus the JSON parameter document on pending surfaces                          |
+| JSON                  | `json`, `JSON mode`, `work in json mode`                                | The JSON parameter document on pending surfaces, alongside the question prompts                  |
+| Timing                | `timing`                                                                | The operations table, no JSON parameter document                                                 |
+| Context usage         | `context usage`, `context usage summary`                                | The context line and the context summary table, no JSON parameter document                       |
+| Informational         | `informational`                                                         | The elapsed-time report alone                                                                    |
+| Timing opt-out        | `no timing`                                                             | Disarms the timing report for that request                                                       |
 
-Timing is armed by default on every operation, and a `verbose`, `diagnostic`, `timing`, or `context usage` request closes with an operations table.
+Timing is armed by default on every operation, and a `verbose`, `diagnostic`, or `timing` request closes with an operations table.
+
+The `context usage`, `verbose`, and `diagnostic` modes print the `Context in use` line and a context summary table before the timing elements, development mode prints both on every response, and both are omitted when the host exposes no counter.
 
 Naming `development`, `improvement`, or `training` on a request runs the skill's upstream update check once per session and applies rule adjustments during the work.
 
@@ -539,6 +543,7 @@ panther-skill/
 │   ├── describe-response.md           # Standalone describe procedure: caps and floors
 │   ├── json-exchange.md               # JSON parameter documents for pending questions
 │   ├── operation-timing.md            # Elapsed-time report for named operations
+│   ├── context-usage.md               # Context line and context summary table
 │   ├── operation-catalog.md           # Full operations table for "list all operations"
 │   ├── parameter-configuration.md     # Creation parameter surfaces, defaults, and question shapes
 │   ├── scope-discovery.md             # Standalone layout-discovery procedure and report format

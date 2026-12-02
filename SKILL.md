@@ -10,7 +10,7 @@ compatibility: >-
   Requires local text-file access and Python for encoding detection and document checks.
   Git and network access are used for upstream checks.
 metadata:
-  version: "1.9.2"
+  version: "1.9.3"
   author: Filip Golewski
 ---
 
@@ -34,18 +34,19 @@ You do not normalize a document that has its own conventions.
 
 ## Task Entry
 
-| Request                        | First step                                                                                                        |
-|--------------------------------|-------------------------------------------------------------------------------------------------------------------|
-| Bare activation                | Follow [activation](process/skill-activation.md) and wait for a task.                                             |
-| List capabilities              | Read the [operations catalog](process/operation-catalog.md).                                                      |
-| Perform a task                 | Choose the operation under [Operations](#operations).                                                             |
-| Develop this skill             | Follow [development](process/skill-development.md) and the [repository instructions](AGENTS.md).                  |
-| Improvement mode               | Apply lessons from the work through this skill's maintenance rules.                                               |
-| Training mode                  | Apply on-the-fly adjustments through this skill's maintenance rules.                                              |
-| Review a session               | Follow [session review](process/session-review.md).                                                               |
-| Timing or context usage        | Follow [timing](process/operation-timing.md) only.                                                                |
-| Verbose or diagnostic          | Follow [timing](process/operation-timing.md) and [JSON exchange](process/json-exchange.md) for pending questions. |
-| Working mode or update request | Run the [update check](process/skill-update.md) once per session.                                                 |
+| Request                        | First step                                                                                                                                                                       |
+|--------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Bare activation                | Follow [activation](process/skill-activation.md) and wait for a task.                                                                                                            |
+| List capabilities              | Read the [operations catalog](process/operation-catalog.md).                                                                                                                     |
+| Perform a task                 | Choose the operation under [Operations](#operations).                                                                                                                            |
+| Develop this skill             | Follow [development](process/skill-development.md) and the [repository instructions](AGENTS.md).                                                                                 |
+| Improvement mode               | Apply lessons from the work through this skill's maintenance rules.                                                                                                              |
+| Training mode                  | Adjust in place - entry file, procedure, rule, or script - as the need surfaces, in the same change set, never deferred.                                                         |
+| Review a session               | Follow [session review](process/session-review.md).                                                                                                                              |
+| Timing or verbose              | Follow [timing](process/operation-timing.md), plus [context usage](process/context-usage.md) for verbose.                                                                        |
+| Context usage or its summary   | Follow [context usage](process/context-usage.md) only.                                                                                                                           |
+| JSON or diagnostic mode        | Follow [JSON exchange](process/json-exchange.md) for pending questions, plus [timing](process/operation-timing.md) and [context usage](process/context-usage.md) for diagnostic. |
+| Working mode or update request | Run the [update check](process/skill-update.md) once per session.                                                                                                                |
 
 Resolve the operation and target first.
 Read the selected procedure and its required resources as each phase begins.

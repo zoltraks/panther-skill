@@ -51,7 +51,7 @@ A target-scoped activation answers with one or two standby lines and no table.
 ## What Does Not Apply
 
 - No task classification, parameter resolution, encoding detection, or target scan runs.
-- No rule file loads beyond the router and this file, except `process/skill-update.md` when its trigger applies, `process/operation-timing.md` for `timing`, `context usage`, or `informational`, and `process/json-exchange.md` for `verbose`, `diagnostic`, or an explicit JSON request.
+- No rule file loads beyond the router and this file, except `process/skill-update.md` when its trigger applies, `process/operation-timing.md` for `timing`, `informational`, `verbose`, or `diagnostic`, `process/context-usage.md` for `context usage`, `verbose`, or `diagnostic`, and `process/json-exchange.md` only for `json` or `diagnostic` mode or an explicit JSON request.
 - No README, directory index, sibling procedure, or target file loads for activation.
 - No file is written.
 

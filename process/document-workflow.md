@@ -72,7 +72,9 @@ Ask the user whether to accept the defaults or configure the core parameters.
 
 The gate carries `Cancel` like every other surface.
 
-When the request asks for parameters in JSON or another machine-readable format, or names a diagnostic or verbose mode, apply `process/json-exchange.md` to every pending question surface.
+When the request asks for parameters in JSON or another machine-readable format, or names `json` or `diagnostic` mode, apply `process/json-exchange.md` to every pending question surface.
+
+A `verbose` mode alone reports the full option lists in prose and never loads `process/json-exchange.md`.
 
 The acceptance question emits as the `parameters-acceptance` `choice` parameter under JSON exchange.
 

@@ -4,7 +4,7 @@
 
 > **Scope:** Emit and consume machine-readable parameter documents in place of, or alongside, the question surfaces in `process/document-workflow.md`
 
-> **Key items:** emission trigger, diagnostic output, emitted document, parameter catalog, returned document, authority
+> **Key items:** emission trigger, JSON mode output, emitted document, parameter catalog, returned document, authority
 
 This file defines how Panther exposes its intake questions as JSON and how it consumes JSON answers.
 
@@ -13,13 +13,13 @@ This file defines how Panther exposes its intake questions as JSON and how it co
 | Section             | Line | What it covers                                        |
 |---------------------|------|-------------------------------------------------------|
 | When To Emit        | 24   | The JSON-request trigger and pending-only emission    |
-| Diagnostic Output   | 33   | Verbose and diagnostic emission for information only  |
-| Emitted Document    | 55   | Context fields, fixed key order, and parameter shapes |
-| Parameter Catalog   | 152  | Stable parameter ids per pending surface              |
-| Returned Document   | 196  | Answer formats and resolution rules                   |
-| Autonomous Surfaces | 250  | Auto-resolved gates emit as answered informational    |
-| Authority           | 258  | The exchange is presentation, not a change to gate    |
-| What Does Not Apply | 273  | Boundaries of the operation                           |
+| JSON Mode Output    | 33   | JSON and diagnostic mode emission beside the prompts  |
+| Emitted Document    | 63   | Context fields, fixed key order, and parameter shapes |
+| Parameter Catalog   | 160  | Stable parameter ids per pending surface              |
+| Returned Document   | 204  | Answer formats and resolution rules                   |
+| Autonomous Surfaces | 258  | Auto-resolved gates emit as answered informational    |
+| Authority           | 266  | The exchange is presentation, not a change to gate    |
+| What Does Not Apply | 281  | Boundaries of the operation                           |
 
 ## When To Emit
 
@@ -30,13 +30,21 @@ the document contains only the questions that are actually pending in this sessi
 
 Emit the document where the request directs - inline in the response by default, inside a fenced `json` block.
 
-## Diagnostic Output
+## JSON Mode Output
 
-When the request names a debugging mode or a diagnostic mode, or asks for detailed or verbose information, emit the parameter document for information purposes only.
+When the request names `json` mode - "json", "JSON mode", "work in json mode", or an equivalent - or `diagnostic` mode, also `debugging`, emit the parameter document alongside the question prompts.
 
-The timing, context-usage, and informational modes never trigger this emission - they arm only the closing report in `process/operation-timing.md`.
+Diagnostic mode is `verbose` plus this document.
 
-The document covers only surfaces that are actually pending - diagnostics expose the intake state and never create a question.
+JSON and diagnostic modes are the only modes that emit the document.
+
+The `verbose`, timing, context-usage, and informational modes never trigger this emission.
+
+They arm only their own reporting surfaces and the closing reports in `process/context-usage.md` and `process/operation-timing.md`.
+
+The document covers only surfaces that are actually pending.
+
+It exposes the intake state and never creates a question.
 
 When no surface is pending, nothing emits - no parameter document, no pending-decisions note, and no question prompts.
 
@@ -50,7 +58,7 @@ The emitted document does not replace the question flow.
 
 Answers may still arrive as prompt selections, natural-language responses, or a returned document.
 
-The same emission applies when diagnostics are implied: a malformed returned document, an unresolved parameter conflict, or an intake validation failure may accompany the parameter document and a text note, while the prompts proceed.
+The same emission applies on an intake failure: a malformed returned document, an unresolved parameter conflict, or an intake validation failure may accompany the parameter document and a text note naming the failure, while the prompts proceed.
 
 ## Emitted Document
 

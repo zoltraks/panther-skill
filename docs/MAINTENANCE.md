@@ -208,6 +208,18 @@ Bump it by one patch with every change set that modifies skill document contents
 
 ## File Encoding
 
-Preserve the existing line-ending style and encoding of every file edited in this repository.
+Preserve the existing encoding of every file edited in this repository.
 
-Create new files in UTF-8 without BOM and with LF line endings.
+Line endings stay as found: an edit keeps the file's existing line-ending sequence, and a new file takes the sequence its neighboring files use in the working tree.
+
+No tool converts line endings without an explicit request.
+
+Scripts read and write with `newline=""` so the sequence passes through untouched.
+
+A file-writing tool that saves its own sequence is followed by a restore.
+
+Before the checks run, `git ls-files --eol` verifies tracked files and a byte count verifies untracked ones.
+
+A shell `grep -c` for carriage returns can report false zeros, so it never stands in for the byte count.
+
+Create new files in UTF-8 without BOM.

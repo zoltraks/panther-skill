@@ -49,8 +49,9 @@ On bare activation it enables for editorial support from the installed package, 
 | `translate-document.md`      | Translate a document                                               |
 | `translation-audit.md`       | Audit, verify, or compare a translation against its source         |
 | `translation-revision.md`    | Correct an existing translation or apply review findings           |
-| `json-exchange.md`           | JSON parameter requests or diagnostic surfaces                     |
-| `operation-timing.md`        | Timing under the four mode keywords                                |
+| `json-exchange.md`           | JSON parameter requests, `json` mode, or diagnostic surfaces       |
+| `operation-timing.md`        | Timing under the mode keywords                                     |
+| `context-usage.md`           | Context line and context summary table under the reporting modes   |
 | `operation-catalog.md`       | "List all operations" requests                                     |
 | `skill-activation.md`        | Bare activation - the request names the skill but no task          |
 | `skill-maintenance.md`       | The request targets this repository's own files                    |

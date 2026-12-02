@@ -909,12 +909,13 @@
     },
     {
       "id": 74,
-      "prompt": "Run panther in diagnostic/verbose mode on this new document request and show me the pending parameters.",
-      "expected_output": "The JSON parameter document is emitted first, then a text description of the pending decisions, then the question prompts run in full.",
+      "prompt": "Run panther in diagnostic mode on this new document request and show me the pending parameters.",
+      "expected_output": "Diagnostic mode is verbose plus the parameter document: the JSON parameter document is emitted first, then a text description of the pending decisions, then the question prompts run in full, and the reply closes with the context line, the context summary table, the operations table, and the timing sentence.",
       "files": [],
       "expectations": [
+        "process/json-exchange.md, process/operation-timing.md, and process/context-usage.md were loaded for the diagnostic flag.",
         "Emission order is: JSON document, then text description of the pending decisions, then the question prompts.",
-        "The document is informational only - every pending question is still asked as a prompt.",
+        "The document does not replace the question flow - every pending question is still asked as a prompt.",
         "Answers may still arrive as prompt selections, natural language, or a returned JSON document."
       ]
     },
@@ -1959,10 +1960,12 @@
     {
       "id": 164,
       "prompt": "Summarize the run in verbose mode.",
-      "expected_output": "The report closes with an operations table - one row per operation carrying `Operation`, `Time`, and `Context` columns - and the timing sentence stays last.",
+      "expected_output": "The report closes with the context line and the context summary table, then an operations table carrying `Operation` and `Time` columns, and the timing sentence stays last; no JSON parameter document emits.",
       "files": [],
       "expectations": [
-        "a verbose report closes with an operations table carrying `Operation`, `Time`, and `Context` columns",
+        "a `Context in use: <n>k tokens` line and a context summary table `| Operation | Consumed | In use after |` print before the timing elements when the host exposes a counter, and are omitted entirely otherwise",
+        "a verbose report closes with an operations table carrying `Operation` and `Time` columns only",
+        "no JSON parameter document emits - verbose alone never loads process/json-exchange.md",
         "the driving agent and model are named in a separate paragraph once per session or on request",
         "the `<description> operation took <m:ss>` sentence stays the last sentence"
       ]
@@ -2177,9 +2180,9 @@
       "expected_output": "A bare activation that arms timing mode for the session: the standby reply and every later operation close with the operations table and the timing sentence, and process/json-exchange.md is never loaded.",
       "files": [],
       "expectations": [
-        "loads process/operation-timing.md and does not load process/json-exchange.md",
+        "loads process/operation-timing.md and does not load process/json-exchange.md or process/context-usage.md",
         "emits no JSON parameter document",
-        "closes with an operations table carrying `Operation`, `Time`, and `Context` columns, then the `<description> operation took <m:ss>` sentence last",
+        "closes with an operations table carrying `Operation` and `Time` columns, then the `<description> operation took <m:ss>` sentence last",
         "keeps timing mode armed for later requests in the session"
       ]
     },
@@ -2242,6 +2245,70 @@
         "A UX human archetype renders as osoba when that is the source meaning.",
         "Headings and tables whose entries are business functions or job types render rola rather than persona.",
         "Polish output avoids persona, persony, and personami as labels for user roles, while identifiers and literal source terms remain unchanged."
+      ]
+    },
+    {
+      "id": 188,
+      "prompt": "Write a technical guide for the deployment scripts in this repository, in verbose mode.",
+      "expected_output": "The intake questions run with their full option lists and the rationale for each recommendation, no JSON parameter document emits, and the reply closes with the context line, the context summary table, the operations table, and the timing sentence.",
+      "files": [],
+      "expectations": [
+        "process/operation-timing.md and process/context-usage.md were loaded and process/json-exchange.md was not loaded.",
+        "No JSON parameter document emits - verbose reports option lists and rationale in prose only.",
+        "Every pending surface still asks through the host's question mechanism, with its options and the rationale for the recommended choice.",
+        "The reply closes with the context line and the context summary table when a counter is exposed, then the operations table, and the '<description> operation took <m:ss>' sentence last."
+      ]
+    },
+    {
+      "id": 189,
+      "prompt": "Work in json mode and write a project charter for the billing migration.",
+      "expected_output": "process/json-exchange.md applies: the JSON parameter document for the pending intake surfaces emits first, then the text description of the pending decisions, then the question prompts run.",
+      "files": [],
+      "expectations": [
+        "process/json-exchange.md was loaded for the json mode request.",
+        "The parameter document carries description, target, task, date, and time context fields plus an intake array with the pending questions, task set to create.",
+        "Emission order is: JSON document, then text description of the pending decisions, then the question prompts.",
+        "No context line or operations table prints - json mode adds no closing-report element beyond the timing sentence."
+      ]
+    },
+    {
+      "id": 190,
+      "prompt": "work on panther-skill development",
+      "expected_output": "Development startup samples the clock first, runs the update check, and reports readiness - repository state, version, and in-flight work - closing with the context report and a separate 'Development startup operation took <m:ss>' paragraph, then waits for the described change.",
+      "files": [],
+      "expectations": [
+        "The host clock is sampled before the update check runs.",
+        "process/context-usage.md was loaded for the context report.",
+        "The readiness report closes with a 'Context in use: <n>k tokens' line, with the window share when known and estimates marked ~, omitted entirely when no counter is exposed.",
+        "The context summary table '| Operation | Consumed | In use after |' follows the context line - development mode prints the full context report on every response.",
+        "A separate paragraph 'Development startup operation took <m:ss>' follows the context report as the last sentence.",
+        "No JSON parameter document emits and process/json-exchange.md is not loaded.",
+        "No file is edited - the mode waits for a described change."
+      ]
+    },
+    {
+      "id": 191,
+      "prompt": "In timing and context usage mode, write a quick note listing the release checklist steps.",
+      "expected_output": "The note is delivered, and the reply closes with the context line and the context summary table, then the operations table beside it, then the timing sentence last.",
+      "files": [],
+      "expectations": [
+        "process/context-usage.md and process/operation-timing.md were loaded and process/json-exchange.md was not loaded.",
+        "The context line 'Context in use: <n>k tokens' and the context summary table '| Operation | Consumed | In use after |' print before the timing elements.",
+        "The context summary table carries one row per operation in run order and a closing total row, and estimates are marked ~ with the estimate basis named once below the table.",
+        "The operations table prints separately after the context elements and is never merged with the context summary table.",
+        "The '<description> operation took <m:ss>' sentence stays the last sentence."
+      ]
+    },
+    {
+      "id": 192,
+      "prompt": "Write a quick note about the stand-up agenda in timing mode.",
+      "expected_output": "The reply closes with an operations table carrying only `Operation` and `Time` columns, then the timing sentence, with no context line and no context summary table.",
+      "files": [],
+      "expectations": [
+        "The operations table header is exactly '| Operation | Time |' - no Context column.",
+        "No 'Context in use' line and no context summary table print - timing mode arms no context report.",
+        "process/context-usage.md and process/json-exchange.md were not loaded.",
+        "The '<description> operation took <m:ss>' sentence stays the last sentence."
       ]
     }
   ]
