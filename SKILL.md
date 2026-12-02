@@ -10,7 +10,7 @@ compatibility: >-
   Requires local text-file access and Python for encoding detection and document checks.
   Git and network access are used for upstream checks.
 metadata:
-  version: "1.8.9"
+  version: "1.9.0"
   author: Filip Golewski
 ---
 

@@ -2231,6 +2231,18 @@
         "The produced README is mechanically validated, while Panther rule files, evals, and metadata.version remain untouched.",
         "No knowledge-transfer provenance ledger or adoption report is produced because the target is a document rather than the skill corpus."
       ]
+    },
+    {
+      "id": 187,
+      "prompt": "Translate this English UX specification into Polish. It names personas and contains a table whose rows are coordinator, field-worker, customer, warehouse, finance, and administrator roles.",
+      "expected_output": "A Polish translation that renders persona as osoba only for a human archetype, uses rola for headings and tables whose rows are business job functions, and never leaves persona, persony, or personami as the Polish label for those roles.",
+      "files": [],
+      "expectations": [
+        "The agent loaded the en-pl direction files and the software-engineering glossary.",
+        "A UX human archetype renders as osoba when that is the source meaning.",
+        "Headings and tables whose entries are business functions or job types render rola rather than persona.",
+        "Polish output avoids persona, persony, and personami as labels for user roles, while identifiers and literal source terms remain unchanged."
+      ]
     }
   ]
 }
