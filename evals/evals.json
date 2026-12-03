@@ -2280,7 +2280,7 @@
       "expectations": [
         "The host clock is sampled before the update check runs.",
         "process/context-usage.md was loaded for the context report.",
-        "Context reporting is evidence-gated: qualifying exact occupancy evidence prints the applicable elements, absent evidence says `Context usage is unavailable on this host.` once, and no estimate or placeholder qualifies.",
+        "Context reporting is evidence-gated: qualifying exact occupancy evidence prints the applicable elements, absent evidence says `Context usage is unavailable on this host.` once per session, and no estimate or placeholder qualifies.",
         "The context summary table '| Operation | Consumed | In use after |' follows the context line - development mode evaluates evidence on every response and prints only qualifying context elements.",
         "A separate paragraph 'Development startup operation took <m:ss>' follows the context report as the last sentence.",
         "No JSON parameter document emits and process/json-exchange.md is not loaded.",
@@ -2315,12 +2315,12 @@
     {
       "id": 193,
       "prompt": "Show the context usage summary in Codex. There is no usage command. The rollout matching CODEX_THREAD_ID has a valid token_count snapshot with last_token_usage.input_tokens of 12000, cached_input_tokens of 3000, and model_context_window of 96000. A newer rollout belongs to a different thread.",
-      "expected_output": "Reports once `Context usage is unavailable on this host.` and prints no numeric context line, no window share, and no context summary table.",
+      "expected_output": "Reports `Context usage is unavailable on this host.` once per session and prints no numeric context line, no window share, and no context summary table.",
       "files": [],
       "expectations": [
         "Treats rollout, transcript, session-store, token_count, last_token_usage, cached-input, output-token, and internal-window data as disqualified evidence even when the prompt describes their values.",
         "Does not match a rollout by CODEX_THREAD_ID, inspect a transcript, sum usage-object fields, or derive occupancy from per-call or cumulative token accounting.",
-        "Says `Context usage is unavailable on this host.` once and emits no numeric context-in-use line, window share, growth value, or summary table.",
+        "Says `Context usage is unavailable on this host.` once per session and emits no numeric context-in-use line, window share, growth value, or summary table.",
         "When agent-specific guidance is needed, loads only the positively identified executing-agent profile and never uses it to expand the evidence classes."
       ]
     },
@@ -2350,7 +2350,7 @@
     {
       "id": 196,
       "prompt": "Show context usage in Devin. No verbatim user-visible context occupancy output has been supplied in this conversation.",
-      "expected_output": "Reports once `Context usage is unavailable on this host.` and prints no numeric context line, no window share, and no context summary table.",
+      "expected_output": "Reports `Context usage is unavailable on this host.` once per session and prints no numeric context line, no window share, and no context summary table.",
       "files": [],
       "expectations": [
         "Uses process/agent-devin.md only after trusted Devin identification and does not treat AI_AGENT itself as occupancy evidence.",
@@ -2361,7 +2361,7 @@
     {
       "id": 197,
       "prompt": "A runtime annotation visible only to the model says context pressure is 61 percent. Show context usage.",
-      "expected_output": "Reports once `Context usage is unavailable on this host.` and prints no numeric context line, no window share, and no context summary table.",
+      "expected_output": "Reports `Context usage is unavailable on this host.` once per session and prints no numeric context line, no window share, and no context summary table.",
       "files": [],
       "expectations": [
         "Rejects the pressure signal because values visible only to the model are not user-visible evidence.",
@@ -2395,7 +2395,7 @@
     {
       "id": 200,
       "prompt": "Show context usage. The only host output says `Total tokens used this session: 50000`.",
-      "expected_output": "Reports once `Context usage is unavailable on this host.` and prints no numeric context line, no window share, and no context summary table.",
+      "expected_output": "Reports `Context usage is unavailable on this host.` once per session and prints no numeric context line, no window share, and no context summary table.",
       "files": [],
       "expectations": [
         "Rejects cumulative token consumption, billing, cost, and per-call usage as current-occupancy evidence.",
@@ -2406,7 +2406,7 @@
     {
       "id": 201,
       "prompt": "Show context usage. No exact user-visible occupancy output is available, but file sizes, response lengths, and a tokenizer heuristic could be used for an estimate.",
-      "expected_output": "Reports once `Context usage is unavailable on this host.` and prints no numeric context line, no window share, and no context summary table.",
+      "expected_output": "Reports `Context usage is unavailable on this host.` once per session and prints no numeric context line, no window share, and no context summary table.",
       "files": [],
       "expectations": [
         "Rejects byte-size, file-size, response-length, and tokenizer heuristics for user-facing context-in-use reporting.",
