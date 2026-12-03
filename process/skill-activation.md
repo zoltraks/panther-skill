@@ -8,7 +8,7 @@ Bare-activation standby procedure: a request that names Panther but no work.
 
 A phrase naming Panther ("use panther", "work on panther-skill") binds directly.
 
-A generic phrase ("use skill", "use this skill") binds only when context identifies Panther as the skill in play - otherwise ask which skill is meant through the host's question tool and wait.
+A generic phrase ("use skill", "use this skill") binds only when context identifies Panther as the skill in play. Otherwise present the skill choice per `process/decision-modes.md` and wait for the user's reply.
 
 A request that also names a task is a task request and skips this procedure.
 
@@ -23,7 +23,7 @@ Continue with the installed package when the check cannot run.
 
 1. Treat the loaded `SKILL.md` as the enabled state.
 2. Print the enablement response in the request's language.
-3. Ask any pending question through the host's question tool, then wait for the task.
+3. Present any pending question per `process/decision-modes.md`, then wait for the task.
    A JSON request for that question follows `process/json-exchange.md`.
 
 ## Enablement Response

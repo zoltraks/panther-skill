@@ -34,13 +34,13 @@ The rules described below apply to this document itself as well.
 | Semicolons                 | 265  | Semicolon prohibition in prose      |
 | Special Characters         | 291  | Box-drawing and emoji               |
 | English Vocabulary         | 299  | Preferred terms and calques         |
-| Actionable Recommendations | 330  | Action, evidence, and verification  |
-| Dialect Consistency        | 344  | One spelling dialect per document   |
-| Tables                     | 395  | Source-width alignment rules        |
-| File Names                 | 527  | Naming new documentation files      |
-| Example                    | 539  | Correct and incorrect sample        |
-| File Maintenance           | 573  | Encoding and line-ending preserving |
-| Activation Phrases         | 583  | English trigger phrases by intent   |
+| Actionable Recommendations | 332 | Action, evidence, and verification  |
+| Dialect Consistency        | 346 | One spelling dialect per document   |
+| Tables                     | 397 | Source-width alignment rules        |
+| File Names                 | 529 | Naming new documentation files      |
+| Example                    | 541 | Correct and incorrect sample        |
+| File Maintenance           | 575 | Encoding and line-ending preserving |
+| Activation Phrases         | 585 | English trigger phrases by intent   |
 
 ## Document Structure
 

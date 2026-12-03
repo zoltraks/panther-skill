@@ -40,7 +40,7 @@ Keep each rule in its owning document and link to it instead of duplicating it.
 - Never commit automatically, except a commit completing a user-approved upstream merge - that commit may be made, while pushing always runs on a separate request.
   Proposed commit messages match the repository convention (`git log -10 --format=%s`):
   a one-line subject with no type prefixes, no trailing period on a single-line subject, no AI attribution or trailers, and no trailing newline - a blank line belongs only between a subject and a real body paragraph.
-- Pending questions and option surfaces are asked through the host's question mechanism, never appended to a reply in prose.
+- In interactive mode, ask pending questions through the host's question mechanism when available. In a user-selected non-interactive mode, present pending decisions in prose or JSON and await the user's reply without opening a host prompt.
 
 ## Local Workspace
 

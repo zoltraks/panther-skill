@@ -13,17 +13,19 @@ This file defines how Panther exposes its intake questions as JSON and how it co
 | Section             | Line | What it covers                                        |
 |---------------------|------|-------------------------------------------------------|
 | When To Emit        | 24   | The JSON-request trigger and pending-only emission    |
-| JSON Mode Output    | 33   | JSON and diagnostic mode emission beside the prompts  |
-| Emitted Document    | 63   | Context fields, fixed key order, and parameter shapes |
-| Parameter Catalog   | 160  | Stable parameter ids per pending surface              |
-| Returned Document   | 204  | Answer formats and resolution rules                   |
-| Autonomous Surfaces | 258  | Auto-resolved gates emit as answered informational    |
-| Authority           | 266  | The exchange is presentation, not a change to gate    |
-| What Does Not Apply | 281  | Boundaries of the operation                           |
+| JSON Mode Output    | 35 | JSON and diagnostic mode emission beside the prompts  |
+| Emitted Document    | 65 | Context fields, fixed key order, and parameter shapes |
+| Parameter Catalog   | 162 | Stable parameter ids per pending surface              |
+| Returned Document   | 206 | Answer formats and resolution rules                   |
+| Autonomous Surfaces | 261 | Auto-resolved gates emit as answered informational    |
+| Authority           | 269 | The exchange is presentation, not a change to gate    |
+| What Does Not Apply | 284 | Boundaries of the operation                           |
 
 ## When To Emit
 
 When the request asks for the questions, settings, or parameters "in JSON", "as JSON", or another machine-readable format, emit a parameter document instead of the question prompts.
+In interactive mode, a required approval still needs the actual question after the document is presented. A request to use JSON for intake keeps the selected decision mode.
+In non-interactive mode, present the pending decision and choices in prose or JSON, then wait for the user's reply without opening a host question prompt.
 
 Detection and default resolution still run first:
 the document contains only the questions that are actually pending in this session.
@@ -52,7 +54,7 @@ Only an explicit request to emit every response as JSON overrides the suppressio
 
 The emission order is fixed: the JSON document first, then a text description of the pending decisions, then the question prompts.
 
-The question prompts still run - every pending surface is presented through the host's own question mechanism, or appended to the reply with its recommendation per `process/decision-modes.md` where prose delivery applies.
+In interactive mode, the question prompts still run - every pending surface is presented through the host's own question mechanism, or appended to the reply with its recommendation per `process/decision-modes.md` where prose delivery applies.
 
 The emitted document does not replace the question flow.
 
@@ -103,7 +105,7 @@ A `selection` parameter never accepts an empty `answer` - an empty selection re-
 A `selection` answer that mixes a no-answer entry (`None` or the cancel entry) with content entries warns and re-asks rather than resolving the mix.
 
 A cancel-class entry - `Cancel` or a member-owned label such as `Pause`, `Skip`, or `Stop` - means no answer: the operation pauses for the next user prompt, and a later `repeat` re-asks the last question and continues.
-A `Proceed` entry may replace the cancel entry where skipping is meaningful - it accepts every recommendation and answers the current and all remaining questions at once.
+A `Proceed` entry may replace the cancel entry where skipping is meaningful. It accepts routine recommendations and leaves separately required approvals pending.
 
 When a `choice` menu exceeds the four-letter cap in interactive questioning, the prompt pages - a non-final page ends with a `Next` continuation entry and asks only after `Next` was selected - or splits by the group question in `process/document-workflow.md`.
 The emitted document still carries the full menu - paging is a prompt-side mechanism only.
@@ -215,11 +217,12 @@ Other keys may be echoed or omitted.
 
 In the condensed form, each key is a parameter `id` and each value is its `answer`.
 
-An empty or missing `answer` - including an `id` absent from the condensed object - applies the parameter's `default`.
+An empty or missing `answer` - including an `id` absent from the condensed object - applies the parameter's `default` for routine parameters.
+A required approval stays pending in interactive and non-interactive mode until the user expressly answers that gate. Blank or omitted answers, aggregate defaults, and unanswered prompts leave the approval pending.
 
 Entries or keys with an unknown `id` are ignored.
 
-Answering "use defaults" or "bypass" applies every `default` value.
+Answering "use defaults" or "bypass" applies routine `default` values.
 
 A returned `answer` of `cancel` - the `Cancel` letter on a `choice` or `selection` parameter, or the literal string on any parameter - stops the questioning and aborts the operation.
 

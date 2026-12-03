@@ -16,16 +16,16 @@ Follow it for every document task, whether the result is a new file, an edit to 
 |----------------------------|------|----------------------------------------------------|
 | Intake                     | 30   | Task classification and mode routing               |
 | Parameter Resolution       | 67   | Defaults, acceptance gate, and parameter questions |
-| Question Surfaces          | 118  | Answer caps, guessed options, Cancel, ordering     |
-| Detection                  | 151  | Encoding, dialect, and convention detection        |
-| Scope Detection            | 193  | Project-layout signals and scope selection         |
-| Rule Selection             | 227  | Layered rule-file loading order                    |
-| Section Plan               | 252  | Type-driven structure, selection, and format       |
-| Plan Confirmation          | 271  | The pre-execution proceed/adjust/cancel gate       |
-| Drafting And Editing       | 287  | Templates, minimal diff, and reformatting tools    |
-| Editing Governed Documents | 317  | Governed-set inventory and rename discipline       |
-| Validation                 | 339  | Mechanical checks before delivery                  |
-| Delivery                   | 361  | Confirmation gates and reporting                   |
+| Question Surfaces          | 120 | Answer caps, guessed options, Cancel, ordering     |
+| Detection                  | 153 | Encoding, dialect, and convention detection        |
+| Scope Detection            | 195 | Project-layout signals and scope selection         |
+| Rule Selection             | 229 | Layered rule-file loading order                    |
+| Section Plan               | 254 | Type-driven structure, selection, and format       |
+| Plan Confirmation          | 273 | The pre-execution proceed/adjust/cancel gate       |
+| Drafting And Editing       | 289 | Templates, minimal diff, and reformatting tools    |
+| Editing Governed Documents | 319 | Governed-set inventory and rename discipline       |
+| Validation                 | 341 | Mechanical checks before delivery                  |
+| Delivery                   | 363 | Confirmation gates and reporting                   |
 
 ## Intake
 

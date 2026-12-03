@@ -216,13 +216,18 @@ def table_defect_case() -> int:
         aligned.write_text(source, encoding="utf-8")
         result = run_case("format-table.py", [str(aligned), "--check"])
         if result is None or result.returncode != 1 \
-                or "skipped" not in result.stdout or "need formatting" not in result.stdout:
+                or "need formatting" not in result.stdout:
             print(f"FAIL {label} - misaligned table did not fail --check")
             return 1
         aligned.write_text("| A | B |\n|---|---|\n| `a|b` | x |\n", encoding="utf-8")
         result = run_case("format-table.py", [str(aligned), "--check"])
         if result is None or result.returncode != 1 or "skipped" not in result.stdout:
             print(f"FAIL {label} - literal-pipe table must not pass --check")
+            return 1
+        aligned.write_text("| A | B |\n|---|---|\n| only-one |\n", encoding="utf-8")
+        result = run_case("format-table.py", [str(aligned), "--check"])
+        if result is None or result.returncode != 1 or "ragged row" not in result.stdout:
+            print(f"FAIL {label} - ragged row was not diagnosed")
             return 1
     print(f"PASS {label}")
     return failures

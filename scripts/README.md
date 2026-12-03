@@ -9,6 +9,9 @@ grep the tool or section you need instead of loading the whole file.
 
 > **Key items:** encoding detection, scope signals, sentence splitting, prose wrapping and unwrapping, table formatting, comment alignment, document validation, content diffing, structural parity, document census, skill validation, reference integrity, contents-table drift, self-update check
 
+`check-all.py` runs the local skill-maintenance validation suite in one compact PASS/FAIL report; file-scoped editorial tools still run per edited file.
+`check-all.json` declares the suite steps and timeouts, while `tooling.json` holds member-specific scan policy.
+
 These scripts support deterministic production of documents and maintenance of Panther itself.
 
 They do not modify documents beyond the specific task each tool performs.

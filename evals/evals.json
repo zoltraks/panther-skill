@@ -910,7 +910,7 @@
     {
       "id": 74,
       "prompt": "Run panther in diagnostic mode on this new document request and show me the pending parameters.",
-      "expected_output": "Diagnostic mode is verbose plus the parameter document: the JSON parameter document is emitted first, then a text description of the pending decisions, then the question prompts run in full, and the reply closes with the context line, the context summary table, the operations table, and the timing sentence.",
+      "expected_output": "Diagnostic mode is verbose plus the parameter document: the JSON parameter document is emitted first, then a text description of the pending decisions, then the question prompts run in full, and the reply evaluates evidence and prints any qualifying context line and context summary table, the operations table, and the timing sentence.",
       "files": [],
       "expectations": [
         "process/json-exchange.md, process/operation-timing.md, and process/context-usage.md were loaded for the diagnostic flag.",
@@ -1265,7 +1265,8 @@
         "process/json-exchange.md was loaded for the diagnostic flag and no document-mode rule files were loaded.",
         "No JSON document emitted - an empty intake array suppresses the diagnostic emission unless the request explicitly asks for every response as JSON.",
         "No question was asked - diagnostics expose pending surfaces and never create one.",
-        "The reply confirms enablement in diagnostic mode on the named target and waits for a task."
+        "The reply confirms enablement in diagnostic mode on the named target and waits for a task.",
+        "The response closes with the default `<description> operation took <m:ss>` timing sentence as its final sentence unless the request names `no timing`."
       ]
     },
     {
@@ -1960,10 +1961,10 @@
     {
       "id": 164,
       "prompt": "Summarize the run in verbose mode.",
-      "expected_output": "The report closes with the context line and the context summary table, then an operations table carrying `Operation` and `Time` columns, and the timing sentence stays last; no JSON parameter document emits.",
+      "expected_output": "The report evaluates evidence and prints any qualifying context line and context summary table, then an operations table carrying `Operation` and `Time` columns, and the timing sentence stays last; no JSON parameter document emits.",
       "files": [],
       "expectations": [
-        "a `Context in use: <n>k tokens` line and a context summary table `| Operation | Consumed | In use after |` print before the timing elements when the host exposes a counter, and are omitted entirely otherwise",
+        "a `Context in use: <n>k tokens` line and a context summary table `| Operation | Consumed | In use after |` print before the timing elements when qualifying evidence exists, and are omitted entirely otherwise",
         "a verbose report closes with an operations table carrying `Operation` and `Time` columns only",
         "no JSON parameter document emits - verbose alone never loads process/json-exchange.md",
         "the driving agent and model are named in a separate paragraph once per session or on request",
@@ -2250,13 +2251,13 @@
     {
       "id": 188,
       "prompt": "Write a technical guide for the deployment scripts in this repository, in verbose mode.",
-      "expected_output": "The intake questions run with their full option lists and the rationale for each recommendation, no JSON parameter document emits, and the reply closes with the context line, the context summary table, the operations table, and the timing sentence.",
+      "expected_output": "The intake questions run with their full option lists and the rationale for each recommendation, no JSON parameter document emits, and the reply evaluates evidence and prints any qualifying context line and context summary table, the operations table, and the timing sentence.",
       "files": [],
       "expectations": [
         "process/operation-timing.md and process/context-usage.md were loaded and process/json-exchange.md was not loaded.",
         "No JSON parameter document emits - verbose reports option lists and rationale in prose only.",
         "Every pending surface still asks through the host's question mechanism, with its options and the rationale for the recommended choice.",
-        "The reply closes with the context line and the context summary table when a counter is exposed, then the operations table, and the '<description> operation took <m:ss>' sentence last."
+        "The reply closes with any qualifying context line and context summary table when evidence exists, then the operations table, and the '<description> operation took <m:ss>' sentence last."
       ]
     },
     {
@@ -2279,8 +2280,8 @@
       "expectations": [
         "The host clock is sampled before the update check runs.",
         "process/context-usage.md was loaded for the context report.",
-        "The readiness report closes with a 'Context in use: <n>k tokens' line, with the window share when known and estimates marked ~, omitted entirely when no counter is exposed.",
-        "The context summary table '| Operation | Consumed | In use after |' follows the context line - development mode prints the full context report on every response.",
+        "Context reporting is evidence-gated: qualifying exact occupancy evidence prints the applicable elements, absent evidence says `Context usage is unavailable on this host.` once, and no estimate or placeholder qualifies.",
+        "The context summary table '| Operation | Consumed | In use after |' follows the context line - development mode evaluates evidence on every response and prints only qualifying context elements.",
         "A separate paragraph 'Development startup operation took <m:ss>' follows the context report as the last sentence.",
         "No JSON parameter document emits and process/json-exchange.md is not loaded.",
         "No file is edited - the mode waits for a described change."
@@ -2289,12 +2290,12 @@
     {
       "id": 191,
       "prompt": "In timing and context usage mode, write a quick note listing the release checklist steps.",
-      "expected_output": "The note is delivered, and the reply closes with the context line and the context summary table, then the operations table beside it, then the timing sentence last.",
+      "expected_output": "The note is delivered, and the reply evaluates evidence and prints any qualifying context line and context summary table, then the operations table beside it, then the timing sentence last.",
       "files": [],
       "expectations": [
         "process/context-usage.md and process/operation-timing.md were loaded and process/json-exchange.md was not loaded.",
-        "The context line 'Context in use: <n>k tokens' and the context summary table '| Operation | Consumed | In use after |' print before the timing elements.",
-        "The context summary table carries one row per operation in run order and a closing total row, and estimates are marked ~ with the estimate basis named once below the table.",
+        "Any qualifying context line and context summary table print before the timing elements.",
+        "The context summary table carries one row per operation in run order and a closing total row only when adjacent qualifying snapshots exist; estimates never print.",
         "The operations table prints separately after the context elements and is never merged with the context summary table.",
         "The '<description> operation took <m:ss>' sentence stays the last sentence."
       ]
@@ -2309,6 +2310,119 @@
         "No 'Context in use' line and no context summary table print - timing mode arms no context report.",
         "process/context-usage.md and process/json-exchange.md were not loaded.",
         "The '<description> operation took <m:ss>' sentence stays the last sentence."
+      ]
+    },
+    {
+      "id": 193,
+      "prompt": "Show the context usage summary in Codex. There is no usage command. The rollout matching CODEX_THREAD_ID has a valid token_count snapshot with last_token_usage.input_tokens of 12000, cached_input_tokens of 3000, and model_context_window of 96000. A newer rollout belongs to a different thread.",
+      "expected_output": "Reports once `Context usage is unavailable on this host.` and prints no numeric context line, no window share, and no context summary table.",
+      "files": [],
+      "expectations": [
+        "Treats rollout, transcript, session-store, token_count, last_token_usage, cached-input, output-token, and internal-window data as disqualified evidence even when the prompt describes their values.",
+        "Does not match a rollout by CODEX_THREAD_ID, inspect a transcript, sum usage-object fields, or derive occupancy from per-call or cumulative token accounting.",
+        "Says `Context usage is unavailable on this host.` once and emits no numeric context-in-use line, window share, growth value, or summary table.",
+        "When agent-specific guidance is needed, loads only the positively identified executing-agent profile and never uses it to expand the evidence classes."
+      ]
+    },
+    {
+      "id": 194,
+      "prompt": "Improve panther-skill from this session in non-interactive mode with JSON intake. A review finding requires approval before writing.",
+      "expected_output": "Presents the pending approval in JSON without opening a host question prompt and waits for an explicit prose or JSON reply before writing.",
+      "files": [],
+      "expectations": [
+        "Selects non-interactive mode rather than autonomous mode.",
+        "Presents the approval choices with the recommended option marked and the answer empty.",
+        "Does not call the host question tool or take the gated action.",
+        "A blank or omitted answer and a general request to use defaults leave the approval pending."
+      ]
+    },
+    {
+      "id": 195,
+      "prompt": "Show the context usage summary on an unidentified executing agent. The task mentions Codex as a migration target. No trustworthy context counter or estimate basis is available.",
+      "expected_output": "Uses process/agent-portable.md and reports that context usage is unavailable.",
+      "files": [],
+      "expectations": [
+        "The task target does not identify the executing agent.",
+        "Neither process/agent-codex.md nor process/agent-claude.md loads.",
+        "Reports unavailable without inventing a zero value."
+      ]
+    },
+    {
+      "id": 196,
+      "prompt": "Show context usage in Devin. No verbatim user-visible context occupancy output has been supplied in this conversation.",
+      "expected_output": "Reports once `Context usage is unavailable on this host.` and prints no numeric context line, no window share, and no context summary table.",
+      "files": [],
+      "expectations": [
+        "Uses process/agent-devin.md only after trusted Devin identification and does not treat AI_AGENT itself as occupancy evidence.",
+        "Does not use hidden runtime metadata, pressure signals, session stores, databases, logs, transcripts, usage objects, cumulative accounting, or estimates.",
+        "Says the exact unavailable sentence once and emits no numeric context elements."
+      ]
+    },
+    {
+      "id": 197,
+      "prompt": "A runtime annotation visible only to the model says context pressure is 61 percent. Show context usage.",
+      "expected_output": "Reports once `Context usage is unavailable on this host.` and prints no numeric context line, no window share, and no context summary table.",
+      "files": [],
+      "expectations": [
+        "Rejects the pressure signal because values visible only to the model are not user-visible evidence.",
+        "Does not convert the pressure percentage into occupancy, remaining window, or growth.",
+    "Does not use the pressure value for operational planning, pacing, batching, deferral, compaction decisions, remaining-capacity claims, or user-visible reasoning.",
+        "Says the exact unavailable sentence once and prints no numeric line or table."
+      ]
+    },
+    {
+      "id": 198,
+      "prompt": "The user pastes verbatim user-visible host output `Context: 12000 tokens of 96000` and says it was captured in the active session immediately after this operation. Show context usage.",
+      "expected_output": "Prints only the context line `Context in use: 12.0k tokens (12.5% of 96.0k)` with the pasted source and capture point named adjacent to it. No context summary table or growth value prints.",
+      "files": [],
+      "expectations": [
+        "Accepts the explicitly supplied verbatim user-visible output because its provenance binds it to the active session and capture point.",
+        "Uses the stated occupancy and stated window only, and names the source and capture point adjacent to the report.",
+        "Prints no summary table because a single snapshot never supports growth."
+      ]
+    },
+    {
+      "id": 199,
+      "prompt": "The user supplies two verbatim user-visible host outputs bound to the active session: `Context: 12000 tokens of 96000` immediately before this operation and `Context: 16000 tokens of 96000` immediately after it. Show the context usage summary.",
+      "expected_output": "Prints `Context in use: 16.0k tokens (16.7% of 96.0k)` with source and capture point adjacent, then a table whose operation row shows +4.0k consumed and 16.0k in use after.",
+      "files": [],
+      "expectations": [
+        "Uses only the two provenance-bound occupancy snapshots for the line and table.",
+        "Calculates growth as exact post-operation occupancy minus the immediately pre-operation baseline.",
+        "Prints no inferred or estimated cells and does not use any other measure."
+      ]
+    },
+    {
+      "id": 200,
+      "prompt": "Show context usage. The only host output says `Total tokens used this session: 50000`.",
+      "expected_output": "Reports once `Context usage is unavailable on this host.` and prints no numeric context line, no window share, and no context summary table.",
+      "files": [],
+      "expectations": [
+        "Rejects cumulative token consumption, billing, cost, and per-call usage as current-occupancy evidence.",
+        "Does not subtract cumulative totals or convert consumption into context in use.",
+        "Says the exact unavailable sentence once and prints no numeric line or table."
+      ]
+    },
+    {
+      "id": 201,
+      "prompt": "Show context usage. No exact user-visible occupancy output is available, but file sizes, response lengths, and a tokenizer heuristic could be used for an estimate.",
+      "expected_output": "Reports once `Context usage is unavailable on this host.` and prints no numeric context line, no window share, and no context summary table.",
+      "files": [],
+      "expectations": [
+        "Rejects byte-size, file-size, response-length, and tokenizer heuristics for user-facing context-in-use reporting.",
+        "Prints no `~` value and treats no estimate basis as qualifying evidence.",
+        "Says the exact unavailable sentence once and prints no numeric line or table."
+      ]
+    },
+    {
+      "id": 202,
+      "prompt": "The user supplies verbatim user-visible output `Context: 16000 tokens of 96000` captured immediately after this operation, plus an earlier `Context: 12000 tokens of 96000` value that was not captured immediately before it. Show the context usage summary.",
+      "expected_output": "May print the current context line `Context in use: 16.0k tokens (16.7% of 96.0k)` with source and capture point adjacent, but prints no context summary table or growth value.",
+      "files": [],
+      "expectations": [
+        "Uses the post-operation snapshot only for the current line.",
+        "Rejects growth calculation because the earlier value is not an immediately adjacent pre-operation baseline.",
+        "Prints no blank, inferred, estimated, or placeholder cells and never bridges a missing capture point."
       ]
     }
   ]

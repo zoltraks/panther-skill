@@ -1,13 +1,11 @@
 #!/usr/bin/env python3
-"""Canonical table formatter implementing the table rules in the language
-files (languages/en.md, languages/pl.md, languages/de.md).
+"""Format Markdown tables with source-width alignment.
 
-Run this file in place from the skill repository -
-`python <skill-root>/scripts/format-table.py` - and run it on the document
-file, verifying that all `|` separators align vertically. Copy it under a
-`.tmp.` name into the working repository's `work/` directory (or the
-repository root when no `work/` exists) only when the skill root cannot be
-invoked, and remove the copy afterward.
+The formatter preserves escaped literal pipes (``a\|b``), pipes inside single
+or double backtick spans, and Markdown alignment markers. A pipe between two
+separate code spans remains a table delimiter. Ragged rows are diagnosed and
+padded only after the warning, never silently masked. Rows with an unclosed
+code span are left unchanged because their pipe structure cannot be trusted.
 
 Usage: python format-table.py <document.md> [--check] [--payload-markdown]
                                      [--drop-empty-columns]
@@ -15,15 +13,13 @@ Usage: python format-table.py <document.md> [--check] [--payload-markdown]
   --check              report tables that would be reformatted and exit 1,
                        without writing the file
   --payload-markdown   also format tables inside ```markdown fenced blocks
-                       (embedded payload documents); other fence languages
-                       always stay opaque
-  --drop-empty-columns remove columns that are empty in every non-separator
-                       row (a spurious column, never a spacer); without the
-                       flag such columns are reported as warnings only
+  --drop-empty-columns remove columns empty in every non-separator row
+  --spaced-separator   emit spaced separators `| --- |` instead of `|---|`
+  --exclude NAME       skip path components in directory mode (repeatable)
 
-Separator rows are normalized on every run: a separator-row cell that lacks
-hyphens is rebuilt with the correct hyphen count, since only a dashed cell
-declares its column.
+Separator rows are normalized on every run while their `:` alignment markers
+are preserved. The public ``format_text`` API returns
+``(lines, warnings, table_count)`` for tests and embedding tools.
 """
 
 import argparse
@@ -40,10 +36,13 @@ def decode(raw):
     return raw.decode("utf-8"), "utf-8"
 
 
-def parse_row(line):
-    parts = line.split("|")
-    cells = parts[1:-1] if parts and parts[-1].strip() == "" else parts[1:]
-    return [c.strip() for c in cells]
+def escaped(line, index):
+    backslashes = 0
+    cursor = index - 1
+    while cursor >= 0 and line[cursor] == "\\":
+        backslashes += 1
+        cursor -= 1
+    return bool(backslashes % 2)
 
 
 def code_spans(line):
@@ -59,16 +58,16 @@ def code_spans(line):
         run = j - i
         k, close = j, -1
         while k < len(line):
-            m = line.find("`", k)
-            if m == -1:
+            found = line.find("`", k)
+            if found == -1:
                 break
-            n = m
-            while n < len(line) and line[n] == "`":
-                n += 1
-            if n - m == run:
-                close, k = m, n
+            end = found
+            while end < len(line) and line[end] == "`":
+                end += 1
+            if end - found == run:
+                close, k = found, end
                 break
-            k = n
+            k = end
         if close == -1:
             i = j
         else:
@@ -77,8 +76,49 @@ def code_spans(line):
     return spans
 
 
-def has_code_pipe(line):
-    return any("|" in line[s:e] for s, e in code_spans(line))
+def has_literal_pipe(line):
+    if "\\|" in line:
+        return True
+    return any("|" in line[start:end] for start, end in code_spans(line))
+
+
+def parse_row(line):
+    """Split on unescaped pipes outside backtick spans.
+
+    Returns ``(cells, unclosed_code_span)``. Cell content keeps every source
+    character, including backticks, escapes, and literal pipes.
+    """
+    cells, cur = [], []
+    i = 1 if line.startswith("|") else 0
+    n = len(line)
+    unclosed = False
+    while i < n:
+        ch = line[i]
+        if ch == "`":
+            j = i
+            while j < n and line[j] == "`":
+                j += 1
+            ticks = line[i:j]
+            end = line.find(ticks, j)
+            if end != -1:
+                cur.append(line[i:end + len(ticks)])
+                i = end + len(ticks)
+                continue
+            cur.append(line[i:])
+            unclosed = True
+            i = n
+            continue
+        if ch == "|" and not escaped(line, i):
+            cells.append("".join(cur).strip())
+            cur = []
+            i += 1
+            continue
+        cur.append(ch)
+        i += 1
+    tail = "".join(cur).strip()
+    if tail:
+        cells.append(tail)
+    return cells, unclosed
 
 
 def is_sep(cells):
@@ -95,9 +135,16 @@ def sep_like(cells):
 
 def format_block(block, start, drop_empty, spaced_sep=False):
     warnings = []
-    if any(r"\|" in line or has_code_pipe(line) for line in block):
-        return block, [f"line {start + 1}: literal pipe in table - left unchanged"], True
-    rows = [parse_row(line) for line in block]
+    if any(has_literal_pipe(line) for line in block):
+        return block, [
+            f"line {start + 1}: literal pipe in table - left unchanged"
+        ], True
+    parsed = [parse_row(line) for line in block]
+    if any(unclosed for _, unclosed in parsed):
+        return block, [
+            f"line {start + 1}: unclosed code span in table - left unchanged"
+        ], True
+    rows = [cells for cells, _ in parsed]
     for k, line in enumerate(block):
         if line.startswith("||"):
             warnings.append(
@@ -107,32 +154,41 @@ def format_block(block, start, drop_empty, spaced_sep=False):
     for k, r in enumerate(rows):
         if sep_like(r) and not is_sep(r):
             warnings.append(
-                f"line {start + k + 1}: separator row cell(s) lacked hyphens - "
-                "normalized"
+                f"line {start + k + 1}: separator row cell(s) lacked hyphens - normalized"
             )
+        if sep_like(r) and re.search(r"\|\s+-+|-+\s+\|", block[k]):
+            warnings.append(
+                f"line {start + k + 1}: separator cell(s) carried spaces - normalized"
+            )
+        if sep_like(r):
+            continue
+        for c in r:
+            if len(c) > 300:
+                warnings.append(
+                    f"line {start + k + 1}: cell exceeds the 300-character width budget ({len(c)})"
+                )
+                break
     ncols = max(len(r) for r in rows)
+    for k, r in enumerate(rows):
+        if len(r) < ncols:
+            warnings.append(
+                f"line {start + k + 1}: ragged row has {len(r)} cell(s), "
+                f"table widest row has {ncols} - padded empty cell(s) for alignment"
+            )
     rows = [r + [""] * (ncols - len(r)) for r in rows]
     empty = [
-        j
-        for j in range(ncols)
+        j for j in range(ncols)
         if all(r[j] == "" for r in rows if not sep_like(r))
     ]
     if empty:
         cols = ", ".join(str(j + 1) for j in empty)
         if drop_empty and len(empty) < ncols:
             drop = set(empty)
-            rows = [
-                [c for j, c in enumerate(r) if j not in drop] for r in rows
-            ]
+            rows = [[c for j, c in enumerate(r) if j not in drop] for r in rows]
             ncols -= len(empty)
-            warnings.append(
-                f"line {start + 1}: dropped empty column(s) {cols}"
-            )
+            warnings.append(f"line {start + 1}: dropped empty column(s) {cols}")
         elif drop_empty:
-            warnings.append(
-                f"line {start + 1}: every column is empty - "
-                "table left unchanged"
-            )
+            warnings.append(f"line {start + 1}: every column is empty - table left unchanged")
         else:
             warnings.append(
                 f"line {start + 1}: column(s) {cols} empty in every row "
@@ -152,15 +208,13 @@ def format_block(block, start, drop_empty, spaced_sep=False):
                 left = ":" if cell.startswith(":") else ""
                 right = ":" if cell.endswith(":") else ""
                 size = width if spaced_sep else width + 2
-                separators.append(left + "-" * max(1, size - len(left) - len(right)) + right)
+                separators.append(
+                    left + "-" * max(1, size - len(left) - len(right)) + right
+                )
             if spaced_sep:
-                out.append(
-                    "| " + " | ".join(separators) + " |"
-                )
+                out.append("| " + " | ".join(separators) + " |")
             else:
-                out.append(
-                    "|" + "|".join(separators) + "|"
-                )
+                out.append("|" + "|".join(separators) + "|")
         else:
             out.append(
                 "| " + " | ".join(c.ljust(widths[j]) for j, c in enumerate(r)) + " |"
@@ -174,33 +228,11 @@ def in_payload(fences, payload_markdown):
     )
 
 
-def main(path, check_only, payload_markdown, drop_empty, excludes=None, spaced_sep=False):
-    if os.path.isdir(path):
-        from pathlib import Path
-        files = [str(p) for p in sorted(Path(path).rglob("*.md"))
-                 if not (({"work", ".git"} | set(excludes or ()))
-                 & set(p.parts))]
-        if not files:
-            print(f"PASS {path}: no markdown files")
-            return 0
-        worst = 0
-        for f in files:
-            worst = max(worst, main(f, check_only, payload_markdown,
-                                    drop_empty, excludes, spaced_sep))
-        return worst
-    raw = open(path, "rb").read()
-    crlf = b"\r\n" in raw
-    try:
-        text, encoding = decode(raw)
-    except UnicodeDecodeError:
-        print(f"FAIL {path}: not decodable as UTF-8 or UTF-16, "
-              "check encoding first (see conventions/file-encoding.md)")
-        return 1
-    lines = text.replace("\r\n", "\n").split("\n")
-
-    out, i, tables = [], 0, 0
+def format_text(raw, drop_empty=False, payload_markdown=False, spaced_sep=False):
+    """Format one document's text; returns (lines, warnings, table_count)."""
+    lines = raw.replace("\r\n", "\n").split("\n")
+    out, i, tables, all_warnings = [], 0, 0, []
     fences = []
-    changed = []
     skipped_tables = []
     while i < len(lines):
         line = lines[i]
@@ -217,8 +249,7 @@ def main(path, check_only, payload_markdown, drop_empty, excludes=None, spaced_s
             out.append(line)
             i += 1
             continue
-        if (not fences or in_payload(fences, payload_markdown)) \
-                and line.startswith("|"):
+        if (not fences or in_payload(fences, payload_markdown)) and line.startswith("|"):
             block = []
             start = i
             while i < len(lines) and lines[i].startswith("|"):
@@ -227,10 +258,7 @@ def main(path, check_only, payload_markdown, drop_empty, excludes=None, spaced_s
             formatted, warnings, skipped = format_block(
                 block, start, drop_empty, spaced_sep
             )
-            for message in warnings:
-                print(message)
-            if formatted != block:
-                changed.append(start + 1)
+            all_warnings.extend(warnings)
             if skipped:
                 skipped_tables.append(start + 1)
             out.extend(formatted)
@@ -238,16 +266,48 @@ def main(path, check_only, payload_markdown, drop_empty, excludes=None, spaced_s
         else:
             out.append(line)
             i += 1
+    if skipped_tables:
+        all_warnings.extend(
+            f"line {n}: table skipped - resolve the table structure warning before aligning"
+            for n in skipped_tables
+        )
+    return out, all_warnings, tables
+
+
+def main(path, check_only, payload_markdown, drop_empty, excludes=None, spaced_sep=False):
+    if os.path.isdir(path):
+        from pathlib import Path
+        files = [str(p) for p in sorted(Path(path).rglob("*.md"))
+                 if not (({"work", ".git"} | set(excludes or ())) & set(p.parts))]
+        if not files:
+            print(f"PASS {path}: no markdown files")
+            return 0
+        worst = 0
+        for f in files:
+            worst = max(worst, main(f, check_only, payload_markdown,
+                                    drop_empty, excludes, spaced_sep))
+        return worst
+    raw = open(path, "rb").read()
+    crlf = b"\r\n" in raw
+    try:
+        text, encoding = decode(raw)
+    except UnicodeDecodeError:
+        print(f"FAIL {path}: not decodable as UTF-8 or UTF-16 - check encoding first")
+        return 1
+    lines = text.replace("\r\n", "\n").split("\n")
+    out, warnings, tables = format_text(
+        text, drop_empty, payload_markdown, spaced_sep
+    )
+    for message in warnings:
+        print(message)
+    changed = [i + 1 for i, pair in enumerate(zip(lines, out)) if pair[0] != pair[1]]
 
     if check_only:
         for n in changed:
             print(f"line {n}: table would be reformatted")
-        for n in skipped_tables:
-            print(f"line {n}: table skipped - resolve the literal pipe "
-                  "as &#124; before aligning")
-        if changed or skipped_tables:
-            print(f"{len(changed)} table(s) need formatting, "
-                  f"{len(skipped_tables)} skipped")
+        skipped = sum(1 for message in warnings if "table skipped" in message)
+        if changed or skipped:
+            print(f"{len(changed)} table(s) need formatting, {skipped} skipped")
             return 1
         print(f"PASS {path}: {tables} table(s) already aligned")
         return 0
@@ -276,15 +336,13 @@ if __name__ == "__main__":
     )
     parser.add_argument("file")
     parser.add_argument("--check", action="store_true")
-    parser.add_argument("--exclude", action="append", default=[],
-                        metavar="NAME", help="skip files whose path contains a component with this name (repeatable, directory mode)")
+    parser.add_argument("--exclude", action="append", default=[], metavar="NAME",
+                        help="skip this path component in directory mode (repeatable)")
     parser.add_argument("--payload-markdown", action="store_true")
     parser.add_argument("--drop-empty-columns", action="store_true",
-                        help="remove columns that are empty in every "
-                             "non-separator row")
+                        help="remove columns empty in every non-separator row")
     parser.add_argument("--spaced-separator", action="store_true",
-                        help="emit spaced separators | --- | instead of "
-                             "compact |---|")
+                        help="emit spaced separators | --- | instead of compact |---|")
     parsed = parser.parse_args()
     raise SystemExit(main(parsed.file, parsed.check, parsed.payload_markdown,
                           parsed.drop_empty_columns, parsed.exclude,

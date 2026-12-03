@@ -32,7 +32,7 @@ Usage:
     python check-document.py <file.md|dir> [--width N] [--payload-markdown]
 
 Passing a directory sweeps every ``*.md`` under it recursively - ``.git`` and
-``work`` trees are skipped - running the same battery per file and closing
+workspace trees are skipped - running the same battery per file and closing
 with an aggregate verdict. Per-file arguments apply to every file.
         [--layout wrap|unwrap] [--split] [--polish] [--english]
         [--consistency] [--type <slug-or-path>]

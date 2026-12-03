@@ -1,0 +1,6 @@
+{
+  "version": 1,
+  "check_contents": {
+    "excluded_dirs": ["templates"]
+  }
+}

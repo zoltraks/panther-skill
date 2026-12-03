@@ -10,7 +10,7 @@ compatibility: >-
   Requires local text-file access and Python for encoding detection and document checks.
   Git and network access are used for upstream checks.
 metadata:
-  version: "1.9.3"
+  version: "1.9.4"
   author: Filip Golewski
 ---
 
@@ -55,7 +55,9 @@ Use the target repository's instructions for its artifacts.
 
 Run a procedure's documented commands and check the results.
 Read script source when reviewing, modifying, or diagnosing the script.
-Use the host's question mechanism when available and ask directly if the host has none.
+Timing is armed by default on every operation - close the response with a separate paragraph carrying `<description> operation took <m:ss>`. Naming `no timing` or an equivalent opt-out disarms it for that request only.
+
+In interactive mode, use the host's question mechanism when available and ask directly if the host cannot deliver a prompt. Follow `process/decision-modes.md` for non-interactive and autonomous requests.
 
 ## Operations
 
@@ -70,6 +72,8 @@ Load the matching language rules and add a type, scope, or convention rule only 
 For a new standalone document, resolve the parameters in the document workflow using [parameter configuration](process/parameter-configuration.md).
 
 ## Resource Map
+
+For an executing-agent-dependent capability, use the executing-agent selector in `process/agent-common.md`. The selector points to the local profiles. Load only the profile for the active agent and use the owning procedure's portable behavior when no profile matches.
 
 Each resource directory carries a `README.md` index naming every file with its load trigger - consult the index when a route or procedure needs a name, never bulk-read a directory.
 

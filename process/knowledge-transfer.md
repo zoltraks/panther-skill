@@ -51,7 +51,7 @@ Resolve these inputs before extraction:
 
 Ask a question only when a missing answer changes the source, target slice, permission boundary, or write scope.
 
-Deliver that question through the host's question mechanism per `process/decision-modes.md`.
+Present that question per `process/decision-modes.md`.
 
 ## Source Capture And Trust Boundary
 
@@ -204,6 +204,7 @@ When the material belongs to another capability domain, report it as out of Pant
 Present the adoption plan before editing.
 
 In interactive mode ask the gate through the host's question mechanism per `process/decision-modes.md`, with `Apply` recommended, `Adjust`, and `Cancel` as the options.
+In non-interactive mode, present the same gate in prose or JSON and wait for an explicit reply.
 
 Under JSON exchange the gate emits as the `knowledge-transfer-approval` `choice` parameter per `process/json-exchange.md`.
 

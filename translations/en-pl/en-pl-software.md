@@ -16,9 +16,9 @@ Apply it for English to Polish translate tasks, per `process/translate-document.
 |----------------|------|-----------------------------------------------------|
 | Domain Signals | 23   | Activation conditions for this glossary             |
 | Terminology    | 32   | Recurring English terms and preferred Polish forms  |
-| Context Forms  | 359  | Context-dependent renderings                        |
-| Calque Traps   | 604  | Forbidden literal renderings and their replacements |
-| Untranslated   | 604  | Loanwords and identifiers kept in English form      |
+| Context Forms  | 360 | Context-dependent renderings                        |
+| Calque Traps   | 606 | Forbidden literal renderings and their replacements |
+| Untranslated   | 606 | Loanwords and identifiers kept in English form      |
 
 ## Domain Signals
 

@@ -13,13 +13,14 @@ Follow it when the user picks the session-review option of the maintenance menu,
 
 ## Modes
 
-Two optional flags named in the request modify how the review's question surfaces behave - "improve panther-skill from this session, autonomously".
+The request can select how the review's question surfaces behave - "improve panther-skill from this session, autonomously".
 
-- **Autonomous** - `autonomous`, `automatic`, `unattended`, or `non-interactive`.
+- **Non-interactive** - present pending decisions in prose or JSON and wait for a reply without opening a host prompt.
+- **Autonomous** - `autonomous`, `automatic`, or `unattended`.
   Every gate in this procedure resolves to its recommended option without waiting, and the completion report carries a `Decisions:` list naming each resolved surface and the option taken.
 - **Verbose** - `verbose`. Every surface additionally reports the full option list and the rationale for the recommended choice, whether the surface was asked or auto-resolved.
 
-The flags may stack.
+Verbose can accompany any decision mode.
 
 Autonomous plus verbose resolves every gate and reports all options.
 
