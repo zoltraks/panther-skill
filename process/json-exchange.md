@@ -13,13 +13,13 @@ This file defines how Panther exposes its intake questions as JSON and how it co
 | Section             | Line | What it covers                                        |
 |---------------------|------|-------------------------------------------------------|
 | When To Emit        | 24   | The JSON-request trigger and pending-only emission    |
-| JSON Mode Output    | 35 | JSON and diagnostic mode emission beside the prompts  |
-| Emitted Document    | 65 | Context fields, fixed key order, and parameter shapes |
-| Parameter Catalog   | 162 | Stable parameter ids per pending surface              |
-| Returned Document   | 206 | Answer formats and resolution rules                   |
-| Autonomous Surfaces | 261 | Auto-resolved gates emit as answered informational    |
-| Authority           | 269 | The exchange is presentation, not a change to gate    |
-| What Does Not Apply | 284 | Boundaries of the operation                           |
+| JSON Mode Output    | 35   | JSON and diagnostic mode emission beside the prompts  |
+| Emitted Document    | 65   | Context fields, fixed key order, and parameter shapes |
+| Parameter Catalog   | 162  | Stable parameter ids per pending surface              |
+| Returned Document   | 206  | Answer formats and resolution rules                   |
+| Autonomous Surfaces | 261  | Auto-resolved gates emit as answered informational    |
+| Authority           | 269  | The exchange is presentation, not a change to gate    |
+| What Does Not Apply | 284  | Boundaries of the operation                           |
 
 ## When To Emit
 
@@ -28,7 +28,7 @@ In interactive mode, a required approval still needs the actual question after t
 In non-interactive mode, present the pending decision and choices in prose or JSON, then wait for the user's reply without opening a host question prompt.
 
 Detection and default resolution still run first:
-the document contains only the questions that are actually pending in this session.
+the document contains only the questions pending in this session.
 
 Emit the document where the request directs - inline in the response by default, inside a fenced `json` block.
 
@@ -44,7 +44,7 @@ The `verbose`, timing, context-usage, and informational modes never trigger this
 
 They arm only their own reporting surfaces and the closing reports in `process/context-usage.md` and `process/operation-timing.md`.
 
-The document covers only surfaces that are actually pending.
+The document covers only pending surfaces.
 
 It exposes the intake state and never creates a question.
 
