@@ -33,7 +33,7 @@ Classify the request first, then record the interaction mode once at intake and 
 
 A gate is a point where the task cannot proceed without an answer - parameter resolution, plan confirmation, apply confirmation - not every routine sub-step.
 
-In interactive mode, ask each pending question through the host's question mechanism when available, including when JSON or verbose output also describes it.
+In interactive mode, ask each pending question through the host's question mechanism when available, including when a prose plan, summary report, JSON document, or verbose output also describes it.
 Ask the question directly with its choices if the host cannot deliver a prompt. Reissue the pending question when the user asks to see it again.
 Wait for the user's answer before advancing the gate. A prompt acknowledgment only confirms that the host accepted the prompt.
 In non-interactive mode, present the pending decision and choices in prose or JSON, then wait for the user's reply without opening a host question prompt.

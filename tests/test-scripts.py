@@ -537,6 +537,29 @@ def improvement_regressions() -> int:
                 or "exceeds width" in result.stdout):
             print(f"FAIL {label} - checks must resume without panther.json")
             failures += 1
+
+        # I-11: spaced-hyphen aside split across a blank line warns as continuation
+        aside_doc = tmp / "aside.md"
+        aside_doc.write_text(
+            "# T\n\n"
+            "Folder names take plural for peers\n\n"
+            "- the guideline rule that inverts singular packages.\n",
+            encoding="utf-8")
+        result = run_case("validate-document.py", [str(aside_doc)])
+        if (result is None or result.returncode != 0
+                or "block opens like a mid-sentence continuation"
+                not in result.stdout):
+            print(f"FAIL {label} - blank-line-split hyphen aside went silent")
+            failures += 1
+        label_list_doc = tmp / "label_list.md"
+        label_list_doc.write_text(
+            "# T\n\n**Practitioner sources**\n\n- **claude-prototype** - summary.\n",
+            encoding="utf-8")
+        result = run_case("validate-document.py", [str(label_list_doc)])
+        if (result is None or result.returncode != 0
+                or "mid-sentence continuation" in result.stdout):
+            print(f"FAIL {label} - bold group label before lowercase list item warned")
+            failures += 1
     print(("PASS" if not failures else "FAIL") + f" {label}")
     return failures
 
@@ -1048,7 +1071,8 @@ def verdict_regressions() -> int:
             "shifted.md": shifted,
         }
         for name, text in files.items():
-            (sub / name).write_text(text, encoding="utf-8", newline="\n")
+            with (sub / name).open("w", encoding="utf-8", newline="\n") as fh:
+                fh.write(text)
         cases = [
             ("check-document.py", [str(sub / "clean.md")], 0, None),
             ("check-document.py", [str(sub / "semicolon.md")], 1, "FAIL validate-document"),
@@ -1082,16 +1106,16 @@ def tool_output_regressions() -> int:
     label = "tool output fixtures"
     with tempfile.TemporaryDirectory() as tmp:
         base = Path(tmp)
-        (base / "t.md").write_text("# T\n\n| a | b |\n|--|--|\n| 1 | 22 |\n",
-                                   encoding="utf-8", newline="\n")
+        with (base / "t.md").open("w", encoding="utf-8", newline="\n") as fh:
+            fh.write("# T\n\n| a | b |\n|--|--|\n| 1 | 22 |\n")
         result = run_case("format-table.py", [str(base), "--check"])
         if result is None or result.returncode != 1 \
                 or f"{base / 't.md'}: line 3: table would be reformatted" not in result.stdout:
             print(f"FAIL {label} - format-table directory finding does not name its file")
             return 1
         doc = base / "lazy.md"
-        doc.write_text("# T\n\n- First item that wraps:\nonto a flush-left line.\n- Second item.\n",
-                       encoding="utf-8", newline="\n")
+        with doc.open("w", encoding="utf-8", newline="\n") as fh:
+            fh.write("# T\n\n- First item that wraps:\nonto a flush-left line.\n- Second item.\n")
         result = run_case("reflow-prose.py", [str(doc), "--unwrap"])
         if result is None or result.returncode != 0 \
                 or "- First item that wraps: onto a flush-left line." not in doc.read_text(encoding="utf-8"):
@@ -1102,14 +1126,15 @@ def tool_output_regressions() -> int:
         (dialect / "panther.json").write_text('{"lazy_continuation": true}', encoding="utf-8")
         kept = dialect / "doc.md"
         source = "# T\n\n- First item that wraps\nonto a flush-left line.\n"
-        kept.write_text(source, encoding="utf-8", newline="\n")
+        with kept.open("w", encoding="utf-8", newline="\n") as fh:
+            fh.write(source)
         result = run_case("reflow-prose.py", [str(kept), "--unwrap"])
         if result is None or kept.read_text(encoding="utf-8") != source:
             print(f"FAIL {label} - --unwrap joined a declared flush-left dialect")
             return 1
         split = base / "split.md"
-        split.write_text("# T\n\nRead `Source and Method`, `UX Details and\nSmall Findings`, and `Caveats`.\n",
-                         encoding="utf-8", newline="\n")
+        with split.open("w", encoding="utf-8", newline="\n") as fh:
+            fh.write("# T\n\nRead `Source and Method`, `UX Details and\nSmall Findings`, and `Caveats`.\n")
         result = run_case("validate-document.py", [str(split)])
         warned = [] if result is None else [
             line for line in result.stdout.splitlines() if "code span continues" in line]
