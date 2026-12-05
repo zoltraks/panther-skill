@@ -23,23 +23,23 @@ Les règles décrites ci-dessous s'appliquent également à ce document lui-mêm
 | Structure du document                 | 45    | Titre, objet et plan du document                    |
 | Titres                                | 63    | Casse et qualificatifs                              |
 | Numérotation des sections             | 95    | Règles de numérotation des sections                 |
-| Règles du sommaire                    | 121   | Quand insérer un sommaire                           |
-| Paragraphes et phrases                | 135   | Construction des phrases et des paragraphes         |
-| Retour à la ligne                     | 159   | Lignes logiques et sauts de ligne forcés            |
-| Listes                                | 181   | Puces, numérotation et espacements                  |
-| Lignes vides et espacements           | 209   | Règles d'espacement                                 |
-| Blocs de code                         | 229   | Délimiteurs, marqueurs de langage et code en ligne  |
-| Mise en forme en ligne                | 229   | Guillemets, gras et italique                        |
-| Points-virgules                       | 263   | Interdiction du point-virgule dans le texte         |
-| Caractères spéciaux                   | 293   | Caractères de cadres et emoji                       |
-| Vocabulaire français                  | 293   | Termes préférés et calques                          |
+| Règles du sommaire                    | 107   | Quand insérer un sommaire                           |
+| Paragraphes et phrases                | 121   | Construction des phrases et des paragraphes         |
+| Retour à la ligne                     | 135   | Lignes logiques et sauts de ligne forcés            |
+| Listes                                | 159   | Puces, numérotation et espacements                  |
+| Lignes vides et espacements           | 181   | Règles d'espacement                                 |
+| Blocs de code                         | 195   | Délimiteurs, marqueurs de langage et code en ligne  |
+| Mise en forme en ligne                | 209   | Guillemets, gras et italique                        |
+| Points-virgules                       | 229   | Interdiction du point-virgule dans le texte         |
+| Caractères spéciaux                   | 255   | Caractères de cadres et emoji                       |
+| Vocabulaire français                  | 263   | Termes préférés et calques                          |
 | Noms de sections par type de document | 293   | Noms de sections et éléments des types              |
-| Particularités typographiques         | 657   | Numérotation des chapitres et pseudo-titres         |
+| Particularités typographiques         | 640   | Numérotation des chapitres et pseudo-titres         |
 | Tableaux                              | 657   | Alignement selon le texte source                    |
-| Noms de fichiers                      | 837   | Nommage des nouveaux fichiers de documentation      |
-| Exemple                               | 837   | Exemple correct et exemple incorrect                |
-| Maintenance des fichiers              | 837   | Encodage et fins de ligne                           |
-| Question de mise à jour               | 837   | Formulation française de la question de mise à jour |
+| Noms de fichiers                      | 775   | Nommage des nouveaux fichiers de documentation      |
+| Exemple                               | 787   | Exemple correct et exemple incorrect                |
+| Maintenance des fichiers              | 821   | Encodage et fins de ligne                           |
+| Question de mise à jour               | 831   | Formulation française de la question de mise à jour |
 | Phrases d'activation                  | 837   | Phrases françaises et équivalents anglais           |
 
 ## Structure du document

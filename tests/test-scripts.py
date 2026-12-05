@@ -1024,6 +1024,102 @@ def corpus_sweep_regressions() -> int:
     return failures
 
 
+VERDICT_CONTENTS = (
+    "# Fixture\n\n## Contents\n\n| Section       | Line |\n|---------------|------|\n"
+    "| Überschriften | 10   |\n| Listen        | 14   |\n\n"
+    "## Überschriften\n\nText one.\n\n## Listen\n\nText two.\n"
+)
+
+
+def verdict_regressions() -> int:
+    """Assert exact verdicts, so a check that stops finding defects - or
+    starts flagging clean input - fails instead of passing as exit 0 or 1."""
+    label = "verdict fixtures"
+    shifted = VERDICT_CONTENTS.replace("| Überschriften | 10   |", "| Überschriften | 14   |") \
+        .replace("| Listen        | 14   |", "| Listen        | 10   |")
+    with tempfile.TemporaryDirectory() as tmp:
+        base = Path(tmp)
+        sub = base / "sub"
+        sub.mkdir()
+        files = {
+            "clean.md": "# Fixture Title\n\nOne plain sentence describes the fixture.\n\nA second paragraph closes it.\n",
+            "semicolon.md": "# Fixture Title\n\nOne clause ends here; another starts here.\n",
+            "contents.md": VERDICT_CONTENTS,
+            "shifted.md": shifted,
+        }
+        for name, text in files.items():
+            (sub / name).write_text(text, encoding="utf-8", newline="\n")
+        cases = [
+            ("check-document.py", [str(sub / "clean.md")], 0, None),
+            ("check-document.py", [str(sub / "semicolon.md")], 1, "FAIL validate-document"),
+            # A relative path resolves from the caller, not the document folder.
+            ("check-document.py", ["sub/clean.md", "--baseline", "sub/clean.md"], 0, "PASS diff-content"),
+            ("check-contents.py", [str(sub / "contents.md")], 0, None),
+            ("check-contents.py", [str(sub / "shifted.md")], 1, "its heading is at line 10"),
+        ]
+        for script, args, expected, token in cases:
+            try:
+                result = subprocess.run(
+                    [sys.executable, str(ROOT / "scripts" / script), *args],
+                    capture_output=True, encoding="utf-8", errors="replace",
+                    timeout=TIMEOUT, cwd=base,
+                )
+            except (subprocess.TimeoutExpired, FileNotFoundError):
+                result = None
+            if (result is None or "Traceback" in result.stderr
+                    or result.returncode != expected
+                    or (token and token not in result.stdout)):
+                code = None if result is None else result.returncode
+                print(f"FAIL {label} - {script} {' '.join(args)}: exit {code}, expected {expected}")
+                return 1
+    print(f"PASS {label}")
+    return 0
+
+
+def tool_output_regressions() -> int:
+    """Directory-mode findings name their file, and --unwrap joins a
+    flush-left list continuation unless the dialect is declared."""
+    label = "tool output fixtures"
+    with tempfile.TemporaryDirectory() as tmp:
+        base = Path(tmp)
+        (base / "t.md").write_text("# T\n\n| a | b |\n|--|--|\n| 1 | 22 |\n",
+                                   encoding="utf-8", newline="\n")
+        result = run_case("format-table.py", [str(base), "--check"])
+        if result is None or result.returncode != 1 \
+                or f"{base / 't.md'}: line 3: table would be reformatted" not in result.stdout:
+            print(f"FAIL {label} - format-table directory finding does not name its file")
+            return 1
+        doc = base / "lazy.md"
+        doc.write_text("# T\n\n- First item that wraps:\nonto a flush-left line.\n- Second item.\n",
+                       encoding="utf-8", newline="\n")
+        result = run_case("reflow-prose.py", [str(doc), "--unwrap"])
+        if result is None or result.returncode != 0 \
+                or "- First item that wraps: onto a flush-left line." not in doc.read_text(encoding="utf-8"):
+            print(f"FAIL {label} - --unwrap left a flush-left list continuation split")
+            return 1
+        dialect = base / "dialect"
+        dialect.mkdir()
+        (dialect / "panther.json").write_text('{"lazy_continuation": true}', encoding="utf-8")
+        kept = dialect / "doc.md"
+        source = "# T\n\n- First item that wraps\nonto a flush-left line.\n"
+        kept.write_text(source, encoding="utf-8", newline="\n")
+        result = run_case("reflow-prose.py", [str(kept), "--unwrap"])
+        if result is None or kept.read_text(encoding="utf-8") != source:
+            print(f"FAIL {label} - --unwrap joined a declared flush-left dialect")
+            return 1
+        split = base / "split.md"
+        split.write_text("# T\n\nRead `Source and Method`, `UX Details and\nSmall Findings`, and `Caveats`.\n",
+                         encoding="utf-8", newline="\n")
+        result = run_case("validate-document.py", [str(split)])
+        warned = [] if result is None else [
+            line for line in result.stdout.splitlines() if "code span continues" in line]
+        if result is None or result.returncode != 0 or len(warned) != 1 or ":line 3:" not in warned[0]:
+            print(f"FAIL {label} - a split code span must warn once, on its opening line, without failing")
+            return 1
+    print(f"PASS {label}")
+    return 0
+
+
 def main() -> int:
     failures = 0
     for script, args, exits, prefix, env_extra in CASES:
@@ -1054,7 +1150,9 @@ def main() -> int:
     failures += reflow_regressions()
     failures += blockquote_regressions()
     failures += corpus_sweep_regressions()
-    print(f"RESULT {len(CASES) + 8 - failures}/{len(CASES) + 8} tools passed")
+    failures += verdict_regressions()
+    failures += tool_output_regressions()
+    print(f"RESULT {len(CASES) + 10 - failures}/{len(CASES) + 10} tools passed")
     return 1 if failures else 0
 
 

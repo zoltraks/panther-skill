@@ -1,16 +1,16 @@
 ---
 name: panther-skill
 description: >-
-  Write, edit, reformat, audit, or translate plain-text-readable Markdown and preserve existing
-  document conventions. Use for README files, agent instructions, notes, or technical prose
-  in English, Polish, German, French, and Spanish. Supports minimal edits in AsciiDoc and reST.
-  Transfer verified external editorial, Markdown, translation, or document-QA knowledge into the skill.
+  Writes, edits, reformats, audits, and translates plain-text-readable Markdown while preserving
+  each document's existing conventions. Use for README files, agent instructions, notes, or
+  technical prose in English, Polish, German, French, and Spanish, with minimal edits in AsciiDoc
+  and reST. Not for source code, generated API references, or slide and word-processor files.
 license: MIT
 compatibility: >-
   Requires local text-file access and Python for encoding detection and document checks.
   Git and network access are used for upstream checks.
 metadata:
-  version: "1.9.7"
+  version: "1.9.8"
   author: Filip Golewski
 ---
 

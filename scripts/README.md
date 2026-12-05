@@ -9,7 +9,7 @@ grep the tool or section you need instead of loading the whole file.
 
 > **Key items:** encoding detection, scope signals, sentence splitting, prose wrapping and unwrapping, table formatting, comment alignment, document validation, content diffing, structural parity, document census, skill validation, reference integrity, contents-table drift, self-update check
 
-`check-all.py` runs the local skill-maintenance validation suite in one compact PASS/FAIL report; file-scoped editorial tools still run per edited file.
+`check-all.py` runs the local skill-maintenance validation suite in one compact PASS/FAIL report. File-scoped editorial tools still run per edited file.
 `check-all.json` declares the suite steps and timeouts, while `tooling.json` holds member-specific scan policy.
 
 These scripts support deterministic production of documents and maintenance of Panther itself.
@@ -20,10 +20,10 @@ They do not modify documents beyond the specific task each tool performs.
 
 | Section          | Line | What it covers                           |
 |------------------|------|------------------------------------------|
-| Tool Classes     | 25   | Tool groups and when to run them         |
-| Commands         | 85   | Per-tool usage, flags, and output        |
-| Validation Order | 441  | Recommended run sequence                 |
-| Limitations      | 441  | Known parsing limits and validator scope |
+| Tool Classes     | 28   | Tool groups and when to run them         |
+| Commands         | 88   | Per-tool usage, flags, and output        |
+| Validation Order | 355  | Recommended run sequence                 |
+| Limitations      | 386  | Known parsing limits and validator scope |
 
 ## Tool Classes
 
@@ -147,7 +147,7 @@ Abbreviations such as `e.g.` and `etc.` and periods inside inline code spans do 
 `reflow-prose.py` rewrites the file in place, `--check` only reports the lines or blocks the chosen direction would change.
 
 Its `--wrap` mode re-derives the logical lines inside each prose unit - a paragraph run, a list item with its continuations, or a blockquote run - joining only wrapped continuations while separate sentences, `**Label:**` field lines, and list items keep their own lines, then re-wraps each logical line to the width, so re-wrapping already-wrapped text never fragments a paragraph.
-An empty `>` line - the retired separator form - ends the open quote unit and stays verbatim; `fix-document.py` splits it into separate blockquote blocks.
+An empty `>` line - the retired separator form - ends the open quote unit and stays verbatim. `fix-document.py` splits it into separate blockquote blocks.
 A final line shorter than 20 characters pulls words back from the line before it.
 
 `--check` reports every unit that would rewrap as `block is not wrapped at <width>` and every line whose unbreakable span still exceeds the width - a block wrapped at a different width or with ragged break points fails the check even when no line is too long.

@@ -23,24 +23,24 @@ Zasady opisane poniżej stosują się również do samego tego dokumentu.
 | Struktura dokumentu                | 46     | Tytuł, cel i układ dokumentu                  |
 | Nagłówki                           | 64     | Wielkość liter i kwalifikatory                |
 | Numeracja sekcji                   | 96     | Zasady numerowania sekcji                     |
-| Zasady spisu treści                | 122    | Kiedy dodawać spis treści                     |
+| Zasady spisu treści                | 108    | Kiedy dodawać spis treści                     |
 | Akapity i zdania                   | 122    | Budowa akapitów i konstrukcja zdania          |
-| Zawijanie wierszy                  | 190    | Wiersze logiczne i twarde łamania             |
-| Listy                              | 212    | Punktory, numeracja i odstępy                 |
-| Puste wiersze i odstępy            | 240    | Zasady odstępów                               |
-| Bloki kodu                         | 240    | Ogrodzenia, znaczniki i kod liniowy           |
-| Formatowanie w treści              | 266    | Cudzysłowy, pogrubienia i kursywa             |
-| Średniki                           | 294    | Zakaz średników i zdań sklejonych przecinkiem |
-| Znaki specjalne                    | 312    | Znaki ramek, emoji i znaki specjalne          |
+| Zawijanie wierszy                  | 166    | Wiersze logiczne i twarde łamania             |
+| Listy                              | 190    | Punktory, numeracja i odstępy                 |
+| Puste wiersze i odstępy            | 212    | Zasady odstępów                               |
+| Bloki kodu                         | 226    | Ogrodzenia, znaczniki i kod liniowy           |
+| Formatowanie w treści              | 240    | Cudzysłowy, pogrubienia i kursywa             |
+| Średniki                           | 266    | Zakaz średników i zdań sklejonych przecinkiem |
+| Znaki specjalne                    | 294    | Znaki ramek, emoji i znaki specjalne          |
 | Słownictwo polskie                 | 312    | Preferowane terminy i kalki                   |
 | Nazwy sekcji według typu dokumentu | 471    | Polskie nazwy sekcji i elementy typów         |
-| Cechy dialektów                    | 835    | Numeracja rozdziałów i pseudo-nagłówki        |
+| Cechy dialektów                    | 818    | Numeracja rozdziałów i pseudo-nagłówki        |
 | Tabele                             | 835    | Wyrównanie według źródła                      |
-| Nazwy plików                       | 1019   | Nazywanie nowych plików dokumentacji          |
-| Przykład                           | 1025   | Przykład poprawny i niepoprawny               |
-| Kontrola przed dostarczeniem       | 1025   | Kontrole językowe przed dostarczeniem         |
-| Utrzymanie plików                  | 1025   | Kodowanie i złamania wierszy                  |
-| Pytanie o aktualizację             | 1025   | Polskie brzmienie pytania o aktualizację      |
+| Nazwy plików                       | 953    | Nazywanie nowych plików dokumentacji          |
+| Przykład                           | 965    | Przykład poprawny i niepoprawny               |
+| Kontrola przed dostarczeniem       | 999    | Kontrole językowe przed dostarczeniem         |
+| Utrzymanie plików                  | 1009   | Kodowanie i złamania wierszy                  |
+| Pytanie o aktualizację             | 1019   | Polskie brzmienie pytania o aktualizację      |
 | Frazy aktywujące                   | 1025   | Polskie frazy i ich angielskie odpowiedniki   |
 
 ## Struktura dokumentu

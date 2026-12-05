@@ -14,18 +14,20 @@ Follow it for every document task, whether the result is a new file, an edit to 
 
 | Section                    | Line | What it covers                                     |
 |----------------------------|------|----------------------------------------------------|
-| Intake                     | 30   | Task classification and mode routing               |
-| Parameter Resolution       | 67   | Defaults, acceptance gate, and parameter questions |
-| Question Surfaces          | 120 | Answer caps, guessed options, Cancel, ordering     |
-| Detection                  | 153 | Encoding, dialect, and convention detection        |
-| Scope Detection            | 195 | Project-layout signals and scope selection         |
-| Rule Selection             | 229 | Layered rule-file loading order                    |
-| Section Plan               | 254 | Type-driven structure, selection, and format       |
-| Plan Confirmation          | 273 | The pre-execution proceed/adjust/cancel gate       |
-| Drafting And Editing       | 289 | Templates, minimal diff, and reformatting tools    |
-| Editing Governed Documents | 319 | Governed-set inventory and rename discipline       |
-| Validation                 | 341 | Mechanical checks before delivery                  |
-| Delivery                   | 363 | Confirmation gates and reporting                   |
+| Intake                     | 32   | Task classification and mode routing               |
+| Parameter Resolution       | 69   | Defaults, acceptance gate, and parameter questions |
+| Question Surfaces          | 122  | Answer caps, guessed options, Cancel, ordering     |
+| Detection                  | 155  | Encoding, dialect, and convention detection        |
+| Scope Detection            | 197  | Project-layout signals and scope selection         |
+| Rule Selection             | 231  | Layered rule-file loading order                    |
+| Section Plan               | 257  | Type-driven structure, selection, and format       |
+| Plan Confirmation          | 276  | The pre-execution proceed/adjust/cancel gate       |
+| Drafting And Editing       | 292  | Templates, minimal diff, and reformatting tools    |
+| Editing Governed Documents | 322  | Governed-set inventory and rename discipline       |
+| Validation                 | 344  | Mechanical checks before delivery                  |
+| Delivery                   | 366  | Confirmation gates and reporting                   |
+
+A create task skips `Detection`, `Editing Governed Documents`, and the reformat tool sequence inside `Drafting And Editing` - they serve existing files only.
 
 ## Intake
 
@@ -233,6 +235,7 @@ Load rule files in this order:
 1. **`languages/<lang>.md`** - mandatory for every document.
    `<lang>` is the ISO 639-1 language code (`en`, `pl`, `de`, `fr`, `es`).
    Load the file matching the document language, never more than one at once.
+   Skip its activation-phrase section unless the task is resolving a trigger phrase - authoring never needs it.
 2. **`types/<type>.md`** - load when the document matches a known type.
    The type file adds deltas on top of the language file.
 3. **`scopes/<scope>.md`** - load when scope detection matches a project layout, or when the request names a scope. The scope file governs placement, filename conventions, and registration side effects, it never replaces the language baseline for prose style, and the document's own conventions still win on edit.

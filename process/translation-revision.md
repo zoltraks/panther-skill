@@ -101,6 +101,7 @@ Self-review against `process/document-checklist.md` plus the translation items:
 
 - Modality strength is preserved - `must` renders `musi` or `należy`, `must not` renders `nie wolno`, `should` renders `powinien`, `may` renders `może`.
 - Conditions and exceptions survive exactly - `only`, `unless`, `when`, `if`, `otherwise` map one-to-one.
+- Literal-translation classes are swept end to end, per the pair style file's calque classes - wrong-sense nouns, calqued compounds, physical verbs on abstract content, elided copulas, case-governance misses, and register-foreign nouns - not only the glossary rows a finding names.
 - Gender, number, and case still agree after every term substitution.
 - Second-person pronouns stay lowercase - `cię`, `tobie`, `twój`.
 - Localized markers stay coherent with the example commands that reference them.

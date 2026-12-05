@@ -32,37 +32,37 @@ On bare activation it enables for editorial support from the installed package, 
 
 ## Index
 
-| File                         | Load when                                                          |
-|------------------------------|--------------------------------------------------------------------|
-| `document-workflow.md`       | Every document task - intake, parameters, plan, draft, deliver     |
-| `document-checklist.md`      | The mechanical pre-delivery checklist                              |
-| `decision-modes.md`          | Any operation run - the interaction-mode matrix                    |
-| `parameter-configuration.md` | Creation parameter surfaces, defaults, question shapes             |
-| `scope-discovery.md`         | Discover or detect a location's document layout                    |
-| `document-audit.md`          | Audit a document against its governing rules                       |
-| `correct-document.md`        | Correct, fix, or proofread a document                              |
-| `corpus-sweep.md`            | Bulk-format sweep across a repository's documents                  |
-| `knowledge-transfer.md`      | Transfer, feed, learn, or adopt external knowledge into this skill |
-| `humanize-document.md`       | Humanize or rewrite a document's voice, facts preserved            |
-| `describe-response.md`       | Describe or summarize inline                                       |
-| `derived-documents.md`       | Derive a summary, brief, or supplement from a source               |
-| `translate-document.md`      | Translate a document                                               |
-| `translation-audit.md`       | Audit, verify, or compare a translation against its source         |
-| `translation-revision.md`    | Correct an existing translation or apply review findings           |
-| `json-exchange.md`           | JSON parameter requests, `json` mode, or diagnostic surfaces       |
-| `operation-timing.md`        | Timing under the mode keywords                                     |
-| `context-usage.md`           | Evidence-gated context line and context summary table under the reporting modes   |
-| `agent-common.md`            | Executing-agent profile selection                                  |
-| `agent-portable.md`          | Portable fallback executing-agent behavior                         |
-| `agent-codex.md`             | Codex executing-agent mechanics                                    |
-| `agent-claude.md`            | Claude Code executing-agent mechanics                              |
-| `agent-devin.md`             | Devin executing-agent mechanics                                    |
-| `operation-catalog.md`       | "List all operations" requests                                     |
-| `skill-activation.md`        | Bare activation - the request names the skill but no task          |
-| `skill-maintenance.md`       | The request targets this repository's own files                    |
-| `session-review.md`          | "Improve the skill from this session" requests                     |
-| `parallel-execution.md`      | Large work surfaces split across delegated scouts                  |
-| `skill-housekeeping.md`      | Self-repository upkeep: registration, coverage, validation         |
-| `self-healing.md`            | The evidence-gated self-repair loop for this skill                 |
-| `skill-development.md`       | Standby-for-specification development mode                         |
-| `skill-update.md`            | Once-per-session upstream check and fast-forward update            |
+| File                         | Load when                                                                       |
+|------------------------------|---------------------------------------------------------------------------------|
+| `document-workflow.md`       | Every document task - intake, parameters, plan, draft, deliver                  |
+| `document-checklist.md`      | The mechanical pre-delivery checklist                                           |
+| `decision-modes.md`          | Any operation run - the interaction-mode matrix                                 |
+| `parameter-configuration.md` | Creation parameter surfaces, defaults, question shapes                          |
+| `scope-discovery.md`         | Discover or detect a location's document layout                                 |
+| `document-audit.md`          | Audit a document against its governing rules                                    |
+| `correct-document.md`        | Correct, fix, or proofread a document                                           |
+| `corpus-sweep.md`            | Bulk-format sweep across a repository's documents                               |
+| `knowledge-transfer.md`      | Transfer, feed, learn, or adopt external knowledge into this skill              |
+| `humanize-document.md`       | Humanize or rewrite a document's voice, facts preserved                         |
+| `describe-response.md`       | Describe or summarize inline                                                    |
+| `derived-documents.md`       | Derive a summary, brief, or supplement from a source                            |
+| `translate-document.md`      | Translate a document                                                            |
+| `translation-audit.md`       | Audit, verify, or compare a translation against its source                      |
+| `translation-revision.md`    | Correct an existing translation or apply review findings                        |
+| `json-exchange.md`           | JSON parameter requests, `json` mode, or diagnostic surfaces                    |
+| `operation-timing.md`        | Timing under the mode keywords                                                  |
+| `context-usage.md`           | Evidence-gated context line and context summary table under the reporting modes |
+| `agent-common.md`            | Executing-agent profile selection                                               |
+| `agent-portable.md`          | Portable fallback executing-agent behavior                                      |
+| `agent-codex.md`             | Codex executing-agent mechanics                                                 |
+| `agent-claude.md`            | Claude Code executing-agent mechanics                                           |
+| `agent-devin.md`             | Devin executing-agent mechanics                                                 |
+| `operation-catalog.md`       | "List all operations" requests                                                  |
+| `skill-activation.md`        | Bare activation - the request names the skill but no task                       |
+| `skill-maintenance.md`       | The request targets this repository's own files                                 |
+| `session-review.md`          | "Improve the skill from this session" requests                                  |
+| `parallel-execution.md`      | Large work surfaces split across delegated scouts                               |
+| `skill-housekeeping.md`      | Self-repository upkeep: registration, coverage, validation                      |
+| `self-healing.md`            | The evidence-gated self-repair loop for this skill                              |
+| `skill-development.md`       | Standby-for-specification development mode                                      |
+| `skill-update.md`            | Once-per-session upstream check and fast-forward update                         |

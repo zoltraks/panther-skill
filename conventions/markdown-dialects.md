@@ -24,12 +24,12 @@ Detect it, preserve it, normalize only on explicit request.
 | Numbered Chapters             | 78   | Chapter-numbered documents               |
 | Pandoc And Export Artifacts   | 112  | Converter-produced shapes                |
 | YAML Frontmatter              | 136  | Metadata blocks                          |
-| Mixed And Unknown Dialects    | 168  | Conflicting signals                      |
-| Embedded Payload Documents    | 168  | ` ``` markdown ` fenced payloads         |
-| Wrapping Conventions          | 229  | The wrap axis                            |
-| Element-Level Conventions     | 249  | Per-element conventions and spacing axis |
-| Flush-Left Lazy Continuations | 265  | Column-0 list continuations              |
-| Blockquote Blocks             | 265  | Separate quote paragraphs                |
+| Mixed And Unknown Dialects    | 160  | Conflicting signals                      |
+| Embedded Payload Documents    | 168  | `markdown` fenced payloads               |
+| Wrapping Conventions          | 193  | The wrap axis                            |
+| Element-Level Conventions     | 209  | Per-element conventions and spacing axis |
+| Flush-Left Lazy Continuations | 229  | Column-0 list continuations              |
+| Blockquote Blocks             | 249  | Separate quote paragraphs                |
 | Detection Procedure           | 265  | Dialect census steps                     |
 
 ## Standard ATX

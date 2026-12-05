@@ -23,23 +23,23 @@ Las reglas descritas a continuación se aplican también a este propio documento
 | Estructura del documento                   | 45    | Título, propósito y esquema del documento               |
 | Títulos                                    | 63    | Capitalización y calificadores                          |
 | Numeración de las secciones                | 95    | Reglas de numeración de las secciones                   |
-| Reglas de la tabla de contenidos           | 121   | Cuándo insertar una tabla de contenidos                 |
-| Párrafos y frases                          | 135   | Construcción de frases y párrafos                       |
-| Salto de línea                             | 159   | Líneas lógicas y saltos de línea forzados               |
-| Listas                                     | 181   | Viñetas, numeración y espaciado                         |
-| Líneas en blanco y espaciado               | 209   | Reglas de espaciado                                     |
-| Bloques de código                          | 227   | Delimitadores, marcadores de lenguaje y código en línea |
-| Formato en línea                           | 253   | Comillas, negrita y cursiva                             |
-| Punto y coma                               | 261   | Prohibición del punto y coma en el texto                |
-| Caracteres especiales                      | 291   | Caracteres de cuadros y emoji                           |
-| Vocabulario español                        | 291   | Términos preferidos y calcos                            |
+| Reglas de la tabla de contenidos           | 107   | Cuándo insertar una tabla de contenidos                 |
+| Párrafos y frases                          | 121   | Construcción de frases y párrafos                       |
+| Salto de línea                             | 135   | Líneas lógicas y saltos de línea forzados               |
+| Listas                                     | 159   | Viñetas, numeración y espaciado                         |
+| Líneas en blanco y espaciado               | 181   | Reglas de espaciado                                     |
+| Bloques de código                          | 195   | Delimitadores, marcadores de lenguaje y código en línea |
+| Formato en línea                           | 209   | Comillas, negrita y cursiva                             |
+| Punto y coma                               | 227   | Prohibición del punto y coma en el texto                |
+| Caracteres especiales                      | 253   | Caracteres de cuadros y emoji                           |
+| Vocabulario español                        | 261   | Términos preferidos y calcos                            |
 | Nombres de secciones por tipo de documento | 291   | Nombres de secciones y elementos de los tipos           |
-| Rasgos tipográficos propios                | 655   | Numeración de capítulos y pseudotítulos                 |
+| Rasgos tipográficos propios                | 638   | Numeración de capítulos y pseudotítulos                 |
 | Tablas                                     | 655   | Alineación según el texto fuente                        |
-| Nombres de archivos                        | 835   | Denominación de los nuevos archivos de documentación    |
-| Ejemplo                                    | 835   | Ejemplo correcto y ejemplo incorrecto                   |
-| Mantenimiento de los archivos              | 835   | Codificación y fines de línea                           |
-| Pregunta de actualización                  | 835   | Formulación española de la pregunta de actualización    |
+| Nombres de archivos                        | 773   | Denominación de los nuevos archivos de documentación    |
+| Ejemplo                                    | 785   | Ejemplo correcto y ejemplo incorrecto                   |
+| Mantenimiento de los archivos              | 819   | Codificación y fines de línea                           |
+| Pregunta de actualización                  | 829   | Formulación española de la pregunta de actualización    |
 | Frases de activación                       | 835   | Frases españolas y equivalentes ingleses                |
 
 ## Estructura del documento

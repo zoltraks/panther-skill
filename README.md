@@ -20,9 +20,9 @@
 | When To Use         | 477  | Supported requests and exclusions          |
 | What's Inside       | 519  | Rule files, templates, tools, and evals    |
 | Specification       | 721  | Agent Skills specification conformance     |
-| Verification        | 735  | Skill-maintenance checks                   |
-| License             | 749  | License for the skill itself               |
-| Credits             | 749  | Methodology and example sources            |
+| Verification        | 737  | Skill-maintenance checks                   |
+| License             | 751  | License for the skill itself               |
+| Credits             | 757  | Methodology and example sources            |
 
 ## Overview
 
@@ -249,17 +249,17 @@ The skill resolves parameters, detects conventions and scope, selects rule files
 
 Every operation runs in interactive mode by default: recommendations are shown and material checkpoints ask through the host's question mechanism.
 
-| Mode                  | Request words                                                           | Effect                                                                                           |
-|-----------------------|-------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------|
-| Interactive (default) | -                                                                       | Recommendations shown, material decisions ask                                                    |
-| Autonomous            | `autonomous`, `automatic`, `unattended`, `non-interactive`, `automated` | Gates resolve to the recommended answer, recorded in a `Decisions:` list                         |
+| Mode                  | Request words                                                           | Effect                                                                                                          |
+|-----------------------|-------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------|
+| Interactive (default) | -                                                                       | Recommendations shown, material decisions ask                                                                   |
+| Autonomous            | `autonomous`, `automatic`, `unattended`, `non-interactive`, `automated` | Gates resolve to the recommended answer, recorded in a `Decisions:` list                                        |
 | Verbose               | `verbose`                                                               | Full option menus and rationale, the evidence-gated context report, and the operations table - no JSON document |
-| Diagnostic            | `diagnostic`, `debugging`                                               | The verbose report plus the JSON parameter document on pending surfaces                          |
-| JSON                  | `json`, `JSON mode`, `work in json mode`                                | The JSON parameter document on pending surfaces, alongside the question prompts                  |
-| Timing                | `timing`                                                                | The operations table, no JSON parameter document                                                 |
-| Context usage         | `context usage`, `context usage summary`                                | Evidence-gated context line and summary table when qualifying evidence exists, no JSON parameter document                       |
-| Informational         | `informational`                                                         | The elapsed-time report alone                                                                    |
-| Timing opt-out        | `no timing`                                                             | Disarms the timing report for that request                                                       |
+| Diagnostic            | `diagnostic`, `debugging`                                               | The verbose report plus the JSON parameter document on pending surfaces                                         |
+| JSON                  | `json`, `JSON mode`, `work in json mode`                                | The JSON parameter document on pending surfaces, alongside the question prompts                                 |
+| Timing                | `timing`                                                                | The operations table, no JSON parameter document                                                                |
+| Context usage         | `context usage`, `context usage summary`                                | Evidence-gated context line and summary table when qualifying evidence exists, no JSON parameter document       |
+| Informational         | `informational`                                                         | The elapsed-time report alone                                                                                   |
+| Timing opt-out        | `no timing`                                                             | Disarms the timing report for that request                                                                      |
 
 Timing is armed by default on every operation, and a `verbose`, `diagnostic`, or `timing` request closes with an operations table.
 

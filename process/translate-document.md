@@ -17,11 +17,11 @@ Follow it whenever the request asks to translate, render, or produce a document 
 | When This Applies    | 27   | Task classification and neighbor tasks             |
 | Parameter Resolution | 39   | Translate parameters and the acceptance gate       |
 | Detection            | 74   | Language, type, industry, and format-contract scan |
-| Rule Loading         | 119  | Ordered rule and contract-mapping loading          |
+| Rule Loading         | 107  | Ordered rule and contract-mapping loading          |
 | Translation Pass     | 119  | Terminology lock, chunked rendering, pass rules    |
-| Adapted Translation  | 303  | Adapted-fidelity rules and reporting               |
-| Validation           | 303  | Parity, mechanical checks, and self-review         |
-| Delivery             | 311  | Output conventions and the delivery report         |
+| Adapted Translation  | 204  | Adapted-fidelity rules and reporting               |
+| Validation           | 220  | Parity, mechanical checks, and self-review         |
+| Delivery             | 303  | Output conventions and the delivery report         |
 | Non-Goals            | 311  | Out-of-scope behaviors                             |
 
 ## When This Applies

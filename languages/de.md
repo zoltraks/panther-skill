@@ -23,23 +23,23 @@ Die unten beschriebenen Regeln gelten auch für dieses Dokument selbst.
 | Dokumentstruktur                 | 45    | Titel, Zweck und Aufbau des Dokuments           |
 | Überschriften                    | 63    | Groß- und Kleinschreibung sowie Qualifikatoren  |
 | Abschnittsnummerierung           | 95    | Regeln zur Nummerierung von Abschnitten         |
-| Regeln zum Inhaltsverzeichnis    | 121   | Wann ein Inhaltsverzeichnis eingefügt wird      |
-| Absätze und Sätze                | 135   | Aufbau von Sätzen und Absätzen                  |
-| Zeilenumbruch                    | 159   | Logische Zeilen und harte Zeilenumbrüche        |
-| Listen                           | 181   | Aufzählungszeichen, Nummerierung und Abstände   |
-| Leerzeilen und Abstände          | 209   | Regeln für Abstände                             |
-| Codeblöcke                       | 225   | Zäune, Sprachkennzeichnungen und Inline-Code    |
-| Inline-Formatierung              | 251   | Anführungszeichen, Fettung und Kursivierung     |
-| Semikolons                       | 259   | Verbot des Semikolons im Fließtext              |
-| Sonderzeichen                    | 289   | Rahmenzeichen und Emoji                         |
-| Deutscher Wortschatz             | 289   | Bevorzugte Begriffe und Übersetzungskalküle     |
+| Regeln zum Inhaltsverzeichnis    | 107   | Wann ein Inhaltsverzeichnis eingefügt wird      |
+| Absätze und Sätze                | 121   | Aufbau von Sätzen und Absätzen                  |
+| Zeilenumbruch                    | 135   | Logische Zeilen und harte Zeilenumbrüche        |
+| Listen                           | 159   | Aufzählungszeichen, Nummerierung und Abstände   |
+| Leerzeilen und Abstände          | 181   | Regeln für Abstände                             |
+| Codeblöcke                       | 195   | Zäune, Sprachkennzeichnungen und Inline-Code    |
+| Inline-Formatierung              | 209   | Anführungszeichen, Fettung und Kursivierung     |
+| Semikolons                       | 225   | Verbot des Semikolons im Fließtext              |
+| Sonderzeichen                    | 251   | Rahmenzeichen und Emoji                         |
+| Deutscher Wortschatz             | 259   | Bevorzugte Begriffe und Übersetzungskalküle     |
 | Abschnittsnamen nach Dokumenttyp | 289   | Deutsche Abschnittsnamen und Elemente der Typen |
-| Dialektmerkmale                  | 653   | Kapitelnummerierung und Pseudo-Überschriften    |
+| Dialektmerkmale                  | 636   | Kapitelnummerierung und Pseudo-Überschriften    |
 | Tabellen                         | 653   | Ausrichtung nach dem Quelltext                  |
-| Dateinamen                       | 827   | Benennung neuer Dokumentationsdateien           |
-| Beispiel                         | 833   | Richtiges und falsches Beispiel                 |
-| Dateipflege                      | 833   | Kodierung und Zeilenenden                       |
-| Aktualisierungsfrage             | 833   | Deutsche Formulierung der Aktualisierungsfrage  |
+| Dateinamen                       | 771   | Benennung neuer Dokumentationsdateien           |
+| Beispiel                         | 783   | Richtiges und falsches Beispiel                 |
+| Dateipflege                      | 817   | Kodierung und Zeilenenden                       |
+| Aktualisierungsfrage             | 827   | Deutsche Formulierung der Aktualisierungsfrage  |
 | Aktivierungsphrasen              | 833   | Deutsche Phrasen und englische Entsprechungen   |
 
 ## Dokumentstruktur

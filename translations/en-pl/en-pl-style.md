@@ -14,22 +14,23 @@ This file governs how English sentences reshape into natural Polish at the claus
 
 | Section                         | Line | What it covers                           |
 |---------------------------------|------|------------------------------------------|
-| When To Load                    | 40   | Loading order inside translate and audit |
-| Aspect And Voice                | 40   | Resultative versus stative passive       |
-| Actor And Verb Choice           | 78   | Personification and actor verbs          |
-| Fixed Idioms                    | 99   | Idiom-to-phrase mappings                 |
-| Correlative Frames              | 116  | Paired conjunctions                      |
-| Enumeration Punctuation         | 122  | Comma use inside enumerations            |
-| Dash Splices                    | 138  | Clause splices that read as calques      |
-| Hedged Verdicts                 | 163  | Report hedging constructions             |
-| Meaning Over Word Order         | 169  | Meaning priority over surface order      |
-| Metaphors Translate By Function | 184  | Resolving metaphors to their function    |
-| Modality                        | 214  | Obligation, permission, recommendation   |
-| Conditions And Exceptions       | 214  | Conditional and exception markers        |
-| Enumeration Logic               | 214  | Shared-verdict enumeration rules         |
-| Imperative Voice                | 214  | Command mood rendering                   |
-| Verbs Before Nominalizations    | 214  | Verb preference over noun forms          |
-| Example                         | 214  | Correct and incorrect sample             |
+| When To Load                    | 35   | Loading order inside translate and audit |
+| Aspect And Voice                | 41   | Resultative versus stative passive       |
+| Actor And Verb Choice           | 53   | Personification and actor verbs          |
+| Fixed Idioms                    | 79   | Idiom-to-phrase mappings                 |
+| Correlative Frames              | 88   | Paired conjunctions                      |
+| Enumeration Punctuation         | 94   | Comma use inside enumerations            |
+| Dash Splices                    | 100  | Clause splices that read as calques      |
+| Hedged Verdicts                 | 117  | Report hedging constructions             |
+| Meaning Over Word Order         | 123  | Meaning priority over surface order      |
+| Metaphors Translate By Function | 139  | Resolving metaphors to their function    |
+| Modality                        | 149  | Obligation, permission, recommendation   |
+| Conditions And Exceptions       | 164  | Conditional and exception markers        |
+| Enumeration Logic               | 170  | Shared-verdict enumeration rules         |
+| Imperative Voice                | 185  | Command mood rendering                   |
+| Verbs Before Nominalizations    | 201  | Verb preference over noun forms          |
+| Calque Classes                  | 215  | Systematic literal-translation defects   |
+| Example                         | 226  | Correct and incorrect sample             |
 
 ## When To Load
 
@@ -210,6 +211,17 @@ Prefer explicit `nie` negation over a heavier negative adjective where both work
 A clause opened by an adverbial participle takes a comma after it - `Wnosząc wkład, zgadzasz się`, `Odwołując się do standardu, utwórz sekcję`.
 
 The comma belongs after the participle clause, before the main clause verb.
+
+## Calque Classes
+
+Machine and literal translations produce the same defect classes in every document - a review or a self-check sweeps for every class, not only for forms a glossary row names.
+
+- **Wrong-sense noun** - a polysemous English term rendered by its wrong Polish sense: an `endpoint` is a `punkt końcowy` or the loanword `endpoint`, never `koniec`, which means the end of a thing, and a suppressed item or exemption renders `pominięte` / `pominięcie`, never `wyciszenie` / `zwolnienie`.
+- **Calqued compound** - an English compound glued into a Polish lookalike: `hardening` renders `zabezpieczenia` as a noun and `wzmocniony` / `wzmocniona` as a participle, never `utwardzenie` or `wzmocnienie`, and `layering` renders `podział na warstwy`, never `warstwowość`.
+- **Physical verb on abstract content** - `carries`, `ships`, or `contains` naming what an artifact holds renders `zawiera` or `ma`, never `niesie`, which describes physical carrying.
+- **Elided copula** - a predicate keeps its `jest` / `nie jest` in prose and in titled lines: `dostęp nie jest ograniczony`, never the headline-style `dostęp nie ograniczony`.
+- **Case governance** - an adjective keeps its idiomatic case frame: `czytelny` takes `dla` + genitive (`czytelny dla składników`), never a bare dative (`czytelny składnikom`).
+- **Register-foreign noun** - the Polish word belongs to the document's register: a file or component `inventory` renders `wykaz`, never `inwentarz` (livestock or warehouse stock), and a `member` of an instance or workspace renders `składnik`, never `członek` (a person's role).
 
 ## Example
 

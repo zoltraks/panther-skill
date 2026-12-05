@@ -1,0 +1,13 @@
+{
+  "document_config": "panther.json",
+  "root_env": "PANTHER_SKILL_ROOT",
+  "fixer": "fix-document.py",
+  "optional": {
+    "polish": {"tool": "lint-polish.py", "rules": ["languages/pl.md", "translations/en-pl/en-pl-software.md"]},
+    "english": {"tool": "lint-english.py", "rules": ["languages/en.md"]},
+    "consistency": {"tool": "check-consistency.py"},
+    "sections": {"tool": "check-sections.py"},
+    "parity": {"tool": "check-parity.py"},
+    "titles": {"tool": "check-titles.py"}
+  }
+}
