@@ -38,6 +38,12 @@ Ask the question directly with its choices if the host cannot deliver a prompt. 
 Wait for the user's answer before advancing the gate. A prompt acknowledgment only confirms that the host accepted the prompt.
 In non-interactive mode, present the pending decision and choices in prose or JSON, then wait for the user's reply without opening a host question prompt.
 
+A response that ends on unapplied proposals, such as evaluation, audit, or review findings with recommended changes, is a pending decision.
+
+In interactive mode, close it through the host's question mechanism when available, or directly otherwise, by asking whether to proceed and with which part, never with a passive offer.
+
+In non-interactive mode, present the same proceed decision and choices in prose or JSON and wait for the reply.
+
 An interactive question lists at most four entries and ends with a cancel-class entry - `Cancel`, `Pause`, `Skip`, `None`, `Break`, or `Stop` - which means no answer and pauses the operation for the next user prompt.
 Five or more candidates split the question into pages or a group question per `process/document-workflow.md` - non-final pages end with `Next`, the final page carries the cancel entry, and a page asks only after `Next` was selected.
 A `Proceed` entry may replace the cancel entry where skipping is meaningful. It accepts routine recommendations and leaves separately required approvals pending.
