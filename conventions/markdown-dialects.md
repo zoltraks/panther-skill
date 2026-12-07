@@ -266,5 +266,13 @@ Hard breaks made of trailing spaces are not the mechanism - trailing whitespace 
 
 1. Read the document, or its outline when it is long.
 2. Note the heading style, section numbering, list markers, table shape, wrap convention, and embedded HTML.
-3. Classify the dialect or dialects.
-4. Record the classification in the working notes, and apply it consistently for the rest of the edit.
+3. Read repository tool configuration as convention evidence when present: `.editorconfig` for `max_line_length`, `end_of_line`, `charset`, and `insert_final_newline`, `.gitattributes` for `eol` and `text`, `.markdownlint*` for Markdown lint settings, `.prettierrc*` for `proseWrap` and print width, and `.vale.ini` for prose-lint packages, rule levels, and language settings.
+4. Treat Prettier's default `proseWrap: "preserve"` as preservation evidence, not as permission to rewrap - only an explicit `always` or `never` setting signals a conversion convention.
+5. Classify the dialect or dialects.
+6. Record the classification and the configuration evidence in the working notes, and apply them consistently for the rest of the edit.
+
+Tool configuration is evidence only.
+
+Report what it declares, never edit it as part of document detection, and never install or run the external tools.
+
+This procedure paraphrases the EditorConfig 0.17.2 specification, the Prettier options documentation, and Vale's `.vale.ini` reference retrieved on 2026-12-07.

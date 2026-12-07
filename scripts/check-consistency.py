@@ -35,6 +35,7 @@ import argparse
 import re
 import sys
 from pathlib import Path
+from urllib.parse import unquote
 
 CONNECTOR_STRONG = {
     "in", "see", "under", "per", "into", "through", "within", "from",
@@ -58,6 +59,10 @@ BOLD_DEF_RE = re.compile(
 BOLD_CELL_RE = re.compile(r"^\|\s*\*\*([^*]{1,80})\*\*\s*\|")
 BOLD_ONLY_RE = re.compile(r"^\*\*([^*]{1,80})\*\*\s*:?\s*$")
 WORD_RE = re.compile(r"[a-z0-9]+")
+FRAGMENT_LINK_RE = re.compile(r"\[[^\]\n]*\]\(#([^)\s]+)")
+CUSTOM_ANCHOR_RE = re.compile(r"\{#([a-z0-9_-]+)\}\s*$")
+HTML_ID_RE = re.compile(r"<[^>]+\bid=[\"']([^\"']+)[\"']", re.I)
+HTML_A_NAME_RE = re.compile(r"<a\s+[^>]*\bname=[\"']([^\"']+)[\"']", re.I)
 
 
 def norm(text):
@@ -126,6 +131,45 @@ def collect_anchors(lines):
                     anchors[key] = {
                         "display": term, "line": lineno, "kind": "term"}
     return anchors
+
+
+def github_slug(text):
+    """Approximate GitHub's heading slug: lowercase, drop punctuation, hyphenate spaces."""
+    cleaned = re.sub(r"[^\w\s-]", "", text.lower(), flags=re.UNICODE).strip()
+    return re.sub(r"\s+", "-", cleaned)
+
+
+def fragment_anchors(lines):
+    """Collect GitHub-style slugs, duplicate suffixes, explicit and HTML anchors."""
+    fragments = {"top"}
+    counts = {}
+    for _, raw in lines:
+        head = HEADING_RE.match(raw.strip())
+        if head:
+            heading = head.group(2).strip()
+            explicit = CUSTOM_ANCHOR_RE.search(heading)
+            if explicit:
+                fragments.add(explicit.group(1))
+            slug = github_slug(CUSTOM_ANCHOR_RE.sub("", heading).strip())
+            if slug:
+                index = counts.get(slug, 0)
+                counts[slug] = index + 1
+                fragments.add(slug if index == 0 else "%s-%d" % (slug, index))
+        for match in HTML_ID_RE.finditer(raw):
+            fragments.add(match.group(1))
+        for match in HTML_A_NAME_RE.finditer(raw):
+            fragments.add(match.group(1))
+    return fragments
+
+
+def fragment_links(lines):
+    """Collect in-document Markdown fragment links with line numbers."""
+    hits = []
+    for lineno, raw in lines:
+        line = strip_code(raw)
+        for match in FRAGMENT_LINK_RE.finditer(line):
+            hits.append((lineno, unquote(match.group(1))))
+    return hits
 
 
 def reference_context(before, after, word_count):
@@ -287,6 +331,9 @@ def main():
                         help="scan inside ```markdown fenced blocks too")
     parser.add_argument("--group-by-form", action="store_true",
                         help="group findings by name instead of by line")
+    parser.add_argument("--fragment-slugger", choices=("auto", "github", "off"),
+                        default="auto",
+                        help="fragment slug rule; auto currently uses github and off suits non-GitHub scopes")
     args = parser.parse_args()
 
     if not args.file.exists():
@@ -331,6 +378,19 @@ def main():
                     ("error", lineno,
                      "UNRESOLVED '%s' - no numbered heading matches" % ref,
                      "unresolved: %s" % ref))
+    # Fragment links are advisory because renderers slug differently. The
+    # selectable GitHub rule covers duplicate suffixes, explicit `{#id}`
+    # anchors, HTML id/name targets, and #top, paraphrasing markdownlint MD051.
+    slugger = "github" if args.fragment_slugger == "auto" else args.fragment_slugger
+    if slugger == "github":
+        fragments = fragment_anchors(lines)
+        for lineno, fragment in fragment_links(lines):
+            if fragment and fragment not in fragments:
+                findings.append(
+                    ("warn", lineno,
+                     "FRAGMENT '#%s' - no in-document heading or anchor resolves it"
+                     % fragment, "fragment: %s" % fragment))
+
     ids = defined_ids(lines)
     if ids:
         known_prefixes = {i.split("-")[0] for i in ids}

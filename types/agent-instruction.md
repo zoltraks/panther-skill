@@ -67,6 +67,22 @@ Keep each rule in exactly one place - other sections reference the owning sectio
 
 Keep embedded templates consistent with the normative text they implement.
 
+### Repository Agent Files
+
+A repository agent file such as `AGENTS.md` is a README for agents: it gives coding agents the project context that does not belong in the human quick start.
+
+Put executable setup, build, test, and validation commands early, then cover project structure, code and document style, testing expectations, git workflow, and operational boundaries.
+
+Write boundaries in three explicit tiers: what the agent may always do, what it must ask about first, and what it must never do.
+
+In a monorepo, place additional agent files inside subprojects when their rules differ - the nearest file to the edited file wins.
+
+Do not require fixed headings or a fixed section order beyond putting commands early - an existing repository file keeps its own structure.
+
+When a repository migrates an older singular or tool-specific instruction file, rename it to `AGENTS.md` and keep a symbolic link under the old name when backward compatibility matters.
+
+This guidance paraphrases the agents.md open-format documentation and GitHub's November 2025 review of more than 2,500 repositories as pattern evidence, not as a controlled study.
+
 ## Embedded Templates
 
 A ` ``` markdown ` fenced block that carries a complete document skeleton is a payload region with its own conventions.

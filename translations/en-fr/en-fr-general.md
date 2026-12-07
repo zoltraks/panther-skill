@@ -72,11 +72,15 @@ Do not abbreviate where the source writes the phrase out - write `par exemple` o
 
 ## Locale Conventions
 
-French locale facts - dates as `JJ/MM/AAAA`, the decimal comma, and space thousands grouping - apply only to prose the translation newly generates.
+The document's own numeric, date, and code formats win, and values are preserved verbatim.
 
-Numeric, date, and code values are preserved verbatim.
+When new French prose generates a number or date and no request or document locale says otherwise, the default is `fr-FR`: `JJ/MM/AAAA`, decimal comma, and narrow no-break-space thousands grouping.
+
+When the request names Canada as the target region, ask before generating new formatted values - CLDR's `fr-CA` data also uses the decimal comma but its grouping and unit-spacing details can differ from France.
 
 Translation changes the language of the document, never its data formats.
+
+These defaults cite Unicode CLDR number data for `fr` and `fr-CA`, retrieved on 2026-12-07.
 
 ## Vocabulary And Register
 

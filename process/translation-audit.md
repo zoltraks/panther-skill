@@ -100,6 +100,20 @@ The remaining checks - naturalness review, register, severity classification, an
 
 Structure every finding per `process/document-audit.md` - `FINDING-001` IDs, `Critical`, `Major`, `Minor`, or `Note` severity, one-sentence finding, line evidence plus the rule source.
 
+Every finding also carries the nearest MQM high-level dimension as an analytic label, chosen at the granularity the evidence supports:
+
+- `Terminology` - a normative or organizational term is not its correct target equivalent.
+- `Accuracy` - propositional content is distorted, omitted, added, mistranslated, or hallucinated.
+- `Linguistic conventions` - grammar, spelling, punctuation, or mechanical correctness fails.
+- `Style` - grammatically acceptable prose violates the applicable style guide or register.
+- `Locale conventions` - locale-specific content or data formatting violates target-locale requirements.
+- `Audience appropriateness` - content is invalid or inappropriate for the target locale or audience.
+- `Design and markup` - presentation, markup, formatting, or integration with graphical or interface elements fails.
+
+These labels are analytic vocabulary, not penalty weights - the audit keeps its own severity scale and does not score translation quality numerically.
+
+The mapping paraphrases the MQM 2.0 error typology published by the MQM Council under CC BY 4.0, retrieved on 2026-12-07.
+
 Severity guidance:
 
 - `Critical` - content mistranslated so the meaning changed, or large untranslated blocks the rules required translated.
@@ -116,7 +130,7 @@ Structure it as:
 1. **Verdict** - `faithful`, `declared adaptation`, or `defective`, with the one-line basis.
 2. **Document Facts** - source path, translation path, direction, glossaries applied, fidelity classification.
 3. **Structure Map** - the delta counts by class and every non-faithful entry.
-4. **Findings** - the findings table.
+4. **Findings** - the findings table, with an MQM category beside each severity.
 5. **Limitations** - what could not be verified, for example a source version that no longer exists.
 
 ## Non-Goals

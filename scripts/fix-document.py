@@ -17,7 +17,7 @@ The tool drives the siblings it ships with: `format-table.py` realigns
 tables first, then each `validate-document.py` finding is repaired when it
 belongs to a safe mechanical class - `semicolon in prose` becomes the
 house aside separator ` - ` (a period at line end), `literal pipe inside
-code span` is escaped to `&#124;`, missing blank lines around lists
+code span` is escaped to `\\|` by default, missing blank lines around lists
 and tables are inserted, blockquote paragraphs split into separate
 blocks at a real blank line, and a run of consecutive blank lines
 collapses to one. The loop repeats to a fixed point so one repair
@@ -86,8 +86,10 @@ def load_panther_config(path):
     Reuses the loader inside validate-document.py so the key format stays
     single-sourced - `semicolon_repair` selects aside|period|comma joins,
     `list_line_repair` selects join|blank|skip for marker-led
-    continuation lines, and `lazy_continuation` skips the blank-line
-    repairs that would break the flush-left dialect's items open.
+    continuation lines, `lazy_continuation` skips the blank-line
+    repairs that would break the flush-left dialect's items open, and
+    `table_pipe_escape` selects `backslash` (the default) or `entity` for
+    pipe repairs inside table code spans.
     """
     cfg, _ = _validator().load_config(path)
     return cfg if isinstance(cfg, dict) else {}
@@ -114,18 +116,27 @@ def fix_spaced_bold(line):
     return re.sub(r"(?<![\w*])\*\* (\S[^*]*?\S) \*\*(?!\w)", r"**\1**", line)
 
 
-def fix_pipe(line):
-    # A literal | inside a code span inflates the table's column count -
-    # escape it inside the span only. Span detection reuses the
-    # validator's pairing so a delimiter pipe between two spans stays
-    # untouched.
+def fix_pipe(line, mode="backslash"):
+    # An unescaped | inside a code span is a table delimiter under GFM -
+    # escape it inside the span only. Span detection reuses the validator's
+    # pairing so a delimiter pipe between two spans stays untouched.
+    replacement = "&#124;" if mode == "entity" else "\\|"
     out, pos, hit = [], 0, False
     for s, e in _validator().code_spans(line):
         span = line[s:e]
-        if "|" not in span:
+        if not any(
+            span[i] == "|" and not _validator().escaped(span, i)
+            for i in range(len(span))
+        ):
             continue
+        repaired = []
+        for i, ch in enumerate(span):
+            if ch == "|" and not _validator().escaped(span, i):
+                repaired.append(replacement)
+            else:
+                repaired.append(ch)
         out.append(line[pos:s])
-        out.append(span.replace("|", "&#124;"))
+        out.append("".join(repaired))
         pos, hit = e, True
     if not hit:
         return line
@@ -153,7 +164,8 @@ def apply_repair(lines, number, reason, cfg):
     elif "spaced bold markers" in reason:
         lines[idx] = fix_spaced_bold(lines[idx])
     elif "literal pipe inside code span" in reason:
-        lines[idx] = fix_pipe(lines[idx])
+        lines[idx] = fix_pipe(
+            lines[idx], cfg.get("table_pipe_escape", "backslash"))
     elif "no blank line before" in reason or "no blank line after" in reason:
         if cfg.get("lazy_continuation") and "list or table" in reason:
             # The flush-left dialect lets a column-0 line continue a list
@@ -234,8 +246,8 @@ def main(path, check_only, max_passes, only=None):
                 lines = apply_repair(lines, int(number), reason, cfg)
             write_lines(path, lines, crlf)
             repaired += len(mechanical)
-        # format-table runs after the text repairs - a literal pipe left
-        # in a code span would otherwise inflate the table's column count.
+        # format-table runs after the text repairs - an unescaped pipe left
+        # in a code span would otherwise split the table row.
         # `table_format: off` opts a repository out entirely, and
         # `table_separator: spaced` emits `| --- |` separators instead of
         # the compact `|---|` form.

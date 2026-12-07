@@ -305,7 +305,7 @@ Place a separator line immediately after the header row.
 
 For existing tables with Markdown alignment markers, preserve those markers during a formatting pass.
 Check the table structure before using a formatter that normalizes separators.
-Protect escaped pipes and pipes inside code spans so they remain part of their original cells.
+Protect escaped pipes so they remain part of their original cells, and correct an unescaped pipe inside a code span before formatting because GFM reads it as a cell delimiter.
 
 The separator line contains only hyphens and pipe characters.
 

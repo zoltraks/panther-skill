@@ -2480,6 +2480,31 @@
         "In default interactive mode it asks through the host's question mechanism, or directly only when the host cannot deliver a prompt, rather than ending with a passive offer.",
         "The closing question asks whether to proceed and with which proposal or part."
       ]
+    },
+    {
+      "id": 208,
+      "prompt": "Inspect a Markdown table containing a literal pipe inside inline code, then inspect a legacy byte-encoded Markdown file and a document with a broken in-document fragment link.",
+      "expected_output": "Uses the skill tools conservatively and reports the exact mechanical evidence before editing.",
+      "files": [],
+      "expectations": [
+        "Table-pipe repair defaults to the GFM-correct backslash escape inside a code span and uses the entity form only when the declared configuration selects it.",
+        "Legacy non-UTF-8 bytes produce candidate code pages with diagnostic letters and an ask-the-user action rather than a silent cp1250 choice.",
+        "The encoding report states whether the file ends with a newline.",
+        "A broken fragment link is reported as advisory evidence with its line number and does not gate the consistency check."
+      ]
+    },
+    {
+      "id": 209,
+      "prompt": "Create guidance for repository agent instructions, detect Markdown conventions in a repository with formatter configuration, write links and images accessibly, and audit a translation.",
+      "expected_output": "Applies the new repository-agent, tool-configuration, link-and-image, and MQM-category guidance without treating pattern evidence as measurement.",
+      "files": [],
+      "expectations": [
+        "Repository agent guidance puts executable commands early, covers boundaries in always/ask-first/never tiers, and does not impose fixed headings.",
+        "EditorConfig, Markdown lint, Prettier, Vale, and gitattributes files are reported as convention evidence but never edited or executed.",
+        "New link text is descriptive and informative images carry contextual alt text, while existing documents are not rewritten merely to satisfy the advisory rule.",
+        "Translation findings carry an MQM category without computing a numeric quality score.",
+        "Spanish and French locale defaults preserve the document's own data formats and ask when Mexico, the United States, or Canada changes the regional assumption."
+      ]
     }
   ]
 }

@@ -22,8 +22,8 @@ They do not modify documents beyond the specific task each tool performs.
 |------------------|------|------------------------------------------|
 | Tool Classes     | 28   | Tool groups and when to run them         |
 | Commands         | 88   | Per-tool usage, flags, and output        |
-| Validation Order | 355  | Recommended run sequence                 |
-| Limitations      | 386  | Known parsing limits and validator scope |
+| Validation Order | 360  | Recommended run sequence                 |
+| Limitations      | 391  | Known parsing limits and validator scope |
 
 ## Tool Classes
 
@@ -120,7 +120,11 @@ python scripts/check-contents.py .
 python scripts/check-update.py
 ```
 
-`detect-encoding.py` and `detect-scope.py` always exit `0` and print a report.
+`check-consistency.py` also resolves in-document `](#fragment)` links against GitHub-style slugs, including duplicate `-1` suffixes, `{#id}` anchors, HTML `id` targets, `<a name>` targets, and `#top`.
+
+Misses are advisory warnings with line numbers and never gate the run.
+
+`--fragment-slugger off` selects a non-GitHub scope whose slug rule is not yet modeled. `detect-encoding.py` and `detect-scope.py` always exit `0` and print a report. The encoding report includes the end-of-file newline state, and bytes that are neither UTF-8 nor ASCII report every decodable legacy code-page candidate with diagnostic letters and an explicit ask-the-user action instead of silently choosing one.
 
 `normalize-chars.py` rewrites typographic characters to ASCII equivalents - quotes, dashes, arrows, ellipsis, Unicode spaces, and the soft hyphen - and rewrites the file in place, `--check` only reports the lines that would change.
 
@@ -188,11 +192,11 @@ It stays in `scripts/` for compatibility with documents that already reference i
 Advisory `WARN` lines cover deliberate-convention candidates - non-ASCII prose, `text` fence tags, blocks that open like mid-sentence continuations, and sentences opening with a code span or emphasis marker - and never fail the run.
 A `**Label** - ` paragraph lead counts as an established label-aside form, and a heading directly under the H1 title reads as a subtitle rather than an empty heading.
 
-`fix-document.py` applies the safe mechanical repair classes in a fixed-point loop - it runs `format-table.py`, parses the `validate-document.py` findings, rewrites `semicolon in prose` to the aside separator, escapes `literal pipe inside code span` to `&#124;`, inserts missing blank lines around lists and tables, and splits blockquote paragraphs into separate blocks - a real blank line replaces `>` separator rows and opens ahead of a blockquote link or `**Label:**` field row, repeating until the file is clean or the loop stops changing it.
+`fix-document.py` applies the safe mechanical repair classes in a fixed-point loop - it runs `format-table.py`, parses the `validate-document.py` findings, rewrites `semicolon in prose` to the aside separator, escapes `literal pipe inside code span` to `\|` by default, inserts missing blank lines around lists and tables, and splits blockquote paragraphs into separate blocks - a real blank line replaces `>` separator rows and opens ahead of a blockquote link or `**Label:**` field row, repeating until the file is clean or the loop stops changing it.
 
 `--only <text>` repairs just the finding classes whose reason contains the text and skips the format-table and reflow passes - the surgical form for a single-class correction across a corpus.
 
-`panther.json` gates the subprocess passes - `table_format: "off"` skips `format-table.py`, `prose_reflow: "off"` skips `reflow-prose.py`, `lazy_continuation` skips the blank-line repairs that would break a flush-left dialect's list items open, and `table_separator: "spaced"` makes the table pass emit `| --- |` separators.
+`panther.json` gates the subprocess passes - `table_format: "off"` skips `format-table.py`, `prose_reflow: "off"` skips `reflow-prose.py`, `lazy_continuation` skips the blank-line repairs that would break a flush-left dialect's list items open, `table_separator: "spaced"` makes the table pass emit `| --- |` separators, and `table_pipe_escape` selects the pipe repair inside table code spans: `backslash` writes the GFM-correct `\|` by default, while `entity` writes `&#124;` for a renderer the project declares to need that form.
 
 Pipe escapes run before the table pass, since a literal pipe left in a code span would otherwise inflate the table's column count.
 
@@ -332,7 +336,7 @@ A separator cell without hyphens does not declare its column and is repaired, no
 
 It warns on rows starting with `||` and on columns empty in every non-separator row - `--drop-empty-columns` removes such columns instead of only warning.
 
-`validate-document.py` fails on a table without a separator row, a separator row that is not the second row, a separator cell lacking hyphens, a column empty in every row, a row starting with `||`, a literal `|` inside an inline code span, and an escaped `\|` in a table row - the last two silently inflate the column count, so the cell must use `&#124;` or a different layout.
+`validate-document.py` fails on a table without a separator row, a separator row that is not the second row, a separator cell lacking hyphens, a column empty in every row, a row starting with `||`, and an unescaped literal `|` inside an inline code span - GFM reads that pipe as a cell delimiter, so the cell content uses the escaped `\|` form. The entity form `&#124;` stays available outside code spans, or inside them only when `table_pipe_escape: "entity"` declares a renderer that requires it.
 
 The validators exit `0` when all checks pass and `1` when one or more checks fail.
 
@@ -348,6 +352,7 @@ Semicolons inside table rows do not flag - table cells are not running prose.
 `validate-document.py` discovers an optional `panther.json` in the document's directory or the nearest ancestor that carries one, and applies it as per-repository parametrization.
 The format is draft and uses single-word English keys - `width` supplies a line-width limit when `--width` is not passed, and `findings` lists issue substrings suppressed from the `FAIL` report with a `note:` count.
 `lazy_continuation` declares the flush-left dialect from `conventions/markdown-dialects.md` - a column-0 line may continue a list item there, so the `no blank line before list or table` and `no blank line after list or table` findings switch off.
+`table_pipe_escape` selects the escape `validate-document.py` recommends and `fix-document.py` writes for a literal pipe inside a table code span: `backslash` is the default and emits `\|`, while `entity` emits `&#124;` for a declared non-GFM renderer.
 `sentence_layout` steers `check-document.py --split`:
 `paragraphs` or `separated` selects `--paragraphs`, `flow`, `flowing`, or `packed` selects `--flow`, and any other value keeps the sentence-per-line default check.
 Unknown keys are ignored, so a draft `panther.json` may carry `status`, `conventions`, or other project metadata without affecting checks.
@@ -385,11 +390,11 @@ For skill maintenance, run `validate-skill.py`, `check-references.py`, and `chec
 
 ## Limitations
 
-`format-table.py` and `validate-document.py` split table rows on every `|` character.
+`format-table.py` and `validate-document.py` split table rows on unescaped `|` characters, matching GFM table parsing.
 
-Escaped `\|` sequences and pipes inside inline code spans are not supported, so table cells must not contain literal pipe characters - `validate-document.py` fails both forms on sight so the miscount surfaces instead of passing silently.
+Escaped `\|` sequences are supported and count as cell content at their source width. An unescaped pipe inside an inline code span still marks a likely intended cell pipe: `validate-document.py` fails it because GFM reads it as a delimiter, `fix-document.py` escapes it, and a standalone `format-table.py` run leaves the table unchanged because the intended structure cannot be trusted.
 
-`fix-document.py` escapes the literal pipe before its table pass - a standalone `format-table.py` run leaves a table that still carries one unchanged, and `--check` reports it as skipped, so resolve literal pipes in code spans before running it alone.
+`fix-document.py` escapes the literal pipe before its table pass - resolve literal pipes in code spans before running `format-table.py` alone, whose `--check` reports the table as skipped while one remains.
 
 `validate-document.py` skips fenced code blocks when checking tables - example tables inside code fences, such as AsciiDoc samples, are payload, not Markdown tables.
 
@@ -443,7 +448,7 @@ Use the prompts in `evals/evals.json` for behavioral regression checks.
 
 ## Session Notes - Repair Options
 
-`fix-document.py` reads `panther.json` for repair style: `semicolon_repair` (`aside` default, `period`, `comma`) and `list_line_repair` (`join` default - a lone marker-led continuation rejoins its previous line - `blank`, `skip`).
+`fix-document.py` reads `panther.json` for repair style: `semicolon_repair` (`aside` default, `period`, `comma`), `list_line_repair` (`join` default - a lone marker-led continuation rejoins its previous line - `blank`, `skip`), and `table_pipe_escape` (`backslash` default, `entity`).
 A corpus's declared dialects belong in the same file - `lazy_continuation` stops both the blank-line findings and the repairs a flush-left list style would attract, and `sentence_layout` (`separated` / `paragraphs`, `flowing` / `flow` / `packed`) makes `check-document.py --split` verdicts match the declared sentence layout.
 `split-sentences.py` treats an abbreviation as a boundary suppressor only as a whole token - a word merely ending `al`, `ed`, `sec`, or `pp` before `. ` no longer hides a real boundary.
 Its loop ends with `reflow-prose.py --wrap`, which abstains on unwrapped documents.

@@ -14,3 +14,4 @@
 - **`conventions/ascii-diagrams.md`** - Box-drawing node-and-edge diagrams:
   fixed border columns per box, one shared axis, centered boxes and prose lines, `┬` / `▼` vertical edges, gap-filling `▶` side branches, `┌` / `┬` / `┼` / `┐` fan-out junctions.
 - **`conventions/prose-layout.md`** - Prose-layout conventions `flowing`, `separated`, `bounded`, `justified`: detection signals, the no-assumed-default and mixed-document rules, the `line-wrapping` / `sentence-spacing` / `wrap-width` parameters, and the tooling map.
+- **`conventions/links-and-images.md`** - Descriptive link text, cross-reference labels, unexpected-link behavior, concise alt text, decorative images, and equivalent explanations.

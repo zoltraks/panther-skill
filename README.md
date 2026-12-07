@@ -19,10 +19,10 @@
 | Core Principles     | 469  | Convention preservation and minimal diffs  |
 | When To Use         | 477  | Supported requests and exclusions          |
 | What's Inside       | 519  | Rule files, templates, tools, and evals    |
-| Specification       | 721  | Agent Skills specification conformance     |
-| Verification        | 737  | Skill-maintenance checks                   |
-| License             | 751  | License for the skill itself               |
-| Credits             | 757  | Methodology and example sources            |
+| Specification       | 722  | Agent Skills specification conformance     |
+| Verification        | 738  | Skill-maintenance checks                   |
+| License             | 752  | License for the skill itself               |
+| Credits             | 758  | Methodology and example sources            |
 
 ## Overview
 
@@ -668,7 +668,8 @@ panther-skill/
 │   ├── asciidoc-documents.md          # AsciiDoc minimal-edit contract
 │   ├── plain-text-comments.md         # Trailing comment alignment in plain-text blocks
 │   ├── ascii-diagrams.md              # Box-drawing node-and-edge diagram rules
-│   └── prose-layout.md                # Prose-layout conventions and detection rules
+│   ├── prose-layout.md                # Prose-layout conventions and detection rules
+│   └── links-and-images.md            # Link-text and image-alt-text conventions
 ├── templates/
 │   ├── de/                            # Thirty-two German skeletons, <type>-template-de.md
 │   ├── en/                            # Thirty-two English skeletons, <type>-template-en.md

@@ -95,6 +95,18 @@ A decomposed run loads `process/parallel-execution.md` for the shared delegation
 
 Run the mechanical battery on the result: layout-appropriate reflow check, table alignment, language lint, and consistency check.
 
+Then scan for generation residue: chat wrappers such as "Certainly!" or "Would you like me to...", source-availability disclaimers, empty sign-off phrases, placeholders, pasted prompt fragments, and orphaned Markdown or code-fence artifacts.
+
+The scan reports every hit with line evidence and never strips it mechanically - residue is verified against context because some phrases are legitimate quotations or instructions.
+
+The scan's signs paraphrase the Wikipedia "Signs of AI writing" field guide and the public humanizer pattern list retrieved on 2026-12-07.
+
+Both are descriptive evidence, not proof that a passage was machine-written.
+
+Deliberate surface variation from the voice sweeps is not a consistency violation - the checklist governs factual rules, names, references, enumerations, and managed regions, while controlled variation in cross-reference wording or example markers is a declared stylistic choice.
+
+Report that declared variation in the verification notes so later consistency passes do not normalize it away.
+
 Residuals previously accepted stay accepted - a humanize pass does not reopen them.
 
 Read every rewritten region against the original for factual drift before delivering.

@@ -73,11 +73,15 @@ Do not abbreviate where the source writes the phrase out - write `por ejemplo` o
 
 ## Locale Conventions
 
-Spanish locale facts - dates as `DD/MM/AAAA`, the decimal comma, and dot thousands grouping - apply only to prose the translation newly generates.
+The document's own numeric, date, and code formats win, and values are preserved verbatim.
 
-Numeric, date, and code values are preserved verbatim.
+When new Spanish prose generates a number or date and no request or document locale says otherwise, the default is `es-ES`: `DD/MM/AAAA`, decimal comma, and dot thousands grouping.
+
+When the request names Mexico or the United States as the target region, ask before generating new formatted values - CLDR's `es-MX` data uses the decimal point and comma thousands grouping, unlike Spain.
 
 Translation changes the language of the document, never its data formats.
+
+These defaults cite Unicode CLDR number data for `es` and `es-MX`, retrieved on 2026-12-07.
 
 ## Vocabulary And Register
 

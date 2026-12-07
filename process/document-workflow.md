@@ -20,12 +20,12 @@ Follow it for every document task, whether the result is a new file, an edit to 
 | Detection                  | 155  | Encoding, dialect, and convention detection        |
 | Scope Detection            | 197  | Project-layout signals and scope selection         |
 | Rule Selection             | 231  | Layered rule-file loading order                    |
-| Section Plan               | 257  | Type-driven structure, selection, and format       |
-| Plan Confirmation          | 276  | The pre-execution proceed/adjust/cancel gate       |
-| Drafting And Editing       | 292  | Templates, minimal diff, and reformatting tools    |
-| Editing Governed Documents | 322  | Governed-set inventory and rename discipline       |
-| Validation                 | 344  | Mechanical checks before delivery                  |
-| Delivery                   | 366  | Confirmation gates and reporting                   |
+| Section Plan               | 258  | Type-driven structure, selection, and format       |
+| Plan Confirmation          | 277  | The pre-execution proceed/adjust/cancel gate       |
+| Drafting And Editing       | 293  | Templates, minimal diff, and reformatting tools    |
+| Editing Governed Documents | 323  | Governed-set inventory and rename discipline       |
+| Validation                 | 345  | Mechanical checks before delivery                  |
+| Delivery                   | 367  | Confirmation gates and reporting                   |
 
 A create task skips `Detection`, `Editing Governed Documents`, and the reformat tool sequence inside `Drafting And Editing` - they serve existing files only.
 
@@ -242,6 +242,7 @@ Load rule files in this order:
 4. **`conventions/file-encoding.md`** - load when the document encoding is not UTF-8, when the request involves encoding or code pages, or when detection reports an unexpected result.
 5. **`conventions/markdown-dialects.md`** - load when the document uses a non-default dialect or when the request involves reformatting.
 6. **`conventions/prose-layout.md`** - load when the task involves prose formatting or a layout conversion, when a layout parameter was configured on create, or when layout detection is ambiguous.
+7. **`conventions/links-and-images.md`** - load when the task authors or substantially revises links, cross-references, or images, or when the request names accessibility or link cleanup.
 7. **`conventions/rst-documents.md`** - load when the task touches an `.rst` file or when a scope file delegates to it.
 8. **`conventions/asciidoc-documents.md`** - load when the task touches an `.adoc` file or when a scope file delegates to it.
 9. **`types/yaml-document.md`** - load when the task touches a `.yaml` or `.yml` file - it resolves as the document type and replaces the language-baseline prose rules with YAML syntax rules.
@@ -384,4 +385,4 @@ The `--layout` side and the `--wrap` pass follow the detected or declared conven
 
 When the judgment pass joins or rewrites a block, run `reflow-prose.py --wrap` once more before validation, since the tool re-derives the canonical break and a hand-chosen wrap will not match it.
 
-When `fix-document.py` is skipped to preserve a convention it would rewrite, resolve its ordering-sensitive classes by hand first - a literal pipe inside a code span gets its `&#124;` escape before any table pass, since a standalone `format-table.py` run splits the row on that pipe.
+When `fix-document.py` is skipped to preserve a convention it would rewrite, resolve its ordering-sensitive classes by hand first - a literal pipe inside a table code span gets the document's declared pipe escape before any table pass, since a standalone `format-table.py` run leaves that table unchanged. The default escape is the GFM form `\|`. Use `&#124;` only outside code spans or when `panther.json` declares `table_pipe_escape: "entity"` for the target renderer.

@@ -91,7 +91,7 @@ Fix every failure, or report it to the user with a reason.
 - Quoted section references resolve against the document's own headings and defined terms, and managed names do not drift - `scripts/check-consistency.py` reports no unresolved references and its variant warnings were reviewed.
 - Scripted bulk replacements ran through `scripts/safe-replace.py` or word-boundary matching, and the residue scan was reviewed - per the Scripted Bulk Edits rule in `principles/authoring-rules.md`.
 - Numbered lists renumber correctly after inserted or removed items.
-- A document serving both human readers and AI agents states each shared rule consistently for both audiences.
+- A document serving both human readers and AI agents states each shared rule consistently for both audiences - controlled stylistic variation declared by a humanize pass is not drift, but the underlying rule, name, reference, enumeration, and generated region still match.
 - Embedded ` ```markdown ` example documents match the normative text they illustrate.
 - Version markers and contents tables reflect the current change when the document's own convention maintains them.
 - Generated or managed regions - rendered contract blocks, contents tables, generated indexes - re-derive from their generator or re-anchor check after any formatting pass.

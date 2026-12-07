@@ -198,12 +198,24 @@ def table_defect_case() -> int:
         if result is None or result.returncode or "|:------|------:|" not in aligned.read_text():
             print(f"FAIL {label} - alignment markers were lost")
             return 1
-        for cell in (r"a\|b", "`a|b`", "``a|b``"):
+        escaped_source = "| Label | Value |\n|---|---|\n| a\\|b | b |\n"
+        aligned.write_text(escaped_source, encoding="utf-8")
+        result = run_case("format-table.py", [str(aligned)])
+        if result is None or result.returncode \
+                or "left unchanged" in result.stdout \
+                or aligned.read_text() == escaped_source:
+            print(f"FAIL {label} - escaped pipe table did not format")
+            return 1
+        result = run_case("validate-document.py", [str(aligned)])
+        if result is None or result.returncode != 0:
+            print(f"FAIL {label} - escaped pipe table did not validate")
+            return 1
+        for cell in ("`a|b`", "``a|b``"):
             source = f"| Label | Value |\n|---|---|\n| {cell} | b |\n"
             aligned.write_text(source, encoding="utf-8")
             result = run_case("format-table.py", [str(aligned)])
             if result is None or result.returncode or aligned.read_text() != source:
-                print(f"FAIL {label} - literal pipe changed the table")
+                print(f"FAIL {label} - unescaped pipe in a code span changed the table")
                 return 1
         source = "| Kind | Root |\n|---|---|\n| `fs` | jailed `.md` root |\n"
         aligned.write_text(source, encoding="utf-8")
@@ -393,7 +405,8 @@ def improvement_regressions() -> int:
             print(f"FAIL {label} - inflected calque coverage regressed")
             failures += 1
 
-        # I-4: literal pipe inside a table code span flags
+        # I-4: an unescaped literal pipe inside a table code span flags,
+        # the repair writes the GFM escape, and the escaped table validates.
         pipe_doc = tmp / "pipe.md"
         pipe_doc.write_text(
             "# T\n\n| Cmd | Desc |\n|-----|------|\n"
@@ -401,8 +414,34 @@ def improvement_regressions() -> int:
             encoding="utf-8")
         result = run_case("validate-document.py", [str(pipe_doc)])
         if (result is None or result.returncode != 1
-                or "literal pipe inside code span" not in result.stdout):
+                or "literal pipe inside code span" not in result.stdout
+                or "escape it as `\\|`" not in result.stdout):
             print(f"FAIL {label} - pipe inside table code span passes")
+            failures += 1
+        result = run_case("fix-document.py", [str(pipe_doc)])
+        text = pipe_doc.read_text(encoding="utf-8")
+        if (result is None or result.returncode != 0
+                or r"`a \| b`" not in text or "&#124;" in text):
+            print(f"FAIL {label} - pipe repair did not write the GFM escape")
+            failures += 1
+        result = run_case("validate-document.py", [str(pipe_doc)])
+        if result is None or result.returncode != 0:
+            print(f"FAIL {label} - escaped pipe table did not validate")
+            failures += 1
+        entity_dir = tmp / "entity-pipe"
+        entity_dir.mkdir()
+        (entity_dir / "panther.json").write_text(
+            '{"table_pipe_escape": "entity"}\n', encoding="utf-8")
+        entity_doc = entity_dir / "pipe.md"
+        entity_doc.write_text(
+            "# T\n\n| Cmd | Desc |\n|-----|------|\n"
+            "| `a | b` run | ok |\n",
+            encoding="utf-8")
+        result = run_case("fix-document.py", [str(entity_doc)])
+        text = entity_doc.read_text(encoding="utf-8")
+        if (result is None or result.returncode != 0
+                or "`a &#124; b`" not in text or r"\|" in text):
+            print(f"FAIL {label} - table_pipe_escape entity was ignored")
             failures += 1
 
         # I-5 + I-6: declared pairs report DECLARED, repeated spans match
@@ -559,6 +598,20 @@ def improvement_regressions() -> int:
         if (result is None or result.returncode != 0
                 or "mid-sentence continuation" in result.stdout):
             print(f"FAIL {label} - bold group label before lowercase list item warned")
+            failures += 1
+
+        # Ambiguous legacy bytes ask instead of choosing a code page, and the
+        # report carries the end-of-file newline state.
+        legacy_doc = tmp / "legacy.md"
+        legacy_doc.write_bytes(b"# T\n\n\xe6")
+        result = run_case("detect-encoding.py", [str(legacy_doc)])
+        if (result is None or result.returncode != 0
+                or "encoding: ambiguous legacy code page" not in result.stdout
+                or "cp1250" not in result.stdout
+                or "cp1252" not in result.stdout
+                or "ask the user" not in result.stdout
+                or "end of file newline: missing" not in result.stdout):
+            print(f"FAIL {label} - legacy ambiguity or final newline not reported")
             failures += 1
     print(("PASS" if not failures else "FAIL") + f" {label}")
     return failures

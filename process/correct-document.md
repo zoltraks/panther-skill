@@ -206,6 +206,6 @@ A systematic in-document convention is reported, never normalized.
 
 ## Mechanical Repair Pass
 
-Before any hand edit, run `scripts/fix-document.py <file>` - it repairs the safe mechanical finding classes (semicolons, literal pipes, missing blank lines, marker-led continuation joins) in a fixed-point loop, driven by `panther.json` keys `semicolon_repair` and `list_line_repair`.
+Before any hand edit, run `scripts/fix-document.py <file>` - it repairs the safe mechanical finding classes (semicolons, literal pipes, missing blank lines, marker-led continuation joins) in a fixed-point loop, driven by `panther.json` keys `semicolon_repair`, `list_line_repair`, and `table_pipe_escape`.
 
 Findings outside the mechanical set stay judgment calls - reported, never auto-fixed.
