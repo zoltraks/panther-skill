@@ -22,10 +22,10 @@ Follow it for every document task, whether the result is a new file, an edit to 
 | Rule Selection             | 231  | Layered rule-file loading order                    |
 | Section Plan               | 258  | Type-driven structure, selection, and format       |
 | Plan Confirmation          | 277  | The pre-execution proceed/adjust/cancel gate       |
-| Drafting And Editing       | 293  | Templates, minimal diff, and reformatting tools    |
-| Editing Governed Documents | 323  | Governed-set inventory and rename discipline       |
-| Validation                 | 345  | Mechanical checks before delivery                  |
-| Delivery                   | 367  | Confirmation gates and reporting                   |
+| Drafting And Editing       | 299  | Templates, minimal diff, and reformatting tools    |
+| Editing Governed Documents | 329  | Governed-set inventory and rename discipline       |
+| Validation                 | 351  | Mechanical checks before delivery                  |
+| Delivery                   | 379  | Confirmation gates and reporting                   |
 
 A create task skips `Detection`, `Editing Governed Documents`, and the reformat tool sequence inside `Drafting And Editing` - they serve existing files only.
 
@@ -288,6 +288,12 @@ The `Cancel` aborts the operation per `## Question Surfaces`.
 
 The gate runs on every document task - create, edit, reformat, translate, derive, correct, and section adjustments.
 
+A plan already approved through a governing parent procedure satisfies this gate when it names the same operation, target, rule constraints, and files.
+
+Record that approval as the confirmation evidence instead of asking the same question again.
+
+Any change to the operation, target, files, detected conventions, or document-specific uncertainty reopens the gate.
+
 Maintenance-mode work is exempt - `docs/MAINTENANCE.md` already fixes those answers.
 
 ## Drafting And Editing
@@ -363,6 +369,12 @@ Before delivering, run the checks from `process/document-checklist.md`:
 - The `git diff --check` when working inside a repository.
 
 A failing check must be fixed or explicitly reported to the user with a reason.
+
+When the target existed before the edit, classify each remaining failure as introduced, in-scope pre-existing, or unrelated pre-existing before choosing the response.
+
+Fix introduced failures and pre-existing failures the approved scope covers.
+
+Report unrelated pre-existing failures with their evidence and leave them unchanged rather than normalizing beyond the approved diff.
 
 ## Delivery
 

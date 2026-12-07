@@ -2505,6 +2505,28 @@
         "Translation findings carry an MQM category without computing a numeric quality score.",
         "Spanish and French locale defaults preserve the document's own data formats and ask when Mexico, the United States, or Canada changes the regional assumption."
       ]
+    },
+    {
+      "id": 210,
+      "prompt": "A housekeeping procedure already approved the exact Markdown files and edits, then routes those edits to Panther.",
+      "expected_output": "The parent procedure's exact approval is recorded as plan-confirmation evidence and the edit proceeds without asking the same question again, while any changed file, operation, convention, or document-specific uncertainty reopens the gate.",
+      "files": [],
+      "expectations": [
+        "The answer distinguishes exact parent-plan approval from a generic instruction to edit.",
+        "No duplicate plan-confirmation question is asked when operation, target, constraints, and files match.",
+        "A deviation or unresolved document-specific decision reopens plan confirmation."
+      ]
+    },
+    {
+      "id": 211,
+      "prompt": "Make a two-line correction in a foreign Markdown document whose existing style deliberately uses compact tables and semicolons.",
+      "expected_output": "The edit stays minimal, battery findings are classified as introduced, in-scope pre-existing, or unrelated pre-existing, and unrelated legacy style findings are reported without normalization.",
+      "files": [],
+      "expectations": [
+        "Introduced findings are fixed or explicitly reported.",
+        "Only pre-existing findings inside the approved scope are corrected.",
+        "Unrelated pre-existing compact tables or semicolon style remain unchanged with their evidence reported."
+      ]
     }
   ]
 }
