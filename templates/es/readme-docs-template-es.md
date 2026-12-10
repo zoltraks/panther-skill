@@ -12,4 +12,4 @@ Vea `docs/GUIDELINES.md` para las reglas detalladas del proyecto.
 
 ## Licencia
 
-Nombre de la licencia - vea `LICENSE`.
+Nombre de la licencia - vea `LICENSE.md`.

@@ -37,4 +37,4 @@ See `CHANGELOG.md` for a history of changes.
 
 ## License
 
-License name - see `LICENSE`.
+License name - see `LICENSE.md`.

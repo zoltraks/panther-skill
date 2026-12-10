@@ -38,8 +38,7 @@ Keep each rule in its owning document and link to it instead of duplicating it.
 - A request that names no concrete operation authorizes analysis and proposals only - files in this repository change on an explicit, confirmed instruction.
 - Do not claim validation that did not run.
 - Never commit automatically, except a commit completing a user-approved upstream merge - that commit may be made, while pushing always runs on a separate request.
-  Proposed commit messages match the repository convention (`git log -10 --format=%s`):
-  a one-line subject with no type prefixes, no trailing period on a single-line subject, no AI attribution or trailers, and no trailing newline - a blank line belongs only between a subject and a real body paragraph.
+  For every other change, propose a commit message per `docs/CONTRIBUTING.md` and leave the commit to the user.
 - In interactive mode, ask pending questions through the host's question mechanism when available. In a user-selected non-interactive mode, present pending decisions in prose or JSON and await the user's reply without opening a host prompt.
 
 ## Local Workspace

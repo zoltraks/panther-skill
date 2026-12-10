@@ -751,7 +751,7 @@ When external contributors appear, structural changes to `SKILL.md`, frontmatter
 
 ## License
 
-MIT - see [LICENSE](./LICENSE).
+MIT - see [LICENSE](./LICENSE.md).
 
 ---
 

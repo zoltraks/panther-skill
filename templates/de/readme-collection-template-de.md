@@ -17,4 +17,4 @@ Wie Einträge installiert, konsumiert oder beigesteuert werden.
 
 ## Lizenz
 
-Lizenzname - siehe `LICENSE`.
+Lizenzname - siehe `LICENSE.md`.

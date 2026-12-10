@@ -17,4 +17,4 @@ Cómo se instalan, consumen o enriquecen las entradas.
 
 ## Licencia
 
-Nombre de la licencia - vea `LICENSE`.
+Nombre de la licencia - vea `LICENSE.md`.

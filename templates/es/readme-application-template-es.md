@@ -37,4 +37,4 @@ Vea `CHANGELOG.md` para un historial de los cambios.
 
 ## Licencia
 
-Nombre de la licencia - vea `LICENSE`.
+Nombre de la licencia - vea `LICENSE.md`.

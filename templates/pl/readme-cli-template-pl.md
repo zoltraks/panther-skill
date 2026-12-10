@@ -29,4 +29,4 @@ nazwa-narzędzia run --verbose
 
 ## Licencja
 
-Nazwa licencji - patrz `LICENSE`.
+Nazwa licencji - patrz `LICENSE.md`.

@@ -28,4 +28,4 @@ projekt/
 
 ## Lizenz
 
-Lizenzname - siehe `LICENSE`.
+Lizenzname - siehe `LICENSE.md`.

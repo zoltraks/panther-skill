@@ -17,4 +17,4 @@ How to install, consume, or contribute entries.
 
 ## License
 
-License name - see `LICENSE`.
+License name - see `LICENSE.md`.

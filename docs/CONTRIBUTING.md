@@ -47,14 +47,27 @@ Everything else is documentation.
 - Keep `work/` research scratch out of tracked content - replace copied examples with links instead.
 - Never embed references to external example files, paths, or names supplied in a request - contribute anonymized skill-owned examples instead, per [MAINTENANCE.md](./MAINTENANCE.md).
 
+## Commit Messages
+
+Follow explicit instructions for the target repository, project, or skill first, then inspect up to twenty recent subjects with `git log -20 --format=%s` and inherit the local convention.
+
+Where neither overrides the default, write the message in English and keep the subject short, ideally one sentence.
+
+A single-sentence message has no trailing period.
+
+When the commit includes a version update, start the subject with `Version <version>`.
+
+When the message has more than one sentence, end every sentence with a period.
+
+Put longer detail in the body, separated from the subject by one blank line.
+
+Use no type prefixes (`feat:`, `fix:`, `docs:`, `chore:`), no author lines, sign-offs, AI attribution, co-author trailers, or other metadata trailers, and no trailing newline.
+
 ## AI-Assisted Contributions
 
 Disclose when a report or change was produced with AI assistance.
 
 Record meaningful AI involvement in the pull request description, so provenance stays traceable - commit messages carry no AI attribution or `Co-Authored-By` trailers.
-
-Commit messages match the repository convention (`git log -10 --format=%s`):
-a one-line subject with no type prefixes, no trailing period on a single-line subject, and no trailing newline.
 
 Verify every AI-generated finding yourself before reporting it.
 
@@ -68,4 +81,4 @@ AI-assisted changes follow the same style, testing, and licensing rules as other
 
 By contributing, you agree that your contributions are licensed under the MIT License.
 
-See [LICENSE](../LICENSE).
+See [LICENSE](../LICENSE.md).

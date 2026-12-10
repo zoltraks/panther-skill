@@ -45,4 +45,4 @@ nom-competence/
 
 ## Licence
 
-Nom de la licence - voir `LICENSE`.
+Nom de la licence - voir `LICENSE.md`.

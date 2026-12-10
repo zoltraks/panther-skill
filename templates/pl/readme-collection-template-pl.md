@@ -17,4 +17,4 @@ Jak instalować, używać lub rozwijać elementy kolekcji.
 
 ## Licencja
 
-Nazwa licencji - patrz `LICENSE`.
+Nazwa licencji - patrz `LICENSE.md`.

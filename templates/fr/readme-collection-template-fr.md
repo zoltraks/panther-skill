@@ -17,4 +17,4 @@ Comment les entrées sont installées, consommées ou enrichies.
 
 ## Licence
 
-Nom de la licence - voir `LICENSE`.
+Nom de la licence - voir `LICENSE.md`.

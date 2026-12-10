@@ -98,7 +98,7 @@ Untracked scratch directories such as `work/` are not rule material - never regi
 | Rule and topic files                          | `technical-document`, `rules-document`, or `agent-instruction` type |
 | `MAINTENANCE.md`, `STYLE.md`, `VERSIONING.md` | `rules-document` type                                               |
 | `CONTRIBUTING.md`                             | `contributing-file` type                                            |
-| `LICENSE`                                     | Verbatim legal text - preserve, never restyle                       |
+| `LICENSE.md`                                  | Verbatim legal text - preserve, never restyle                       |
 | `evals.json`, scripts                         | Data and code - not documents                                       |
 | `templates/` skeletons                        | Payload artifacts - style follows the skill's rules                 |
 

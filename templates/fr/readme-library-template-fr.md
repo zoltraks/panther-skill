@@ -26,4 +26,4 @@ Voir `CONTRIBUTING.md`.
 
 ## Licence
 
-Nom de la licence - voir `LICENSE`.
+Nom de la licence - voir `LICENSE.md`.

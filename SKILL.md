@@ -10,7 +10,7 @@ compatibility: >-
   Requires local text-file access and Python for encoding detection and document checks.
   Git and network access are used for upstream checks.
 metadata:
-  version: "2.0.3"
+  version: "2.0.4"
   author: Filip Golewski
 ---
 
@@ -93,7 +93,7 @@ Each resource directory carries a `README.md` index naming every file with its l
 | `tests/`        | `tests/README.md`        | Deterministic script tests                      |
 | `work/`         | -                        | Gitignored research scratch, never shipped      |
 
-Repository files: `AGENTS.md` (agent-facing maintenance entry), `README.md` (human overview and verification), `LICENSE` (MIT).
+Repository files: `AGENTS.md` (agent-facing maintenance entry), `README.md` (human overview and verification), `LICENSE.md` (MIT).
 
 ## File Handling Contract
 

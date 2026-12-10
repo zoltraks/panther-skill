@@ -29,4 +29,4 @@ tool-name run --verbose
 
 ## License
 
-License name - see `LICENSE`.
+License name - see `LICENSE.md`.

@@ -44,4 +44,4 @@ skill-name/
 
 ## Lizenz
 
-Lizenzname - siehe `LICENSE`.
+Lizenzname - siehe `LICENSE.md`.

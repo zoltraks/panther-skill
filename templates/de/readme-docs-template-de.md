@@ -12,4 +12,4 @@ Siehe `docs/GUIDELINES.md` für die ausführlichen Projektregeln.
 
 ## Lizenz
 
-Lizenzname - siehe `LICENSE`.
+Lizenzname - siehe `LICENSE.md`.

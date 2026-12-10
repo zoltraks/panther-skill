@@ -28,4 +28,4 @@ project/
 
 ## License
 
-License name - see `LICENSE`.
+License name - see `LICENSE.md`.
