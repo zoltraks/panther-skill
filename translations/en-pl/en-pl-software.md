@@ -2,7 +2,7 @@
 
 ## Purpose
 
-> **Scope:** English-Polish terminology for software engineering and the software development lifecycle
+> **Scope:** English-Polish terminology for software engineering, the software development lifecycle, and security operations
 
 > **Key items:** domain signals, terminology table, context forms, calque traps, untranslated terms
 
@@ -15,10 +15,10 @@ Apply it for English to Polish translate tasks, per `process/translate-document.
 | Section        | Line | What it covers                                      |
 |----------------|------|-----------------------------------------------------|
 | Domain Signals | 23   | Activation conditions for this glossary             |
-| Terminology    | 32   | Recurring English terms and preferred Polish forms  |
-| Context Forms  | 360  | Context-dependent renderings                        |
-| Calque Traps   | 450  | Forbidden literal renderings and their replacements |
-| Untranslated   | 616  | Loanwords and identifiers kept in English form      |
+| Terminology    | 33   | Recurring English terms and preferred Polish forms  |
+| Context Forms  | 417  | Context-dependent renderings                        |
+| Calque Traps   | 522  | Forbidden literal renderings and their replacements |
+| Untranslated   | 692  | Loanwords and identifiers kept in English form      |
 
 ## Domain Signals
 
@@ -28,6 +28,7 @@ Apply this glossary when:
 - The document type is technical, specification, README, contributing, changelog, agent instruction, format specification, or rules document for a software project.
 - The document's terminology is dominated by code, API, build, deploy, test, or infrastructure vocabulary.
 - The document's terminology is dominated by AI-agent, agentic-SDLC, or assistant-orchestration vocabulary.
+- The document's terminology is dominated by cybersecurity, incident-response, or digital-forensics vocabulary (incident, compromise, persistence, IOC, forensic artifacts).
 
 ## Terminology
 
@@ -41,6 +42,7 @@ A resolved format contract may pin a register-specific form that diverges from t
 |-----------------------------------|-----------------------------------------------------------------------|
 | acceptance                        | odbiór / akceptacja                                                   |
 | acceptance criteria               | kryteria akceptacji                                                   |
+| access key                        | klucz dostępu                                                         |
 | access token                      | token dostępu                                                         |
 | accountability                    | rozliczalność                                                         |
 | actionable                        | pozwalający podjąć działanie                                          |
@@ -51,6 +53,7 @@ A resolved format contract may pin a register-specific form that diverges from t
 | AI agent                          | agent AI                                                              |
 | AI assistant                      | asystent AI                                                           |
 | alignment                         | uzgodnienie                                                           |
+| analyst                           | analityk                                                              |
 | API contract                      | kontrakt API                                                          |
 | API surface                       | zakres publicznego API / udostępniane interfejsy                      |
 | application                       | aplikacja                                                             |
@@ -69,6 +72,8 @@ A resolved format contract may pin a register-specific form that diverges from t
 | backlog                           | backlog                                                               |
 | baseline                          | linia odniesienia / wartość bazowa                                    |
 | baseline verification             | weryfikacja stanu wyjściowego                                         |
+| beachhead                         | przyczółek                                                            |
+| bloatware                         | balast OEM / balast producenta                                        |
 | branch                            | gałąź                                                                 |
 | breadcrumb                        | nawigacja okruszkowa                                                  |
 | breaking change                   | zmiana niezgodna wstecz                                               |
@@ -80,6 +85,7 @@ A resolved format contract may pin a register-specific form that diverges from t
 | bypass                            | obejście                                                              |
 | cache                             | pamięć podręczna                                                      |
 | calibration                       | kalibracja                                                            |
+| callback                          | połączenie zwrotne                                                    |
 | changelog                         | dziennik zmian                                                        |
 | characterisation tests            | testy utrwalające obecne zachowanie (testy charakteryzujące)          |
 | check (executed)                  | kontrola                                                              |
@@ -93,7 +99,11 @@ A resolved format contract may pin a register-specific form that diverges from t
 | codebase                          | baza kodu                                                             |
 | coding agent / AI coding agent    | agent AI                                                              |
 | coherent increment                | spójny przyrost / spójna partia zmian                                 |
+| cold call                         | niezamówiona rozmowa telefoniczna                                     |
+| collection                        | pozyskanie                                                            |
+| command and control               | command and control (C2)                                              |
 | community files                   | pliki dotyczące współpracy przy projekcie                             |
+| compromise / compromised          | kompromitacja / skompromitowany                                       |
 | concurrency                       | współbieżność                                                         |
 | confidence                        | pewność                                                               |
 | configuration                     | konfiguracja                                                          |
@@ -109,9 +119,11 @@ A resolved format contract may pin a register-specific form that diverges from t
 | contributor                       | osoba współtworząca projekt / współtwórca projektu                    |
 | coverage                          | pokrycie                                                              |
 | coverage matrix                   | macierz pokrycia                                                      |
+| credential store                  | magazyn poświadczeń                                                   |
 | credentials                       | poświadczenia                                                         |
 | cross-cutting                     | przekrojowy                                                           |
 | crosswalk                         | zestawienie / mapowanie                                               |
+| crypto wallet / portfolio         | portfel / portfolio kryptowalut                                       |
 | custom agent                      | agent niestandardowy                                                  |
 | dashboard                         | panel                                                                 |
 | data flow                         | przepływ danych                                                       |
@@ -130,13 +142,17 @@ A resolved format contract may pin a register-specific form that diverges from t
 | software engineer                 | inżynier oprogramowania                                               |
 | development workflow              | proces wytwarzania oprogramowania / przebieg prac                     |
 | diff                              | zestaw zmian (diff)                                                   |
+| digital forensics                 | informatyka śledcza                                                   |
 | disposition                       | dyspozycja                                                            |
 | distillation                      | upraszczanie przez usuwanie powtórzeń                                 |
 | document seed                     | szablon wyjściowy dokumentu                                           |
 | document skeleton                 | szkielet dokumentu                                                    |
 | documentation                     | dokumentacja                                                          |
+| dormant                           | uśpiony / nieużywany                                                  |
+| dossier                           | teczka                                                                |
 | draft                             | wersja robocza                                                        |
 | drift                             | narastająca rozbieżność / odchylenie                                  |
+| drop (a file)                     | upuścić (plik)                                                        |
 | dynamic testing                   | testowanie dynamiczne                                                 |
 | dynamic verification              | weryfikacja dynamiczna                                                |
 | embedded repository               | dołączone repozytorium                                                |
@@ -150,11 +166,14 @@ A resolved format contract may pin a register-specific form that diverges from t
 | error handling                    | obsługa błędów                                                        |
 | evaluation                        | analiza / ocena                                                       |
 | equivalent                        | analogiczny / odpowiednik                                             |
+| event log                         | dziennik zdarzeń                                                      |
 | evidence                          | dowód                                                                 |
 | evidence base                     | podstawa dowodowa                                                     |
 | evidence register                 | rejestr dowodów                                                       |
 | executable instruction            | instrukcja przeznaczona do wykonania                                  |
+| execution artifact                | artefakt wykonania                                                    |
 | executive summary                 | podsumowanie zarządcze                                                |
+| exfiltration                      | ekfiltracja                                                           |
 | exploitation                      | wykorzystanie (podatności)                                            |
 | exposure                          | ekspozycja                                                            |
 | external functionality            | działanie widoczne z zewnątrz                                         |
@@ -168,8 +187,10 @@ A resolved format contract may pin a register-specific form that diverges from t
 | findings appendix                 | załącznik ustaleń                                                     |
 | fix                               | poprawka                                                              |
 | floating promise                  | obiekt Promise pozostawiony bez oczekiwania na wynik                  |
+| forensic                          | śledczy / materiałów dowodowych                                       |
 | focused tests                     | testy dotyczące zmienionego zakresu                                   |
 | fork                              | fork / rozwidlenie                                                    |
+| forwarding rule                   | reguła przekierowywania                                               |
 | frame budget                      | czas ramki                                                            |
 | framework                         | framework / szkielet                                                  |
 | fully automated                   | tryb w pełni automatyczny                                             |
@@ -187,6 +208,9 @@ A resolved format contract may pin a register-specific form that diverges from t
 | human in the loop                 | tryb z udziałem człowieka (human in the loop)                         |
 | idempotent                        | idempotentny                                                          |
 | impact                            | wpływ                                                                 |
+| incident                          | incydent                                                              |
+| incident report                   | raport incydentu                                                      |
+| incident response                 | reagowanie na incydenty                                               |
 | increment                         | przyrost / partia zmian                                               |
 | incremental loop                  | pętla weryfikacji przyrostu                                           |
 | infrastructure                    | infrastruktura                                                        |
@@ -195,21 +219,28 @@ A resolved format contract may pin a register-specific form that diverges from t
 | integration baseline              | bazowa wersja integracyjna                                            |
 | invariant                         | niezmiennik                                                           |
 | inventory                         | inwentarz / wykaz                                                     |
+| investigation                     | dochodzenie                                                           |
 | issue                             | problem / zgłoszenie                                                  |
 | journey                           | przebieg                                                              |
+| jump list                         | lista skoków                                                          |
+| keylogger                         | keylogger                                                             |
 | known-good baseline               | sprawdzony stan wyjściowy                                             |
+| lateral movement                  | ruch poprzeczny                                                       |
 | library                           | biblioteka                                                            |
 | license                           | licencja                                                              |
 | likelihood                        | prawdopodobieństwo                                                    |
 | lockfile                          | plik blokady wersji zależności                                        |
 | logging                           | rejestrowanie zdarzeń / logowanie                                     |
+| lure                              | przynęta                                                              |
 | maintainability                   | łatwość utrzymania / utrzymywalność                                   |
 | maintainer                        | opiekun projektu                                                      |
 | maintainer entry                  | punkt wejścia do utrzymania repozytorium                              |
+| malware                           | złośliwe oprogramowanie (malware)                                     |
 | maturity                          | dojrzałość                                                            |
 | membership                        | członkostwo                                                           |
 | merge base                        | wspólny przodek (merge base)                                          |
 | merge request                     | żądanie scalenia (merge request, MR)                                  |
+| MFA                               | uwierzytelnianie wieloskładnikowe (MFA)                               |
 | middleware                        | middleware / oprogramowanie pośredniczące                             |
 | migration                         | migracja                                                              |
 | mirror                            | kopia struktury                                                       |
@@ -219,11 +250,14 @@ A resolved format contract may pin a register-specific form that diverges from t
 | multi-implementation              | wielość implementacji                                                 |
 | negative path / negative scenario | ścieżka negatywna / scenariusz negatywny                              |
 | nested instruction file           | zagnieżdżony plik instrukcji                                          |
+| next steps                        | dalsze kroki                                                          |
 | non-null assertion                | asercja wartości nie-null                                             |
 | object store                      | magazyn obiektów                                                      |
 | observability                     | obserwowalność                                                        |
 | observation                       | obserwacja                                                            |
 | onboarding                        | wdrażanie nowych osób / wprowadzenie do projektu                      |
+| online banking                    | bankowość internetowa                                                 |
+| open questions                    | otwarte pytania                                                       |
 | open-source grant                 | udzielenie uprawnień na zasadach licencji open source                 |
 | orchestrator                      | orkiestrator                                                          |
 | output fidelity                   | zgodność wyników                                                      |
@@ -233,7 +267,9 @@ A resolved format contract may pin a register-specific form that diverges from t
 | payload                           | dane użyteczne / zawartość / dostarczany zestaw                       |
 | penetration test                  | test penetracyjny                                                     |
 | perimeter                         | perymetr                                                              |
+| persistence                       | utrwalenie                                                            |
 | persona                           | osoba / rola                                                          |
+| phishing                          | phishing / wiadomość phishingowa                                      |
 | pipeline / CI pipeline            | proces / proces CI / proces CI/CD                                     |
 | place of definition               | dokument nadrzędny / wskazane źródło                                  |
 | placeholder                       | wartość zastępcza                                                     |
@@ -249,14 +285,19 @@ A resolved format contract may pin a register-specific form that diverges from t
 | prompt template                   | szablon promptu                                                       |
 | proposed disposition              | proponowana dyspozycja                                                |
 | provenance                        | pochodzenie                                                           |
+| provisioning                      | inicjalizacja                                                         |
 | pull request                      | pull request                                                          |
 | quality gate                      | punkt kontrolny / warunek przejścia                                   |
+| ransomware                        | ransomware                                                            |
+| RAT (remote access trojan)        | RAT (trojan zdalnego dostępu)                                         |
 | rate limiting                     | ograniczenie częstotliwości żądań                                     |
 | reachability                      | osiągalność                                                           |
 | read order / reading order        | kolejność czytania                                                    |
 | readiness                         | gotowość                                                              |
+| recent items                      | ostatnio używane elementy                                             |
 | recommendation                    | zalecenie                                                             |
 | reconciliation                    | uzgadnianie / uzgodnienie                                             |
+| redacted                          | zredagowany                                                           |
 | refactoring                       | refaktoryzacja                                                        |
 | register                          | rejestr                                                               |
 | release                           | wydanie                                                               |
@@ -264,6 +305,8 @@ A resolved format contract may pin a register-specific form that diverges from t
 | release lifecycle                 | cykl wydaniowy                                                        |
 | remediation                       | naprawa / działania naprawcze                                         |
 | remediation roadmap               | Działania naprawcze (nazwa sekcji raportu)                            |
+| remnant                           | pozostałość                                                           |
+| remote access tool / RMM          | narzędzie zdalnego dostępu / RMM (zdalny monitoring i zarządzanie)    |
 | repository                        | repozytorium                                                          |
 | repository discovery              | rozpoznanie repozytorium                                              |
 | reproducibility                   | odtwarzalność                                                         |
@@ -275,6 +318,7 @@ A resolved format contract may pin a register-specific form that diverges from t
 | reusable                          | wielokrotnego użytku                                                  |
 | review                            | przegląd                                                              |
 | revocation                        | unieważnienie                                                         |
+| ring buffer                       | bufor cykliczny                                                       |
 | risk register                     | rejestr ryzyk                                                         |
 | rollback                          | wycofanie wdrożenia / przywrócenie poprzedniej wersji                 |
 | root cause                        | pierwotna przyczyna                                                   |
@@ -288,6 +332,9 @@ A resolved format contract may pin a register-specific form that diverges from t
 | sandbox                           | piaskownica                                                           |
 | scaffolding                       | szkielet projektu                                                     |
 | scalability                       | skalowalność                                                          |
+| scam                              | oszustwo                                                              |
+| scammer                           | oszust                                                                |
+| scheduled task                    | zadanie zaplanowane                                                   |
 | scope creep                       | niekontrolowane rozszerzanie zakresu                                  |
 | scoped rules                      | reguły obowiązujące w określonym zakresie                             |
 | scorecard                         | scorecard                                                             |
@@ -298,11 +345,13 @@ A resolved format contract may pin a register-specific form that diverges from t
 | session                           | sesja                                                                 |
 | session review                    | przegląd sesji                                                        |
 | severity                          | waga / stopień istotności                                             |
+| shadow copy                       | kopia w tle                                                           |
 | sibling                           | pozostały / sąsiedni                                                  |
 | sidecar                           | kontener pomocniczy (sidecar)                                         |
 | skill package                     | pakiet umiejętności                                                   |
 | skill set                         | zestaw umiejętności                                                   |
 | smoke test / smoke check          | podstawowy test działania (smoke test)                                |
+| social engineering                | inżynieria społeczna                                                  |
 | software development lifecycle    | cykl wytwarzania oprogramowania                                       |
 | source-only                       | source-only / analiza źródeł                                          |
 | sources of truth                  | źródła prawdy                                                         |
@@ -312,13 +361,17 @@ A resolved format contract may pin a register-specific form that diverges from t
 | standard library                  | biblioteka standardów / biblioteka standardowa                        |
 | stakeholder                       | interesariusz                                                         |
 | standby                           | stan gotowości                                                        |
+| standing orders                   | zlecenia stałe                                                        |
+| stealer / infostealer             | program kradnący dane / infostealer                                   |
 | step granularity                  | szczegółowość kroków                                                  |
 | strengths and weaknesses          | mocne strony i słabości (zalety i wady)                               |
 | subagent                          | subagent / agent podrzędny                                            |
 | supply chain                      | łańcuch dostaw                                                        |
 | table of contents                 | spis treści                                                           |
 | tag                               | tag / znacznik                                                        |
+| target                            | cel / obiekt docelowy                                                 |
 | task entry                        | punkt wejścia do realizacji zadań                                     |
+| tech-support scam                 | oszustwo na pomoc techniczną                                          |
 | technical debt                    | dług techniczny                                                       |
 | template                          | szablon                                                               |
 | test coverage                     | pokrycie testami                                                      |
@@ -326,6 +379,7 @@ A resolved format contract may pin a register-specific form that diverges from t
 | thin coverage                     | niewystarczające pokrycie testami                                     |
 | thread                            | wątek                                                                 |
 | threat model                      | model zagrożeń                                                        |
+| timeline                          | oś czasu                                                              |
 | token                             | token                                                                 |
 | tool call                         | wywołanie narzędzia                                                   |
 | toolchain                         | łańcuch narzędzi                                                      |
@@ -339,6 +393,8 @@ A resolved format contract may pin a register-specific form that diverges from t
 | trigger                           | wyzwalacz                                                             |
 | trunk-based development           | rozwój oparty na głównej gałęzi (trunk-based development)             |
 | trust boundary                    | granica zaufania                                                      |
+| unattended                        | bez nadzoru                                                           |
+| untrusted                         | niezaufany                                                            |
 | use case                          | przypadek użycia                                                      |
 | user story                        | historyjka użytkownika                                                |
 | validation                        | sprawdzenie poprawności                                               |
@@ -349,6 +405,7 @@ A resolved format contract may pin a register-specific form that diverges from t
 | version pinning                   | zamrożenie wersji                                                     |
 | versioning                        | wersjonowanie                                                         |
 | vulnerability                     | podatność                                                             |
+| weaponized                        | użyte jako broń / wykorzystane jako broń                              |
 | wizard                            | kreator                                                               |
 | workflow                          | przepływ pracy / proces                                               |
 | working agreement                 | uzgodnienie robocze                                                   |
@@ -441,11 +498,26 @@ Do not force one form everywhere:
 - `execute` renders `wykonanie` for running a process, but `execute the steps literally` renders `postępować zgodnie z krokami` - `wykonać kroki dosłownie` hangs the adverb on the object, while `zgodnie z` already carries the literalness.
 - `explicit` renders `wyraźny` / `wyraźnie` for what is marked or stated (`wyraźnie oznaczona`, `wyraźna instrukcja`), but a declared user choice or selection renders `jawny` / `jawnie` - `jawne wybory użytkownika`, `wybór musi być jawny`, `jawnie wybrany`.
 - `evaluation` / `evaluate` renders `analiza` / `analizować` when it names examining artifacts or a documentation set (`evaluation and reconciliation` is `analiza i uzgadnianie`)
-  - `ocena` / `oceniać` stays for assessing quality,
-  as in a refactoring assessment or evaluating a result against a proposal.
+  - `ocena` / `oceniać` stays for assessing quality, as in a refactoring assessment or evaluating a result against a proposal.
 - `equivalent` renders `analogiczny` for a thing serving the same role (`analogiczny dokument`, `analogiczny mechanizm`) and `odpowiednik` for the noun (`nie istnieje zapisany odpowiednik`)
   - `równoważny` and `równoważność` stay reserved for strict logical or behavioral equivalence.
 - `draft` renders `wersja robocza` - keep `wersja` written out unless the sentence already names it, so `robocza` never stands as a bare adjective.
+
+- `compromise` renders `kompromitacja` as the security-domain noun and `skompromitowany` as the adjective - the established CERT-Polska forms - while the verb `to compromise security` or `to compromise integrity` renders `naruszać` / `osłabiać` - the `kompromitować` ban in `languages/pl.md` covers the verb sense, and `kompromitacja` naming a security event is not a calque.
+- `incident response` renders `reagowanie na incydenty` for the process and `obsługa incydentów` only where the document established that function name, matching CERT-Polska usage.
+- `forensic` renders `śledczy` for the discipline adjective, `informatyka śledcza` for digital forensics, and `materiały dowodowe` for collected evidence - `informatyka sądowa` is a calque.
+- `evidence` in forensic registers renders `materiał dowodowy` / `materiały dowodowe` for collected artifacts and keeps `dowód` for a single proof - `evidence inventory` is `wykaz materiałów dowodowych`, `forensic collection` is `pozyskanie materiałów dowodowych`.
+- `payload` in security text renders `kod dostarczany` or `zawartość dostarczana` - `file-based payload` is `kod dostarczany w postaci plików` - `ładunek` stays banned.
+- `surface` renders `mechanizm` for `persistence surface` - `powierzchnia` stays bound to `attack surface`.
+- `third-party` renders `zewnętrzny dostawca` or `strona trzecia` by context.
+- `rotate` for credentials renders `wymieniać` / `zmieniać` - `credential rotation` is `wymiana poświadczeń` - `rotować` is jargon.
+- `drop` for files renders `upuścić` - the established jargon verb for a file an attack places on a system - `dostarczyć` for neutral delivery.
+- `dormant` renders `uśpiony` or `nieużywany` for accounts and services - `drzemiący` is a calque.
+- `provisioning` in remote-access context renders `inicjalizacja` - `prowizja` and `zaopatrywanie` are calques - `provisioning URL` is `adres URL inicjalizacji`.
+- `negative findings` renders `ustalenia negatywne` - `negatywne wyniki` reads like failed tests.
+- `unattended` renders `bez nadzoru` - `bezobsługowy` describes self-service, the opposite sense.
+- `timeline` renders `oś czasu` - `oś chronologiczna` is acceptable in formal register.
+- `weaponized` renders `użyte jako broń` or `wykorzystane jako broń` - `uzbrojone` stays reserved for literal arming.
 
 ## Calque Traps
 
@@ -612,12 +684,16 @@ Do not force one form everywhere:
 | członek / członka / członkowi / członkiem / członkowie / członków / członkom / członkami / członkach (instance member) | składnik                                                              |
 | członkostwo / członkostwa / członkostwu / członkostwem / członkostwie (instance membership)                            | przynależność                                                         |
 | koniec API (endpoint)                                                                                                  | punkt końcowy                                                         |
+| informatyka sądowa                                                                                                     | informatyka śledcza                                                   |
+| dostęp bezobsługowy                                                                                                    | dostęp bez nadzoru                                                    |
+| dzwoni do domu / telefonuje do domu                                                                                    | łączy się z powrotem / wywołuje połączenie zwrotne                    |
+| wirus (jako określenie malware)                                                                                        | złośliwe oprogramowanie                                               |
 
 ## Untranslated
 
 Settled loanwords and identifiers stay in English form in Polish output:
 
 - `endpoint`, `frontend`, `backend`, `merge`, `pull request`, `lint`, `roadmapa`, `due diligence`, `copyleft`, `SBOM`, `open source`, `Promise`, `frontmatter`, `trunk-based development`, `await`
-- `hook`, `guard`, `handler`, `scorecard`, `advisory`, `typecheck`, `governance`, `handoff`, `follow-up`, `self-check`, `control plane`, `read-only`, `offline`, `upload`, `timeout`, `runner`, `blocker`, `checklist`, `lookup`, `wildcard`, `step-up`, `auth`, `agent tooling`, `runbook`, `prefetch`, `tenant` - settled loanwords in expert register - they decline normally where Polish grammar requires it (`hooka`, `scorecardy`, `tenanta`)
-- Acronyms: `API`, `SDK`, `CLI`, `UI`, `URL`, `HTTP`, `JSON`, `YAML`, `XML`, `SQL`, `REST`, `IDE`, `CI/CD`, `ASCII`, `UTF-8`, `CRLF`, `npm`, `git`, `ADR`, `NFR`, `OSS`, `CVE`, `CWE`, `JWT`, `RBAC`, `SSH`, `OWASP`, `ASVS`, `DORA`, `SOC 2`, `ISO/IEC`, `MR`, `CVSS`, `ATAM`, `RAG`, `PoC`, `TOTP`, `CSP`, `SCA`, `SLO`, `RPO`, `RTO`, `LOC`, `NIST`, `IEEE`, `FIRST`, `WSTG`, `MITRE`
+- `hook`, `guard`, `handler`, `scorecard`, `advisory`, `typecheck`, `governance`, `handoff`, `follow-up`, `self-check`, `control plane`, `read-only`, `offline`, `upload`, `timeout`, `runner`, `blocker`, `checklist`, `lookup`, `wildcard`, `step-up`, `auth`, `agent tooling`, `runbook`, `prefetch`, `tenant` - settled loanwords in expert register - they decline normally where Polish grammar requires it (`hooka`, `scorecardy`, `tenanta`, `ransomware`, `malware`, `keylogger`, `stealer`, `infostealer`, `RAT`, `C2`, `spam`, `phishing`, `host`)
+- Acronyms: `API`, `SDK`, `CLI`, `UI`, `URL`, `HTTP`, `JSON`, `YAML`, `XML`, `SQL`, `REST`, `IDE`, `CI/CD`, `ASCII`, `UTF-8`, `CRLF`, `npm`, `git`, `ADR`, `NFR`, `OSS`, `CVE`, `CWE`, `JWT`, `RBAC`, `SSH`, `OWASP`, `ASVS`, `DORA`, `SOC 2`, `ISO/IEC`, `MR`, `CVSS`, `ATAM`, `RAG`, `PoC`, `TOTP`, `CSP`, `SCA`, `SLO`, `RPO`, `RTO`, `LOC`, `NIST`, `IEEE`, `FIRST`, `WSTG`, `MITRE`, `RDP`, `WMI`, `BITS`, `MSI`, `VSS`, `LSA`, `IFEO`, `MFA`, `AV`, `OEM`, `RMM`, `USN`, `WER`, `BAM`, `AMCACHE`, `SHIMCACHE`, `NGC`, `WoL`
 - Product and technology names: `Docker`, `Kubernetes`, `Microsoft Fabric`, `Power BI`, `Git`, `SemVer`
