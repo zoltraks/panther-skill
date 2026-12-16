@@ -16,9 +16,9 @@ Apply it for English to Polish translate tasks, per `process/translate-document.
 |----------------|------|-----------------------------------------------------|
 | Domain Signals | 23   | Activation conditions for this glossary             |
 | Terminology    | 33   | Recurring English terms and preferred Polish forms  |
-| Context Forms  | 417  | Context-dependent renderings                        |
-| Calque Traps   | 522  | Forbidden literal renderings and their replacements |
-| Untranslated   | 692  | Loanwords and identifiers kept in English form      |
+| Context Forms  | 418  | Context-dependent renderings                        |
+| Calque Traps   | 524  | Forbidden literal renderings and their replacements |
+| Untranslated   | 694  | Loanwords and identifiers kept in English form      |
 
 ## Domain Signals
 
@@ -346,6 +346,7 @@ A resolved format contract may pin a register-specific form that diverges from t
 | session review                    | przegląd sesji                                                        |
 | severity                          | waga / stopień istotności                                             |
 | shadow copy                       | kopia w tle                                                           |
+| shell                             | wygląd / powłoka                                                      |
 | sibling                           | pozostały / sąsiedni                                                  |
 | sidecar                           | kontener pomocniczy (sidecar)                                         |
 | skill package                     | pakiet umiejętności                                                   |
@@ -451,6 +452,7 @@ Do not force one form everywhere:
 - `routing` renders `kierowanie` for the process of directing work to the right instructions, `ścieżka nawigacji` for link pointers, and keeps `routing` only inside settled technical names.
 - `owner` renders `właściciel` for a business owner, `opiekun` for a maintainer, and `dokument nadrzędny` or `dokument źródłowy` for the document that carries the governing rules for a topic - pick one form per document at the terminology lock, and remember `miejsce zdefiniowania` is a calque that names no superior role.
 - `persona` in UX and product documentation renders `osoba` when it names the human archetype and `rola` when the entry names a business function or job type such as coordinator, field worker, customer, warehouse user, finance user, or administrator, with `rola` required for headings and tables whose rows are work roles.
+- `shell` renders `wygląd` for the application shell - the frame carrying the header, navigation, and content regions - and `powłoka` for the command-line shell such as bash or PowerShell - assigning `powłoka` to the application frame borrows the command-line sense.
 - `severity` renders `waga` or `stopień istotności` for problem ranking - `ważność` is reserved for validity periods.
 - `frontmatter` stays untranslated - gloss it at first use as `blok metadanych YAML na początku pliku (frontmatter)`.
 - `sources of truth` renders `Źródła prawdy` as a section name and `źródła prawdy` in prose.

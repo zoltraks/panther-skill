@@ -17,8 +17,8 @@ Apply it for Polish to English translate tasks, per `process/translate-document.
 | Domain Signals | 23   | Activation conditions for this glossary             |
 | Terminology    | 32   | Recurring Polish terms and preferred English forms  |
 | Context Forms  | 290  | Context-dependent renderings                        |
-| Calque Traps   | 323  | Forbidden literal renderings and their replacements |
-| Untranslated   | 349  | Loanwords and identifiers rendered back to English  |
+| Calque Traps   | 324  | Forbidden literal renderings and their replacements |
+| Untranslated   | 350  | Loanwords and identifiers rendered back to English  |
 
 ## Domain Signals
 
@@ -301,6 +301,7 @@ Do not force one form everywhere:
 - `proces` renders `process` for automation and `pipeline` inside `proces CI`.
 - `wydajność` renders `performance`, never `efficiency` in software text.
 - `poprawka` renders `hotfix` for an urgent release and `fix` for a routine correction.
+- `wygląd` renders `shell` when it names the application frame - `wygląd aplikacji` carrying the header, navigation, and content regions - and `appearance` or `look` everywhere else.
 - `prompt` renders `prompt` - a source mixing `prompt` and `polecenie` for AI instructions collapses to `prompt`.
   `polecenie` outside AI-instruction context renders `instruction` or `command`.
 - `wykazuje zgodność` renders `demonstrates conformance` or `is compliant with` - never `registers compliance`.
