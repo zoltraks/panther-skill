@@ -14,15 +14,17 @@ Follow it whenever the request asks to translate, render, or produce a document 
 
 | Section              | Line | What it covers                                     |
 |----------------------|------|----------------------------------------------------|
-| When This Applies    | 27   | Task classification and neighbor tasks             |
-| Parameter Resolution | 39   | Translate parameters and the acceptance gate       |
-| Detection            | 74   | Language, type, industry, and format-contract scan |
-| Rule Loading         | 107  | Ordered rule and contract-mapping loading          |
-| Translation Pass     | 119  | Terminology lock, chunked rendering, pass rules    |
-| Adapted Translation  | 204  | Adapted-fidelity rules and reporting               |
-| Validation           | 220  | Parity, mechanical checks, and self-review         |
-| Delivery             | 303  | Output conventions and the delivery report         |
-| Non-Goals            | 311  | Out-of-scope behaviors                             |
+| When This Applies    | 29   | Task classification and neighbor tasks             |
+| Parameter Resolution | 41   | Translate parameters and the acceptance gate       |
+| Detection            | 76   | Language, type, industry, and format-contract scan |
+| Rule Loading         | 109  | Ordered rule and contract-mapping loading          |
+| Translation Pass     | 121  | Terminology lock, chunked rendering, pass rules    |
+| Adapted Translation  | 206  | Adapted-fidelity rules and reporting               |
+| Validation           | 222  | Parity, mechanical checks, and self-review         |
+| Delivery             | 305  | Output conventions and the delivery report         |
+| Non-Goals            | 313  | Out-of-scope behaviors                             |
+
+Use the map to read the sections relevant to the task, unless the active procedure requires the whole file.
 
 ## When This Applies
 

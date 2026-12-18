@@ -20,27 +20,29 @@ The rules described below apply to this document itself as well.
 
 | Section                    | Line | What it covers                      |
 |----------------------------|------|-------------------------------------|
-| Document Structure         | 45   | Titles, purpose blocks, and layout  |
-| Headings                   | 63   | Capitalization and qualifiers       |
-| Section Numbering          | 95   | Numbered section policy             |
-| Table of Contents          | 107  | When to add a contents section      |
-| Paragraphs and Sentences   | 121  | Sentence structure                  |
-| Line Wrapping              | 141  | Logical lines and hard breaks       |
-| Lists                      | 167  | Bullets, numbering, and spacing     |
-| Blank Lines and Spacing    | 193  | Whitespace rules                    |
-| Code Blocks                | 207  | Fences, tags, and inline code       |
-| Inline Formatting          | 223  | Quotes, bold, and italics           |
-| Spaced Hyphens             | 239  | Asides, never joins clauses         |
-| Semicolons                 | 265  | Semicolon prohibition in prose      |
-| Special Characters         | 291  | Box-drawing and emoji               |
-| English Vocabulary         | 299  | Preferred terms and calques         |
-| Actionable Recommendations | 332  | Action, evidence, and verification  |
-| Dialect Consistency        | 346  | One spelling dialect per document   |
-| Tables                     | 397  | Source-width alignment rules        |
-| File Names                 | 529  | Naming new documentation files      |
-| Example                    | 541  | Correct and incorrect sample        |
-| File Maintenance           | 575  | Encoding and line-ending preserving |
-| Activation Phrases         | 585  | English trigger phrases by intent   |
+| Document Structure         | 47   | Titles, purpose blocks, and layout  |
+| Headings                   | 65   | Capitalization and qualifiers       |
+| Section Numbering          | 97   | Numbered section policy             |
+| Table of Contents          | 109  | When to add a contents section      |
+| Paragraphs and Sentences   | 127  | Sentence structure                  |
+| Line Wrapping              | 147  | Logical lines and hard breaks       |
+| Lists                      | 173  | Bullets, numbering, and spacing     |
+| Blank Lines and Spacing    | 199  | Whitespace rules                    |
+| Code Blocks                | 213  | Fences, tags, and inline code       |
+| Inline Formatting          | 229  | Quotes, bold, and italics           |
+| Spaced Hyphens             | 245  | Asides, never joins clauses         |
+| Semicolons                 | 271  | Semicolon prohibition in prose      |
+| Special Characters         | 297  | Box-drawing and emoji               |
+| English Vocabulary         | 305  | Preferred terms and calques         |
+| Actionable Recommendations | 338  | Action, evidence, and verification  |
+| Dialect Consistency        | 352  | One spelling dialect per document   |
+| Tables                     | 403  | Source-width alignment rules        |
+| File Names                 | 535  | Naming new documentation files      |
+| Example                    | 547  | Correct and incorrect sample        |
+| File Maintenance           | 581  | Encoding and line-ending preserving |
+| Activation Phrases         | 591  | English trigger phrases by intent   |
+
+Use the map to read the sections relevant to the task, unless the active procedure requires the whole file.
 
 ## Document Structure
 
@@ -111,6 +113,10 @@ By default, do not add a table of contents.
 Add a table of contents only on request and only when the document sections are numbered.
 
 A reference file longer than 300 lines may include a contents table even when its sections are not numbered.
+
+An agent-navigation contents map in a rule or reference file is operational metadata, not a reader-oriented table of contents.
+
+It may carry line-number anchors and concise read conditions when the owning skill's navigation policy requires them.
 
 Place it at the beginning of the document, directly after the optional document information section and the optional version history section.
 

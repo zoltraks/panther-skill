@@ -12,6 +12,19 @@ A root `README.md` serves as the entry point and delegates project rules to a gu
 
 Load this file when the task creates or edits documents inside such a project.
 
+## Contents
+
+| Section                      | Line |
+|------------------------------|------|
+| Detection                    | 28   |
+| Sources Of Truth             | 40   |
+| Directory Roles              | 50   |
+| Working Rules                | 74   |
+| Naming                       | 92   |
+| Document Types In This Scope | 108  |
+
+Read only the sections relevant to the task.
+
 ## Detection
 
 A repository matches this scope when it contains all of the following:

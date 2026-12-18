@@ -10,6 +10,20 @@ This file defines the describe procedure and the response style it produces.
 
 Follow it whenever the request asks to describe, summarize, or give an overview of a subject.
 
+## Contents
+
+| Section            | Line |
+|--------------------|------|
+| When This Applies  | 27   |
+| Collecting Content | 39   |
+| Length             | 51   |
+| Response Style     | 71   |
+| Lists              | 99   |
+| Output             | 113  |
+| Example            | 123  |
+
+Read only the sections relevant to the task.
+
 ## When This Applies
 
 The describe task activates on requests such as "describe", "describe shortly", "make a description", "summarize", "write a summary", "give an overview", "short description", "long description", "detailed description", "describe in detail", or "full description", including their equivalents declared in the matching `languages/` file.

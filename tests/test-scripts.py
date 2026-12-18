@@ -1117,15 +1117,64 @@ def verdict_regressions() -> int:
         base = Path(tmp)
         sub = base / "sub"
         sub.mkdir()
+        nested_parts = [
+            "# Fixture",
+            "",
+            "## Contents",
+            "",
+            "| Section         | Line |",
+            "|-----------------|------|",
+            "| Example Heading | 0    |",
+            "",
+            "## Setup",
+            "",
+            "````markdown",
+            "```markdown",
+            "## Example Heading",
+            "```",
+            "````",
+            "",
+            "## Example Heading",
+            "",
+            "Text.",
+        ]
+        nested_line = nested_parts.index("## Example Heading", 14) + 1
+        nested_parts[6] = f"| Example Heading | {nested_line}    |"
         files = {
             "clean.md": "# Fixture Title\n\nOne plain sentence describes the fixture.\n\nA second paragraph closes it.\n",
             "semicolon.md": "# Fixture Title\n\nOne clause ends here; another starts here.\n",
             "contents.md": VERDICT_CONTENTS,
             "shifted.md": shifted,
+            "nested.md": "\n".join(nested_parts) + "\n",
         }
         for name, text in files.items():
             with (sub / name).open("w", encoding="utf-8", newline="\n") as fh:
                 fh.write(text)
+        localized = base / "localized"
+        (localized / "languages").mkdir(parents=True)
+        (localized / "scripts").mkdir()
+        (localized / "SKILL.md").write_text("---\nname: localized-fixture\n---\n", encoding="utf-8", newline="\n")
+        es_parts = [
+            "# Fixture",
+            "",
+            "## Propósito",
+            "",
+            "Texto.",
+            "",
+            "## Tabla de contenidos",
+            "",
+            "| Section    | Line |",
+            "|------------|------|",
+            "| Estructura | 0    |",
+            "",
+            "## Estructura",
+            "",
+            "Texto.",
+        ]
+        es_line = es_parts.index("## Estructura") + 1
+        es_parts[10] = f"| Estructura | {es_line}    |"
+        (localized / "languages" / "es.md").write_text(
+            "\n".join(es_parts) + "\n", encoding="utf-8", newline="\n")
         cases = [
             ("check-document.py", [str(sub / "clean.md")], 0, None),
             ("check-document.py", [str(sub / "semicolon.md")], 1, "FAIL validate-document"),
@@ -1133,6 +1182,8 @@ def verdict_regressions() -> int:
             ("check-document.py", ["sub/clean.md", "--baseline", "sub/clean.md"], 0, "PASS diff-content"),
             ("check-contents.py", [str(sub / "contents.md")], 0, None),
             ("check-contents.py", [str(sub / "shifted.md")], 1, "its heading is at line 10"),
+            ("check-contents.py", [str(sub / "nested.md")], 0, None),
+            ("check-contents.py", [str(localized / "languages" / "es.md")], 0, "PASS 1 contents table(s) verified"),
         ]
         for script, args, expected, token in cases:
             try:

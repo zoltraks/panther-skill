@@ -20,27 +20,29 @@ Die unten beschriebenen Regeln gelten auch für dieses Dokument selbst.
 
 | Abschnitt                        | Zeile | Umfang                                          |
 |----------------------------------|-------|-------------------------------------------------|
-| Dokumentstruktur                 | 45    | Titel, Zweck und Aufbau des Dokuments           |
-| Überschriften                    | 63    | Groß- und Kleinschreibung sowie Qualifikatoren  |
-| Abschnittsnummerierung           | 95    | Regeln zur Nummerierung von Abschnitten         |
-| Regeln zum Inhaltsverzeichnis    | 107   | Wann ein Inhaltsverzeichnis eingefügt wird      |
-| Absätze und Sätze                | 121   | Aufbau von Sätzen und Absätzen                  |
-| Zeilenumbruch                    | 135   | Logische Zeilen und harte Zeilenumbrüche        |
-| Listen                           | 159   | Aufzählungszeichen, Nummerierung und Abstände   |
-| Leerzeilen und Abstände          | 181   | Regeln für Abstände                             |
-| Codeblöcke                       | 195   | Zäune, Sprachkennzeichnungen und Inline-Code    |
-| Inline-Formatierung              | 209   | Anführungszeichen, Fettung und Kursivierung     |
-| Semikolons                       | 225   | Verbot des Semikolons im Fließtext              |
-| Sonderzeichen                    | 251   | Rahmenzeichen und Emoji                         |
-| Deutscher Wortschatz             | 259   | Bevorzugte Begriffe und Übersetzungskalküle     |
-| Abschnittsnamen nach Dokumenttyp | 289   | Deutsche Abschnittsnamen und Elemente der Typen |
-| Dialektmerkmale                  | 636   | Kapitelnummerierung und Pseudo-Überschriften    |
-| Tabellen                         | 653   | Ausrichtung nach dem Quelltext                  |
-| Dateinamen                       | 771   | Benennung neuer Dokumentationsdateien           |
-| Beispiel                         | 783   | Richtiges und falsches Beispiel                 |
-| Dateipflege                      | 817   | Kodierung und Zeilenenden                       |
-| Aktualisierungsfrage             | 827   | Deutsche Formulierung der Aktualisierungsfrage  |
-| Aktivierungsphrasen              | 833   | Deutsche Phrasen und englische Entsprechungen   |
+| Dokumentstruktur                 | 47    | Titel, Zweck und Aufbau des Dokuments           |
+| Überschriften                    | 65    | Groß- und Kleinschreibung sowie Qualifikatoren  |
+| Abschnittsnummerierung           | 97    | Regeln zur Nummerierung von Abschnitten         |
+| Regeln zum Inhaltsverzeichnis    | 109   | Wann ein Inhaltsverzeichnis eingefügt wird      |
+| Absätze und Sätze                | 127   | Aufbau von Sätzen und Absätzen                  |
+| Zeilenumbruch                    | 141   | Logische Zeilen und harte Zeilenumbrüche        |
+| Listen                           | 165   | Aufzählungszeichen, Nummerierung und Abstände   |
+| Leerzeilen und Abstände          | 187   | Regeln für Abstände                             |
+| Codeblöcke                       | 201   | Zäune, Sprachkennzeichnungen und Inline-Code    |
+| Inline-Formatierung              | 215   | Anführungszeichen, Fettung und Kursivierung     |
+| Semikolons                       | 231   | Verbot des Semikolons im Fließtext              |
+| Sonderzeichen                    | 257   | Rahmenzeichen und Emoji                         |
+| Deutscher Wortschatz             | 265   | Bevorzugte Begriffe und Übersetzungskalküle     |
+| Abschnittsnamen nach Dokumenttyp | 295   | Deutsche Abschnittsnamen und Elemente der Typen |
+| Dialektmerkmale                  | 642   | Kapitelnummerierung und Pseudo-Überschriften    |
+| Tabellen                         | 659   | Ausrichtung nach dem Quelltext                  |
+| Dateinamen                       | 777   | Benennung neuer Dokumentationsdateien           |
+| Beispiel                         | 789   | Richtiges und falsches Beispiel                 |
+| Dateipflege                      | 823   | Kodierung und Zeilenenden                       |
+| Aktualisierungsfrage             | 833   | Deutsche Formulierung der Aktualisierungsfrage  |
+| Aktivierungsphrasen              | 839   | Deutsche Phrasen und englische Entsprechungen   |
+
+Nutze die Übersicht, um die für die Aufgabe relevanten Abschnitte zu lesen, es sei denn, das aktive Verfahren erfordert die gesamte Datei.
 
 ## Dokumentstruktur
 
@@ -111,6 +113,10 @@ Füge standardmäßig kein Inhaltsverzeichnis hinzu.
 Füge ein Inhaltsverzeichnis nur auf Anfrage ein und nur dann, wenn die Abschnitte des Dokuments nummeriert sind.
 
 Eine Referenzdatei mit mehr als 300 Zeilen darf ein Inhaltsverzeichnis auch ohne Abschnittsnummerierung enthalten.
+
+Eine Agenten-Navigationsübersicht in einer Regel- oder Referenzdatei gehört zu den operativen Metadaten und nicht zum leserorientierten Inhaltsverzeichnis.
+
+Sie darf Anker mit Zeilennummern und knappe Lesebedingungen enthalten, wenn die Navigationsrichtlinie des zugehörigen Skills dies verlangt.
 
 Platziere es am Anfang des Dokuments, unmittelbar nach dem optionalen Abschnitt Dokumentinformationen und dem optionalen Abschnitt Versionsverlauf.
 

@@ -10,6 +10,26 @@ This file defines the derive procedure.
 
 Follow it whenever the request asks to produce a new file that compresses or extends an existing document.
 
+## Contents
+
+| Section               | Line |
+|-----------------------|------|
+| When This Applies     | 33   |
+| Derivation Roles      | 49   |
+| Parameter Resolution  | 62   |
+| Source Reading        | 80   |
+| Derivation Contract   | 92   |
+| Compression Tiers     | 102  |
+| Compression Rules     | 120  |
+| Continuation Contract | 129  |
+| Naming                | 139  |
+| Freshness And Renames | 155  |
+| Validation            | 165  |
+| Delivery              | 182  |
+| Non-Goals             | 190  |
+
+Read only the sections relevant to the task.
+
 ## When This Applies
 
 The derive task activates on requests such as "summarize this document to a file", "write a brief of this document", "abridge this document", "write a supplement", or their equivalents declared in the matching `languages/` file.

@@ -18,15 +18,17 @@ The `languages/` files themselves follow that baseline.
 
 | Section                    | Line | What it covers                                  |
 |----------------------------|------|-------------------------------------------------|
-| Document Structure         | 31   | Titles, purpose blocks, and contents tables     |
-| Paragraphs And Wrapping    | 93   | Sentence structure and line width               |
-| Headings And Lists         | 121  | Heading depth, lists, and spacing               |
-| Code And Inline Formatting | 169  | Fences, code spans, and semicolons              |
-| Tables                     | 276  | Source-width alignment and automated formatting |
-| Characters And Language    | 450  | Box-drawing, emoji, and per-language rules      |
-| File References            | 476  | Relative paths and localized resources          |
-| Skill Requirements         | 503  | Frontmatter and progressive disclosure          |
-| Maintenance                | 559  | Pointer to the skill extension rules            |
+| Document Structure         | 33   | Titles, purpose blocks, and contents tables     |
+| Paragraphs And Wrapping    | 95   | Sentence structure and line width               |
+| Headings And Lists         | 123  | Heading depth, lists, and spacing               |
+| Code And Inline Formatting | 171  | Fences, code spans, and semicolons              |
+| Tables                     | 278  | Source-width alignment and automated formatting |
+| Characters And Language    | 452  | Box-drawing, emoji, and per-language rules      |
+| File References            | 478  | Relative paths and localized resources          |
+| Skill Requirements         | 505  | Frontmatter and progressive disclosure          |
+| Maintenance                | 561  | Pointer to the skill extension rules            |
+
+Use the map to read the sections relevant to the task, unless the active procedure requires the whole file.
 
 ## Document Structure
 

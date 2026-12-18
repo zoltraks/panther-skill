@@ -12,6 +12,20 @@ The Markdown conventions of the language baseline - headings, sentence-per-parag
 
 What carries over is the skill's core contract: plain-text readability, encoding and line-ending preservation, minimal diffs, and no invented content.
 
+## Contents
+
+| Section                           | Line |
+|-----------------------------------|------|
+| When To Use                       | 29   |
+| Document Shape                    | 43   |
+| Syntax Rules                      | 58   |
+| Editing Existing Files            | 73   |
+| Validation                        | 83   |
+| Deltas From The Language Baseline | 96   |
+| Section Names                     | 104  |
+
+Read only the sections relevant to the task.
+
 ## When To Use
 
 Use for `.yaml` and `.yml` files: configuration files, OpenAPI and AsyncAPI specifications, CI/CD pipelines, container manifests, Ansible playbooks, and similar data documents.

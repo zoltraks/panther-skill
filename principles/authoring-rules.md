@@ -12,6 +12,25 @@ Apply them to every section of every document produced by this skill.
 
 If a requested change conflicts with these rules and the user has not explicitly overridden them, keep the rule and flag the conflict.
 
+## Contents
+
+| Section                            | Line |
+|------------------------------------|------|
+| Named Operations                   | 34   |
+| Plain Text First                   | 48   |
+| The Document's Own Conventions Win | 68   |
+| Minimal Diff                       | 88   |
+| Intentional Variance               | 96   |
+| Scripted Bulk Edits                | 106  |
+| No Production Metadata             | 122  |
+| Explicit Unknowns                  | 130  |
+| Default Structure                  | 145  |
+| Language Authority                 | 157  |
+| Characters And Formatting          | 169  |
+| Encoding And Bytes                 | 193  |
+
+Read only the sections relevant to the task.
+
 ## Named Operations
 
 A file changes only on a request that names the operation and the target - "align the tables in SPEC.md" instructs, "use the skill" does not.

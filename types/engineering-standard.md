@@ -12,6 +12,21 @@ It is written for two audiences: humans who review the rules, and AI coding agen
 
 Standards stack in layers: a general language standard applies first, a category standard extends or overrides it for a framework or purpose, and project rules outrank both.
 
+## Contents
+
+| Section                           | Line |
+|-----------------------------------|------|
+| When To Use                       | 30   |
+| Structure                         | 44   |
+| Layering                          | 68   |
+| Writing Rules                     | 82   |
+| Verification Table                | 94   |
+| Definition Of Done                | 102  |
+| Deltas From The Language Baseline | 106  |
+| Section Names                     | 113  |
+
+Read only the sections relevant to the task.
+
 ## When To Use
 
 Use for language, framework, or cross-cutting standards that must stay portable across projects and composable in layers.

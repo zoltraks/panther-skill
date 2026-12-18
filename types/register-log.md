@@ -6,6 +6,18 @@
 
 > **Key items:** ID prefixes, status lifecycles, scoring definitions, append-only entries, one owner per entry.
 
+## Contents
+
+| Section                           | Line |
+|-----------------------------------|------|
+| When To Use                       | 21   |
+| Kinds                             | 45   |
+| Structure                         | 61   |
+| Deltas From The Language Baseline | 69   |
+| Section Names                     | 84   |
+
+Read only the sections relevant to the task.
+
 ## When To Use
 
 Use for the PMBOK register and log family:

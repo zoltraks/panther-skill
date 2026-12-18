@@ -14,6 +14,19 @@ This file defines how to read and minimally edit `.rst` files in that situation.
 
 Load it when the task touches an `.rst` file, or when a scope file delegates to it.
 
+## Contents
+
+| Section                   | Line |
+|---------------------------|------|
+| The Minimal-Edit Contract | 30   |
+| Heading Underlines        | 42   |
+| Directives                | 64   |
+| Toctree Entries           | 92   |
+| Inline Markup             | 102  |
+| Detection Signals         | 113  |
+
+Read only the sections relevant to the task.
+
 ## The Minimal-Edit Contract
 
 Author document content in Markdown files only.

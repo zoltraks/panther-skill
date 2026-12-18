@@ -20,28 +20,30 @@ Zasady opisane poniżej stosują się również do samego tego dokumentu.
 
 | Sekcja                             | Wiersz | Zakres                                        |
 |------------------------------------|--------|-----------------------------------------------|
-| Struktura dokumentu                | 46     | Tytuł, cel i układ dokumentu                  |
-| Nagłówki                           | 64     | Wielkość liter i kwalifikatory                |
-| Numeracja sekcji                   | 96     | Zasady numerowania sekcji                     |
-| Zasady spisu treści                | 108    | Kiedy dodawać spis treści                     |
-| Akapity i zdania                   | 122    | Budowa akapitów i konstrukcja zdania          |
-| Zawijanie wierszy                  | 166    | Wiersze logiczne i twarde łamania             |
-| Listy                              | 190    | Punktory, numeracja i odstępy                 |
-| Puste wiersze i odstępy            | 212    | Zasady odstępów                               |
-| Bloki kodu                         | 226    | Ogrodzenia, znaczniki i kod liniowy           |
-| Formatowanie w treści              | 240    | Cudzysłowy, pogrubienia i kursywa             |
-| Średniki                           | 266    | Zakaz średników i zdań sklejonych przecinkiem |
-| Znaki specjalne                    | 294    | Znaki ramek, emoji i znaki specjalne          |
-| Słownictwo polskie                 | 312    | Preferowane terminy i kalki                   |
-| Nazwy sekcji według typu dokumentu | 471    | Polskie nazwy sekcji i elementy typów         |
-| Cechy dialektów                    | 818    | Numeracja rozdziałów i pseudo-nagłówki        |
-| Tabele                             | 835    | Wyrównanie według źródła                      |
-| Nazwy plików                       | 953    | Nazywanie nowych plików dokumentacji          |
-| Przykład                           | 965    | Przykład poprawny i niepoprawny               |
-| Kontrola przed dostarczeniem       | 999    | Kontrole językowe przed dostarczeniem         |
-| Utrzymanie plików                  | 1009   | Kodowanie i złamania wierszy                  |
-| Pytanie o aktualizację             | 1019   | Polskie brzmienie pytania o aktualizację      |
-| Frazy aktywujące                   | 1025   | Polskie frazy i ich angielskie odpowiedniki   |
+| Struktura dokumentu                | 48     | Tytuł, cel i układ dokumentu                  |
+| Nagłówki                           | 66     | Wielkość liter i kwalifikatory                |
+| Numeracja sekcji                   | 98     | Zasady numerowania sekcji                     |
+| Zasady spisu treści                | 110    | Kiedy dodawać spis treści                     |
+| Akapity i zdania                   | 128    | Budowa akapitów i konstrukcja zdania          |
+| Zawijanie wierszy                  | 172    | Wiersze logiczne i twarde łamania             |
+| Listy                              | 196    | Punktory, numeracja i odstępy                 |
+| Puste wiersze i odstępy            | 218    | Zasady odstępów                               |
+| Bloki kodu                         | 232    | Ogrodzenia, znaczniki i kod liniowy           |
+| Formatowanie w treści              | 246    | Cudzysłowy, pogrubienia i kursywa             |
+| Średniki                           | 272    | Zakaz średników i zdań sklejonych przecinkiem |
+| Znaki specjalne                    | 300    | Znaki ramek, emoji i znaki specjalne          |
+| Słownictwo polskie                 | 318    | Preferowane terminy i kalki                   |
+| Nazwy sekcji według typu dokumentu | 477    | Polskie nazwy sekcji i elementy typów         |
+| Cechy dialektów                    | 824    | Numeracja rozdziałów i pseudo-nagłówki        |
+| Tabele                             | 841    | Wyrównanie według źródła                      |
+| Nazwy plików                       | 959    | Nazywanie nowych plików dokumentacji          |
+| Przykład                           | 971    | Przykład poprawny i niepoprawny               |
+| Kontrola przed dostarczeniem       | 1005   | Kontrole językowe przed dostarczeniem         |
+| Utrzymanie plików                  | 1015   | Kodowanie i złamania wierszy                  |
+| Pytanie o aktualizację             | 1025   | Polskie brzmienie pytania o aktualizację      |
+| Frazy aktywujące                   | 1031   | Polskie frazy i ich angielskie odpowiedniki   |
+
+Korzystaj ze spisu, aby czytać sekcje istotne dla zadania, chyba że aktywna procedura wymaga całego pliku.
 
 ## Struktura dokumentu
 
@@ -112,6 +114,10 @@ Domyślnie nie dodawaj spisu treści.
 Spis treści dodawaj tylko na żądanie i tylko wtedy, gdy sekcje dokumentu są numerowane.
 
 Plik referencyjny dłuższy niż 300 wierszy może zawierać spis treści nawet bez numerowania sekcji.
+
+Mapa nawigacji agenta w pliku reguł lub referencji pełni funkcję operacyjnych metadanych, a nie spisu treści dla czytelnika.
+
+Może zawierać kotwice z numerami wierszy i zwięzłe warunki odczytu, gdy wymaga tego polityka nawigacji właścicielskiej umiejętności.
 
 Umieszczaj go na początku dokumentu, bezpośrednio po opcjonalnej sekcji informacji o dokumencie i opcjonalnej sekcji historii wersji.
 

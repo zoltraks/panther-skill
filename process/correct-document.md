@@ -12,6 +12,27 @@ It modifies the target document, never a resolved source.
 
 Use it when the request asks to correct, fix, or proofread a document's formatting, sections, language, or style.
 
+## Contents
+
+| Section                         | Line |
+|---------------------------------|------|
+| When This Applies               | 36   |
+| Target Resolution               | 50   |
+| Governing Rules                 | 60   |
+| Detection And Source Resolution | 70   |
+| Correction Classes              | 80   |
+| Check Pass                      | 104  |
+| Translation-Quality Layer       | 125  |
+| Plan Confirmation               | 145  |
+| Correction Pass                 | 155  |
+| Fidelity Proposals              | 177  |
+| Validation                      | 187  |
+| Report                          | 203  |
+| Non-Goals                       | 216  |
+| Mechanical Repair Pass          | 228  |
+
+Read only the sections relevant to the task.
+
 ## When This Applies
 
 The correction task activates on requests such as "correct this document", "fix the errors in this document", "proofread this file", "correct the grammar", "fix the typos", or their localized equivalents declared in the matching `languages/` file.

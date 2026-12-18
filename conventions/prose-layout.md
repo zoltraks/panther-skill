@@ -15,6 +15,23 @@ The core rule: never assume a layout.
 
 Detect it on existing documents, resolve it through parameters on new ones.
 
+## Contents
+
+| Section           | Line |
+|-------------------|------|
+| The Conventions   | 35   |
+| Flowing           | 62   |
+| Separated         | 78   |
+| Bounded           | 95   |
+| Justified         | 114  |
+| Detection         | 127  |
+| Mixed Documents   | 149  |
+| Wrap Is A Feature | 160  |
+| New Documents     | 170  |
+| Tooling Map       | 178  |
+
+Read only the sections relevant to the task.
+
 ## The Conventions
 
 The layout model has two axes.

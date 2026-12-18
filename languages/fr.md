@@ -20,27 +20,29 @@ Les règles décrites ci-dessous s'appliquent également à ce document lui-mêm
 
 | Section                               | Ligne | Contenu                                             |
 |---------------------------------------|-------|-----------------------------------------------------|
-| Structure du document                 | 45    | Titre, objet et plan du document                    |
-| Titres                                | 63    | Casse et qualificatifs                              |
-| Numérotation des sections             | 95    | Règles de numérotation des sections                 |
-| Règles du sommaire                    | 107   | Quand insérer un sommaire                           |
-| Paragraphes et phrases                | 121   | Construction des phrases et des paragraphes         |
-| Retour à la ligne                     | 135   | Lignes logiques et sauts de ligne forcés            |
-| Listes                                | 159   | Puces, numérotation et espacements                  |
-| Lignes vides et espacements           | 181   | Règles d'espacement                                 |
-| Blocs de code                         | 195   | Délimiteurs, marqueurs de langage et code en ligne  |
-| Mise en forme en ligne                | 209   | Guillemets, gras et italique                        |
-| Points-virgules                       | 229   | Interdiction du point-virgule dans le texte         |
-| Caractères spéciaux                   | 255   | Caractères de cadres et emoji                       |
-| Vocabulaire français                  | 263   | Termes préférés et calques                          |
-| Noms de sections par type de document | 293   | Noms de sections et éléments des types              |
-| Particularités typographiques         | 640   | Numérotation des chapitres et pseudo-titres         |
-| Tableaux                              | 657   | Alignement selon le texte source                    |
-| Noms de fichiers                      | 775   | Nommage des nouveaux fichiers de documentation      |
-| Exemple                               | 787   | Exemple correct et exemple incorrect                |
-| Maintenance des fichiers              | 821   | Encodage et fins de ligne                           |
-| Question de mise à jour               | 831   | Formulation française de la question de mise à jour |
-| Phrases d'activation                  | 837   | Phrases françaises et équivalents anglais           |
+| Structure du document                 | 47    | Titre, objet et plan du document                    |
+| Titres                                | 65    | Casse et qualificatifs                              |
+| Numérotation des sections             | 97    | Règles de numérotation des sections                 |
+| Règles du sommaire                    | 109   | Quand insérer un sommaire                           |
+| Paragraphes et phrases                | 127   | Construction des phrases et des paragraphes         |
+| Retour à la ligne                     | 141   | Lignes logiques et sauts de ligne forcés            |
+| Listes                                | 165   | Puces, numérotation et espacements                  |
+| Lignes vides et espacements           | 187   | Règles d'espacement                                 |
+| Blocs de code                         | 201   | Délimiteurs, marqueurs de langage et code en ligne  |
+| Mise en forme en ligne                | 215   | Guillemets, gras et italique                        |
+| Points-virgules                       | 235   | Interdiction du point-virgule dans le texte         |
+| Caractères spéciaux                   | 261   | Caractères de cadres et emoji                       |
+| Vocabulaire français                  | 269   | Termes préférés et calques                          |
+| Noms de sections par type de document | 299   | Noms de sections et éléments des types              |
+| Particularités typographiques         | 646   | Numérotation des chapitres et pseudo-titres         |
+| Tableaux                              | 663   | Alignement selon le texte source                    |
+| Noms de fichiers                      | 781   | Nommage des nouveaux fichiers de documentation      |
+| Exemple                               | 793   | Exemple correct et exemple incorrect                |
+| Maintenance des fichiers              | 827   | Encodage et fins de ligne                           |
+| Question de mise à jour               | 837   | Formulation française de la question de mise à jour |
+| Phrases d'activation                  | 843   | Phrases françaises et équivalents anglais           |
+
+Utilisez le sommaire pour lire les sections pertinentes pour la tâche, sauf si la procédure active exige le fichier complet.
 
 ## Structure du document
 
@@ -111,6 +113,10 @@ N'ajoutez pas de sommaire par défaut.
 N'insérez un sommaire que sur demande et seulement si les sections du document sont numérotées.
 
 Un fichier de référence de plus de 300 lignes peut contenir un sommaire même sans numérotation des sections.
+
+Un sommaire de navigation d'agent dans un fichier de règles ou de référence relève des métadonnées opérationnelles, et non du sommaire destiné au lecteur.
+
+Il peut contenir des ancres avec numéros de ligne et des conditions de lecture concises lorsque la politique de navigation de la compétence propriétaire l'exige.
 
 Placez-le au début du document, immédiatement après la section optionnelle Informations du document et la section optionnelle Historique des versions.
 

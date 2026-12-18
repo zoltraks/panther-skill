@@ -13,6 +13,24 @@ They verify that the document's own conventions were preserved rather than norma
 
 Fix every failure, or report it to the user with a reason.
 
+## Contents
+
+| Section           | Line |
+|-------------------|------|
+| Structure         | 34   |
+| Spacing           | 46   |
+| Characters        | 58   |
+| Lists And Code    | 71   |
+| Tables            | 82   |
+| Language          | 94   |
+| Consistency       | 105  |
+| File Properties   | 117  |
+| Embedded Payloads | 123  |
+| Project Scope     | 130  |
+| Final Pass        | 138  |
+
+Read only the sections relevant to the task.
+
 ## Structure
 
 - The document has exactly one H1 title, unless the type or the existing convention says otherwise (for example, notes may omit it, numbered-chapter documents use one H1 per chapter).

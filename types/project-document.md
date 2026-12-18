@@ -10,6 +10,19 @@ A project document describes how a system should be built and how it should beha
 
 Typical titles: `Project Specification`.
 
+## Contents
+
+| Section                           | Line |
+|-----------------------------------|------|
+| When To Use                       | 26   |
+| Structure                         | 38   |
+| Requirements And Decision Tables  | 76   |
+| Deltas From The Language Baseline | 89   |
+| PMBOK Artifact Mapping            | 97   |
+| Section Names                     | 119  |
+
+Read only the sections relevant to the task.
+
 ## When To Use
 
 Use for project specifications, solution designs, and architecture documents that define a system's structure, requirements, and conventions.

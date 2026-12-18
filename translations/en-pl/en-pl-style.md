@@ -14,23 +14,25 @@ This file governs how English sentences reshape into natural Polish at the claus
 
 | Section                         | Line | What it covers                           |
 |---------------------------------|------|------------------------------------------|
-| When To Load                    | 35   | Loading order inside translate and audit |
-| Aspect And Voice                | 41   | Resultative versus stative passive       |
-| Actor And Verb Choice           | 53   | Personification and actor verbs          |
-| Fixed Idioms                    | 79   | Idiom-to-phrase mappings                 |
-| Correlative Frames              | 88   | Paired conjunctions                      |
-| Enumeration Punctuation         | 94   | Comma use inside enumerations            |
-| Dash Splices                    | 100  | Clause splices that read as calques      |
-| Hedged Verdicts                 | 117  | Report hedging constructions             |
-| Meaning Over Word Order         | 123  | Meaning priority over surface order      |
-| Metaphors Translate By Function | 139  | Resolving metaphors to their function    |
-| Modality                        | 149  | Obligation, permission, recommendation   |
-| Conditions And Exceptions       | 164  | Conditional and exception markers        |
-| Enumeration Logic               | 170  | Shared-verdict enumeration rules         |
-| Imperative Voice                | 185  | Command mood rendering                   |
-| Verbs Before Nominalizations    | 201  | Verb preference over noun forms          |
-| Calque Classes                  | 215  | Systematic literal-translation defects   |
-| Example                         | 226  | Correct and incorrect sample             |
+| When To Load                    | 37   | Loading order inside translate and audit |
+| Aspect And Voice                | 43   | Resultative versus stative passive       |
+| Actor And Verb Choice           | 55   | Personification and actor verbs          |
+| Fixed Idioms                    | 81   | Idiom-to-phrase mappings                 |
+| Correlative Frames              | 90   | Paired conjunctions                      |
+| Enumeration Punctuation         | 96   | Comma use inside enumerations            |
+| Dash Splices                    | 102  | Clause splices that read as calques      |
+| Hedged Verdicts                 | 119  | Report hedging constructions             |
+| Meaning Over Word Order         | 125  | Meaning priority over surface order      |
+| Metaphors Translate By Function | 141  | Resolving metaphors to their function    |
+| Modality                        | 151  | Obligation, permission, recommendation   |
+| Conditions And Exceptions       | 166  | Conditional and exception markers        |
+| Enumeration Logic               | 172  | Shared-verdict enumeration rules         |
+| Imperative Voice                | 187  | Command mood rendering                   |
+| Verbs Before Nominalizations    | 203  | Verb preference over noun forms          |
+| Calque Classes                  | 217  | Systematic literal-translation defects   |
+| Example                         | 228  | Correct and incorrect sample             |
+
+Use the map to read the sections relevant to the task, unless the active procedure requires the whole file.
 
 ## When To Load
 

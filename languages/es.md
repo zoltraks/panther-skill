@@ -20,27 +20,29 @@ Las reglas descritas a continuación se aplican también a este propio documento
 
 | Sección                                    | Línea | Contenido                                               |
 |--------------------------------------------|-------|---------------------------------------------------------|
-| Estructura del documento                   | 45    | Título, propósito y esquema del documento               |
-| Títulos                                    | 63    | Capitalización y calificadores                          |
-| Numeración de las secciones                | 95    | Reglas de numeración de las secciones                   |
-| Reglas de la tabla de contenidos           | 107   | Cuándo insertar una tabla de contenidos                 |
-| Párrafos y frases                          | 121   | Construcción de frases y párrafos                       |
-| Salto de línea                             | 135   | Líneas lógicas y saltos de línea forzados               |
-| Listas                                     | 159   | Viñetas, numeración y espaciado                         |
-| Líneas en blanco y espaciado               | 181   | Reglas de espaciado                                     |
-| Bloques de código                          | 195   | Delimitadores, marcadores de lenguaje y código en línea |
-| Formato en línea                           | 209   | Comillas, negrita y cursiva                             |
-| Punto y coma                               | 227   | Prohibición del punto y coma en el texto                |
-| Caracteres especiales                      | 253   | Caracteres de cuadros y emoji                           |
-| Vocabulario español                        | 261   | Términos preferidos y calcos                            |
-| Nombres de secciones por tipo de documento | 291   | Nombres de secciones y elementos de los tipos           |
-| Rasgos tipográficos propios                | 638   | Numeración de capítulos y pseudotítulos                 |
-| Tablas                                     | 655   | Alineación según el texto fuente                        |
-| Nombres de archivos                        | 773   | Denominación de los nuevos archivos de documentación    |
-| Ejemplo                                    | 785   | Ejemplo correcto y ejemplo incorrecto                   |
-| Mantenimiento de los archivos              | 819   | Codificación y fines de línea                           |
-| Pregunta de actualización                  | 829   | Formulación española de la pregunta de actualización    |
-| Frases de activación                       | 835   | Frases españolas y equivalentes ingleses                |
+| Estructura del documento                   | 47    | Título, propósito y esquema del documento               |
+| Títulos                                    | 65    | Capitalización y calificadores                          |
+| Numeración de las secciones                | 97    | Reglas de numeración de las secciones                   |
+| Reglas de la tabla de contenidos           | 109   | Cuándo insertar una tabla de contenidos                 |
+| Párrafos y frases                          | 127   | Construcción de frases y párrafos                       |
+| Salto de línea                             | 141   | Líneas lógicas y saltos de línea forzados               |
+| Listas                                     | 165   | Viñetas, numeración y espaciado                         |
+| Líneas en blanco y espaciado               | 187   | Reglas de espaciado                                     |
+| Bloques de código                          | 201   | Delimitadores, marcadores de lenguaje y código en línea |
+| Formato en línea                           | 215   | Comillas, negrita y cursiva                             |
+| Punto y coma                               | 233   | Prohibición del punto y coma en el texto                |
+| Caracteres especiales                      | 259   | Caracteres de cuadros y emoji                           |
+| Vocabulario español                        | 267   | Términos preferidos y calcos                            |
+| Nombres de secciones por tipo de documento | 297   | Nombres de secciones y elementos de los tipos           |
+| Rasgos tipográficos propios                | 644   | Numeración de capítulos y pseudotítulos                 |
+| Tablas                                     | 661   | Alineación según el texto fuente                        |
+| Nombres de archivos                        | 779   | Denominación de los nuevos archivos de documentación    |
+| Ejemplo                                    | 791   | Ejemplo correcto y ejemplo incorrecto                   |
+| Mantenimiento de los archivos              | 825   | Codificación y fines de línea                           |
+| Pregunta de actualización                  | 835   | Formulación española de la pregunta de actualización    |
+| Frases de activación                       | 841   | Frases españolas y equivalentes ingleses                |
+
+Utilice la tabla para leer las secciones relevantes para la tarea, salvo que el procedimiento activo exija el archivo completo.
 
 ## Estructura del documento
 
@@ -111,6 +113,10 @@ No añada una tabla de contenidos por defecto.
 Inserte una tabla de contenidos solo cuando se pida y solo si las secciones del documento están numeradas.
 
 Un archivo de referencia de más de 300 líneas puede contener una tabla de contenidos incluso sin numeración de secciones.
+
+Una tabla de navegación de agente en un archivo de reglas o referencias pertenece a los metadatos operativos, no a la tabla de contenidos destinada al lector.
+
+Puede contener anclajes con números de línea y condiciones de lectura concisas cuando la política de navegación de la habilidad propietaria lo exija.
 
 Colóquela al principio del documento, inmediatamente después de la sección opcional Información del documento y de la sección opcional Historial de versiones.
 

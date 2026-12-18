@@ -14,11 +14,13 @@ Apply it for Polish to English translate tasks, per `process/translate-document.
 
 | Section        | Line | What it covers                                      |
 |----------------|------|-----------------------------------------------------|
-| Domain Signals | 23   | Activation conditions for this glossary             |
-| Terminology    | 32   | Recurring Polish terms and preferred English forms  |
-| Context Forms  | 290  | Context-dependent renderings                        |
-| Calque Traps   | 324  | Forbidden literal renderings and their replacements |
-| Untranslated   | 350  | Loanwords and identifiers rendered back to English  |
+| Domain Signals | 25   | Activation conditions for this glossary             |
+| Terminology    | 34   | Recurring Polish terms and preferred English forms  |
+| Context Forms  | 292  | Context-dependent renderings                        |
+| Calque Traps   | 326  | Forbidden literal renderings and their replacements |
+| Untranslated   | 352  | Loanwords and identifiers rendered back to English  |
+
+Use the map to read the sections relevant to the task, unless the active procedure requires the whole file.
 
 ## Domain Signals
 

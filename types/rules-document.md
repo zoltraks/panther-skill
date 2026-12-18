@@ -14,6 +14,20 @@ Every rule must be unambiguous and checkable.
 
 Typical shape: a document made of short imperative rules grouped by topic, with paired correct/incorrect examples - like this skill's own `docs/STYLE.md`.
 
+## Contents
+
+| Section                           | Line |
+|-----------------------------------|------|
+| When To Use                       | 31   |
+| Structure                         | 47   |
+| Writing Rules                     | 57   |
+| Audiences                         | 69   |
+| Examples                          | 79   |
+| Deltas From The Language Baseline | 101  |
+| Section Names                     | 107  |
+
+Read only the sections relevant to the task.
+
 ## When To Use
 
 Use for coding standards, documentation guidelines, workflow rules, review checklists, and agent instruction documents.

@@ -9,20 +9,22 @@
 
 | Section             | Line | What it covers                             |
 |---------------------|------|--------------------------------------------|
-| Overview            | 27   | What Panther is and what it produces       |
-| What The Skill Does | 45   | Authoring purpose and workflow             |
-| Installation        | 171  | How to add Panther to an agent environment |
-| Usage               | 238  | How agents activate and run the skill      |
-| Working Modes       | 248  | Interaction modes and the timing contract  |
-| Example Prompts     | 272  | Phrases the skill activates on             |
-| Workflow Diagrams   | 332  | ASCII and Mermaid diagrams of the pipeline |
-| Core Principles     | 469  | Convention preservation and minimal diffs  |
-| When To Use         | 477  | Supported requests and exclusions          |
-| What's Inside       | 519  | Rule files, templates, tools, and evals    |
-| Specification       | 722  | Agent Skills specification conformance     |
-| Verification        | 738  | Skill-maintenance checks                   |
-| License             | 752  | License for the skill itself               |
-| Credits             | 758  | Methodology and example sources            |
+| Overview            | 29   | What Panther is and what it produces       |
+| What The Skill Does | 47   | Authoring purpose and workflow             |
+| Installation        | 173  | How to add Panther to an agent environment |
+| Usage               | 240  | How agents activate and run the skill      |
+| Working Modes       | 250  | Interaction modes and the timing contract  |
+| Example Prompts     | 274  | Phrases the skill activates on             |
+| Workflow Diagrams   | 334  | ASCII and Mermaid diagrams of the pipeline |
+| Core Principles     | 471  | Convention preservation and minimal diffs  |
+| When To Use         | 479  | Supported requests and exclusions          |
+| What's Inside       | 521  | Rule files, templates, tools, and evals    |
+| Specification       | 724  | Agent Skills specification conformance     |
+| Verification        | 740  | Skill-maintenance checks                   |
+| License             | 754  | License for the skill itself               |
+| Credits             | 760  | Methodology and example sources            |
+
+Use the map to read the sections relevant to the task, unless the active procedure requires the whole file.
 
 ## Overview
 

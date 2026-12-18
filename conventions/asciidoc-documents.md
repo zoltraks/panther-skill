@@ -14,6 +14,21 @@ This file defines how to read and minimally edit `.adoc` files in that situation
 
 Load it when the task touches an `.adoc` file, or when a scope file delegates to it.
 
+## Contents
+
+| Section                        | Line |
+|--------------------------------|------|
+| The Minimal-Edit Contract      | 32   |
+| Title Markers                  | 44   |
+| Document Header And Attributes | 62   |
+| Admonitions                    | 78   |
+| Includes And Cross-References  | 101  |
+| Tables                         | 117  |
+| Inline Markup                  | 135  |
+| Detection Signals              | 146  |
+
+Read only the sections relevant to the task.
+
 ## The Minimal-Edit Contract
 
 Author document content in Markdown files only.

@@ -14,6 +14,24 @@ The operation changes Panther rule files only after extraction, verification, re
 
 It does not use the source to author, correct, audit, translate, or reformat a target document.
 
+## Contents
+
+| Section                           | Line |
+|-----------------------------------|------|
+| When This Applies                 | 35   |
+| Inputs                            | 56   |
+| Source Capture And Trust Boundary | 74   |
+| Extraction                        | 105  |
+| Verification And Reconciliation   | 146  |
+| Adoption Plan                     | 189  |
+| Approval                          | 220  |
+| Apply                             | 243  |
+| Validate                          | 256  |
+| Report                            | 280  |
+| What Does Not Apply               | 296  |
+
+Read only the sections relevant to the task.
+
 ## When This Applies
 
 Use this procedure when a request asks to transfer, extract, feed, learn, or adopt knowledge from a named source into `panther-skill` or into its document-production capabilities.

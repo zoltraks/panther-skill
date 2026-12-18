@@ -14,6 +14,20 @@ It carries triggers, mandatory questions, staged procedures, and a done-conditio
 
 Many such documents serve two audiences: human readers who review or maintain the document, and agents who execute it.
 
+## Contents
+
+| Section                           | Line |
+|-----------------------------------|------|
+| When To Use                       | 31   |
+| Audiences                         | 47   |
+| Structure                         | 59   |
+| Writing Rules                     | 72   |
+| Embedded Templates                | 100  |
+| Deltas From The Language Baseline | 106  |
+| Section Names                     | 113  |
+
+Read only the sections relevant to the task.
+
 ## When To Use
 
 Use for preparation and bootstrap documents, agent-operational procedures, and self-contained specifications that instruct an agent to set up, transform, or verify a project.

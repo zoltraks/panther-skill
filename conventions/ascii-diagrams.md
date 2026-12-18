@@ -10,6 +10,24 @@ This file defines how node-and-edge diagrams - process flows, pipelines, decisio
 
 Load it when a document contains or needs a diagram built from `┌ ─ ┐ │` and arrow characters, or when the request asks to draw, fix, or extend such a diagram.
 
+## Contents
+
+| Section                   | Line |
+|---------------------------|------|
+| When This Applies         | 31   |
+| Glyphs                    | 37   |
+| The Axis                  | 52   |
+| Boxes                     | 68   |
+| Content Alignment         | 85   |
+| Vertical Edges            | 95   |
+| Side Branches             | 105  |
+| Fan-Out Junctions         | 121  |
+| Example                   | 131  |
+| Editing Existing Diagrams | 181  |
+| Verification              | 193  |
+
+Read only the sections relevant to the task.
+
 ## When This Applies
 
 The rule covers box-drawing node-and-edge diagrams inside untagged fenced blocks, from vertical flows and horizontal chains to fan-outs and component layouts.

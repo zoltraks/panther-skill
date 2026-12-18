@@ -18,19 +18,21 @@ Detect it, preserve it, normalize only on explicit request.
 
 | Section                       | Line | What it covers                           |
 |-------------------------------|------|------------------------------------------|
-| Standard ATX                  | 35   | The default dialect                      |
-| Setext Headings               | 46   | Underlined headings                      |
-| Closed ATX                    | 66   | Trailing heading markers                 |
-| Numbered Chapters             | 78   | Chapter-numbered documents               |
-| Pandoc And Export Artifacts   | 112  | Converter-produced shapes                |
-| YAML Frontmatter              | 136  | Metadata blocks                          |
-| Mixed And Unknown Dialects    | 160  | Conflicting signals                      |
-| Embedded Payload Documents    | 168  | `markdown` fenced payloads               |
-| Wrapping Conventions          | 193  | The wrap axis                            |
-| Element-Level Conventions     | 209  | Per-element conventions and spacing axis |
-| Flush-Left Lazy Continuations | 229  | Column-0 list continuations              |
-| Blockquote Blocks             | 249  | Separate quote paragraphs                |
-| Detection Procedure           | 265  | Dialect census steps                     |
+| Standard ATX                  | 37   | The default dialect                      |
+| Setext Headings               | 48   | Underlined headings                      |
+| Closed ATX                    | 68   | Trailing heading markers                 |
+| Numbered Chapters             | 80   | Chapter-numbered documents               |
+| Pandoc And Export Artifacts   | 114  | Converter-produced shapes                |
+| YAML Frontmatter              | 138  | Metadata blocks                          |
+| Mixed And Unknown Dialects    | 162  | Conflicting signals                      |
+| Embedded Payload Documents    | 170  | `markdown` fenced payloads               |
+| Wrapping Conventions          | 195  | The wrap axis                            |
+| Element-Level Conventions     | 211  | Per-element conventions and spacing axis |
+| Flush-Left Lazy Continuations | 231  | Column-0 list continuations              |
+| Blockquote Blocks             | 251  | Separate quote paragraphs                |
+| Detection Procedure           | 267  | Dialect census steps                     |
+
+Use the map to read the sections relevant to the task, unless the active procedure requires the whole file.
 
 ## Standard ATX
 

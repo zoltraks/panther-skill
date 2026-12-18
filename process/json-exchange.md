@@ -12,14 +12,16 @@ This file defines how Panther exposes its intake questions as JSON and how it co
 
 | Section             | Line | What it covers                                        |
 |---------------------|------|-------------------------------------------------------|
-| When To Emit        | 24   | The JSON-request trigger and pending-only emission    |
-| JSON Mode Output    | 35   | JSON and diagnostic mode emission beside the prompts  |
-| Emitted Document    | 65   | Context fields, fixed key order, and parameter shapes |
-| Parameter Catalog   | 162  | Stable parameter ids per pending surface              |
-| Returned Document   | 206  | Answer formats and resolution rules                   |
-| Autonomous Surfaces | 261  | Auto-resolved gates emit as answered informational    |
-| Authority           | 269  | The exchange is presentation, not a change to gate    |
-| What Does Not Apply | 284  | Boundaries of the operation                           |
+| When To Emit        | 26   | The JSON-request trigger and pending-only emission    |
+| JSON Mode Output    | 37   | JSON and diagnostic mode emission beside the prompts  |
+| Emitted Document    | 67   | Context fields, fixed key order, and parameter shapes |
+| Parameter Catalog   | 164  | Stable parameter ids per pending surface              |
+| Returned Document   | 208  | Answer formats and resolution rules                   |
+| Autonomous Surfaces | 263  | Auto-resolved gates emit as answered informational    |
+| Authority           | 271  | The exchange is presentation, not a change to gate    |
+| What Does Not Apply | 286  | Boundaries of the operation                           |
+
+Use the map to read the sections relevant to the task, unless the active procedure requires the whole file.
 
 ## When To Emit
 

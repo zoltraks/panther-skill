@@ -14,6 +14,23 @@ It changes nothing in the audited location.
 
 Use it when the request asks to audit, check, review, or assess a document's formatting, structure, conformance, or content quality.
 
+## Contents
+
+| Section               | Line |
+|-----------------------|------|
+| Target Resolution     | 34   |
+| Governing Rules       | 44   |
+| Mechanical Checks     | 57   |
+| Structural Census     | 88   |
+| Convention Evaluation | 108  |
+| Content Review        | 126  |
+| Findings              | 142  |
+| Fix Plan              | 168  |
+| Report                | 191  |
+| Non-Goals             | 208  |
+
+Read only the sections relevant to the task.
+
 ## Target Resolution
 
 The target is the document named by the request.
