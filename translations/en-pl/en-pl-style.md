@@ -20,17 +20,17 @@ This file governs how English sentences reshape into natural Polish at the claus
 | Fixed Idioms                    | 81   | Idiom-to-phrase mappings                 |
 | Correlative Frames              | 90   | Paired conjunctions                      |
 | Enumeration Punctuation         | 96   | Comma use inside enumerations            |
-| Dash Splices                    | 102  | Clause splices that read as calques      |
-| Hedged Verdicts                 | 119  | Report hedging constructions             |
-| Meaning Over Word Order         | 125  | Meaning priority over surface order      |
-| Metaphors Translate By Function | 141  | Resolving metaphors to their function    |
-| Modality                        | 151  | Obligation, permission, recommendation   |
-| Conditions And Exceptions       | 166  | Conditional and exception markers        |
-| Enumeration Logic               | 172  | Shared-verdict enumeration rules         |
-| Imperative Voice                | 187  | Command mood rendering                   |
-| Verbs Before Nominalizations    | 203  | Verb preference over noun forms          |
-| Calque Classes                  | 217  | Systematic literal-translation defects   |
-| Example                         | 228  | Correct and incorrect sample             |
+| Dash Splices                    | 104  | Clause splices that read as calques      |
+| Hedged Verdicts                 | 121  | Report hedging constructions             |
+| Meaning Over Word Order         | 127  | Meaning priority over surface order      |
+| Metaphors Translate By Function | 143  | Resolving metaphors to their function    |
+| Modality                        | 153  | Obligation, permission, recommendation   |
+| Conditions And Exceptions       | 168  | Conditional and exception markers        |
+| Enumeration Logic               | 174  | Shared-verdict enumeration rules         |
+| Imperative Voice                | 189  | Command mood rendering                   |
+| Verbs Before Nominalizations    | 205  | Verb preference over noun forms          |
+| Calque Classes                  | 219  | Systematic literal-translation defects   |
+| Example                         | 230  | Correct and incorrect sample             |
 
 Use the map to read the sections relevant to the task, unless the active procedure requires the whole file.
 
@@ -97,7 +97,9 @@ The comma belongs after the frame word `tym` or `tego`, not before it.
 
 A comma-separated enumeration of noun phrases is legal Polish - the bare-comma ban in `languages/pl.md` targets independent clauses only.
 
-An enumeration longer than four members or carrying nested items moves into a bullet list, per the same baseline.
+An enumeration longer than four members or carrying nested items moves into a bullet list only when the requested fidelity permits structural adaptation.
+
+A faithful translation keeps a source inline enumeration inline - the baseline's bullet-list preference never overrides one-to-one structure by itself.
 
 ## Dash Splices
 

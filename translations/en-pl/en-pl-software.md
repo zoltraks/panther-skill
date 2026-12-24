@@ -16,9 +16,9 @@ Apply it for English to Polish translate tasks, per `process/translate-document.
 |----------------|------|-----------------------------------------------------|
 | Domain Signals | 25   | Activation conditions for this glossary             |
 | Terminology    | 35   | Recurring English terms and preferred Polish forms  |
-| Context Forms  | 420  | Context-dependent renderings                        |
-| Calque Traps   | 526  | Forbidden literal renderings and their replacements |
-| Untranslated   | 696  | Loanwords and identifiers kept in English form      |
+| Context Forms  | 430  | Context-dependent renderings                        |
+| Calque Traps   | 555  | Forbidden literal renderings and their replacements |
+| Untranslated   | 725  | Loanwords and identifiers kept in English form      |
 
 Use the map to read the sections relevant to the task, unless the active procedure requires the whole file.
 
@@ -76,6 +76,7 @@ A resolved format contract may pin a register-specific form that diverges from t
 | baseline verification             | weryfikacja stanu wyjściowego                                         |
 | beachhead                         | przyczółek                                                            |
 | bloatware                         | balast OEM / balast producenta                                        |
+| boot code                         | kod rozruchowy                                                        |
 | branch                            | gałąź                                                                 |
 | breadcrumb                        | nawigacja okruszkowa                                                  |
 | breaking change                   | zmiana niezgodna wstecz                                               |
@@ -155,6 +156,7 @@ A resolved format contract may pin a register-specific form that diverges from t
 | draft                             | wersja robocza                                                        |
 | drift                             | narastająca rozbieżność / odchylenie                                  |
 | drop (a file)                     | upuścić (plik)                                                        |
+| duplicated                        | powielony                                                             |
 | dynamic testing                   | testowanie dynamiczne                                                 |
 | dynamic verification              | weryfikacja dynamiczna                                                |
 | embedded repository               | dołączone repozytorium                                                |
@@ -183,11 +185,13 @@ A resolved format contract may pin a register-specific form that diverges from t
 | feature                           | funkcja                                                               |
 | feature envy                      | metoda nadmiernie korzystająca z danych innego obiektu (Feature Envy) |
 | file-based                        | oparty o pliki                                                        |
+| filename                          | nazwa pliku                                                           |
 | final candidate                   | ostateczna wersja zmian                                               |
 | finding                           | ustalenie                                                             |
 | finding register                  | rejestr ustaleń                                                       |
 | findings appendix                 | załącznik ustaleń                                                     |
 | fix                               | poprawka                                                              |
+| fixture                           | mechanizm przygotowujący stan testowy (fixture)                       |
 | floating promise                  | obiekt Promise pozostawiony bez oczekiwania na wynik                  |
 | forensic                          | śledczy / materiałów dowodowych                                       |
 | focused tests                     | testy dotyczące zmienionego zakresu                                   |
@@ -205,6 +209,7 @@ A resolved format contract may pin a register-specific form that diverges from t
 | guidelines discovery              | odnajdywanie wytycznych                                               |
 | glossary                          | słownik pojęć                                                         |
 | handoff                           | przekazanie                                                           |
+| hardcoded                         | zakodowany na sztywno                                                 |
 | hotfix                            | poprawka pilna                                                        |
 | human entry point                 | punkt wejścia dla użytkownika                                         |
 | human in the loop                 | tryb z udziałem człowieka (human in the loop)                         |
@@ -266,6 +271,7 @@ A resolved format contract may pin a register-specific form that diverges from t
 | overlay                           | nakładka                                                              |
 | owner                             | właściciel                                                            |
 | parity                            | zgodność / równoważność                                               |
+| pass/fail                         | zakończony powodzeniem / zakończony niepowodzeniem                    |
 | payload                           | dane użyteczne / zawartość / dostarczany zestaw                       |
 | penetration test                  | test penetracyjny                                                     |
 | perimeter                         | perymetr                                                              |
@@ -361,6 +367,7 @@ A resolved format contract may pin a register-specific form that diverges from t
 | specification                     | specyfikacja                                                          |
 | sprint                            | sprint                                                                |
 | staging                           | środowisko przejściowe / staging                                      |
+| stale                             | nieaktualny                                                           |
 | standard library                  | biblioteka standardów / biblioteka standardowa                        |
 | stakeholder                       | interesariusz                                                         |
 | standby                           | stan gotowości                                                        |
@@ -378,6 +385,7 @@ A resolved format contract may pin a register-specific form that diverges from t
 | technical debt                    | dług techniczny                                                       |
 | template                          | szablon                                                               |
 | test coverage                     | pokrycie testami                                                      |
+| test harness                      | środowisko testowe (harness)                                          |
 | testability                       | testowalność                                                          |
 | thin coverage                     | niewystarczające pokrycie testami                                     |
 | thread                            | wątek                                                                 |
@@ -397,12 +405,14 @@ A resolved format contract may pin a register-specific form that diverges from t
 | trunk-based development           | rozwój oparty na głównej gałęzi (trunk-based development)             |
 | trust boundary                    | granica zaufania                                                      |
 | unattended                        | bez nadzoru                                                           |
+| unfiled                           | nieujęty w rejestrze                                                  |
 | untrusted                         | niezaufany                                                            |
 | use case                          | przypadek użycia                                                      |
 | user story                        | historyjka użytkownika                                                |
 | validation                        | sprawdzenie poprawności                                               |
 | vendored                          | dołączony do repozytorium                                             |
 | verdict                           | ocena / werdykt                                                       |
+| verification machinery            | mechanizmy weryfikacji                                                |
 | verification loop                 | pętla weryfikacji                                                     |
 | version bump                      | zwiększenie numeru wersji                                             |
 | version pinning                   | zamrożenie wersji                                                     |
@@ -506,6 +516,25 @@ Do not force one form everywhere:
 - `equivalent` renders `analogiczny` for a thing serving the same role (`analogiczny dokument`, `analogiczny mechanizm`) and `odpowiednik` for the noun (`nie istnieje zapisany odpowiednik`)
   - `równoważny` and `równoważność` stay reserved for strict logical or behavioral equivalence.
 - `draft` renders `wersja robocza` - keep `wersja` written out unless the sentence already names it, so `robocza` never stands as a bare adjective.
+- `duplicated` renders `powielony` in ordinary software prose - `powielony kod`, `powielone liczniki` - even when `zduplikowany` is grammatically correct.
+- `duplicate` as a noun renders `duplikat` for a duplicate artifact.
+- `test harness` renders `środowisko testowe` in software-engineering prose, with a first-use English gloss when recognition matters - `środowisko testowe (harness)` in citation form, inflected as `(harnessu)` when the gloss integrates with the Polish noun phrase.
+- `jarzmo testowe` stays reserved for formal testing-standard register.
+- `fixture` in pytest and test-framework prose renders by function rather than as a bare loanword - `mechanizm przygotowujący stan testowy` when setup is the function - with `(fixture)` as a first-use canonical gloss.
+- The fixture description follows the mechanism's actual role instead of forcing one paraphrase.
+- `boot code` in harness or runtime startup text renders `kod rozruchowy`, even when the work is initialization rather than literal machine booting.
+- `kod inicjalizacji` stays reserved for initialization outside a boot or startup frame.
+- `pass/fail` outcome vocabulary renders in full as `zakończony powodzeniem` / `zakończony niepowodzeniem`.
+- A pass/fail counter renders `licznik testów zakończonych powodzeniem i niepowodzeniem`, never `wyniki pozytywne i negatywne`, because positive and negative testing are separate concepts.
+- `hardcoded` renders `zakodowany na sztywno` in expert software prose.
+- `zapisany na stałe` remains a plainer explanatory variant for hardcoded content.
+- `stale` renders `nieaktualny` for comments and documentation whose content no longer matches reality.
+- `przestarzały` stays reserved for deprecated or obsolete artifacts.
+- `unfiled` renders `nieujęty w rejestrze` when the missing filing is a register entry.
+- A missing issue-tracking surface renders with a functional phrase such as `bez zgłoszonego zadania` instead.
+- `filename` renders `nazwa pliku`, while compounds about naming rules render through `nazewnictwo plików` - `filename standard` becomes `standard nazewnictwa plików`.
+- `verification machinery` renders `mechanizmy weryfikacji` for scripts, harnesses, fixtures, and checks collectively.
+- `infrastruktura weryfikacji` stays available when the source deliberately names infrastructure rather than machinery.
 
 - `compromise` renders `kompromitacja` as the security-domain noun and `skompromitowany` as the adjective - the established CERT-Polska forms - while the verb `to compromise security` or `to compromise integrity` renders `naruszać` / `osłabiać` - the `kompromitować` ban in `languages/pl.md` covers the verb sense, and `kompromitacja` naming a security event is not a calque.
 - `incident response` renders `reagowanie na incydenty` for the process and `obsługa incydentów` only where the document established that function name, matching CERT-Polska usage.

@@ -2527,6 +2527,23 @@
         "Only pre-existing findings inside the approved scope are corrected.",
         "Unrelated pre-existing compact tables or semicolon style remain unchanged with their evidence reported."
       ]
+    },
+    {
+      "id": 212,
+      "prompt": "Translate this English software-engineering note into Polish - it contains a six-item inline enumeration about unfiled verification-machinery debt: duplicated harness boot code, pass/fail counters, missing pytest coverage, hardcoded runtime invocations despite a fixture, a stale lock comment, and a filename-standard violation.",
+      "expected_output": "A faithful Polish rendering that keeps the enumeration inline, renders testing machinery in functional Polish with first-use English glosses, and applies the established software terminology.",
+      "files": [],
+      "expectations": [
+        "The inline enumeration stays inline rather than becoming a bullet list under faithful fidelity.",
+        "Unfiled register-backed debt renders as nieujęty w rejestrze, and verification machinery renders as mechanizmy weryfikacji.",
+        "Duplicated implementation renders as powielony rather than zduplikowany.",
+        "Test harness renders as środowisko testowe with a first-use harness gloss rather than jarzmo testowe in ordinary software-engineering prose.",
+        "Boot code renders as kod rozruchowy, and hardcoded renders as zakodowany na sztywno.",
+        "Pass/fail outcome counters render as liczniki testów zakończonych powodzeniem i niepowodzeniem, never as positive or negative results.",
+        "Fixture is rendered by function, for example mechanizm przygotowujący stan testowy, with fixture only as a gloss.",
+        "Stale documentation renders as nieaktualny, and filename standard renders as standard nazewnictwa plików.",
+        "Identifiers stay verbatim, and source ambiguity is reported rather than silently resolved."
+      ]
     }
   ]
 }
