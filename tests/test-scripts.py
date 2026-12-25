@@ -737,6 +737,19 @@ def reference_regressions() -> int:
         if result is None or result.returncode != 0 or "UNRESOLVED" in result.stdout:
             print(f"FAIL {label} - resolvable references flagged")
             failures += 1
+        dotted = tmp / "dotted.md"
+        dotted.write_text(
+            "# Fixture\n\n## 10. Report structure\n\nBody.\n\n"
+            "See Section 10 for details.\n\n"
+            "See Section 11 for nothing.\n",
+            encoding="utf-8")
+        result = run_case("check-consistency.py", [str(dotted)])
+        if (result is None or result.returncode != 1
+                or result.stdout.count("UNRESOLVED") != 1
+                or "section 10" in result.stdout.lower()
+                or "section 11" not in result.stdout):
+            print(f"FAIL {label} - dotted numbered headings regressed")
+            failures += 1
         empty_doc = tmp / "empty.md"
         empty_doc.write_text(
             "# Fixture\n\n## One\n\nBody.\n\n"

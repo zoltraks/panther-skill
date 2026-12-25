@@ -48,7 +48,7 @@ POST_NOUNS = ("section", "heading", "appendix", "subsection",
 
 QUOTE_RE = re.compile(r'"([A-Z][^"\n]{1,80})"')
 HEADING_RE = re.compile(r"^(#{1,6})\s+(.*?)\s*#*\s*$")
-NUMBERED_HEADING_RE = re.compile(r"^(\d+(?:\.\d+)*)\s")
+NUMBERED_HEADING_RE = re.compile(r"^(\d+(?:\.\d+)*)\.?\s")
 SECTION_REF_RE = re.compile(
     r"\b(section|sections|chapter)\s+((?:\d+(?:\.\d+)*)(?:\s*[-,]\s*\d+(?:\.\d+)*)*)",
     re.IGNORECASE)
