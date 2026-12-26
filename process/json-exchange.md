@@ -13,11 +13,11 @@
 | When To Emit        | 22   |
 | JSON Mode Output    | 27   |
 | Emitted Document    | 32   |
-| Parameter Catalog   | 104  |
-| Returned Document   | 154  |
-| Autonomous Surfaces | 191  |
-| Authority           | 195  |
-| What Does Not Apply | 202  |
+| Parameter Catalog   | 106  |
+| Returned Document   | 156  |
+| Autonomous Surfaces | 193  |
+| Authority           | 197  |
+| What Does Not Apply | 204  |
 
 ## When To Emit
 
@@ -36,23 +36,25 @@ A key without a value is omitted, never emitted empty, `null`, or as a placehold
 
 Parameter keys, in this order, `default` always last:
 
-| Key           | Meaning                                                                                                                                                  |
-|---------------|----------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `id`          | Stable kebab-case identifier                                                                                                                             |
-| `question`    | The literal question wording                                                                                                                             |
-| `answer`      | Empty reply slot: `""`, or `[]` for `selection`                                                                                                          |
-| `description` | What the parameter controls and the evidence behind its default                                                                                          |
-| `when`        | Optional condition over earlier parameters (`a is X`, `and`, `or`, parentheses). Unsatisfied: not asked, no default, returned answer ignored             |
-| `type`        | `choice`, `selection`, or `text`                                                                                                                         |
-| `menu`        | Letter-keyed options for `choice` and `selection`, recommended one marked `(recommended)`, every candidate listed, cancel entry last; omitted for `text` |
-| `open`        | Whether free text is accepted beyond the menu                                                                                                            |
-| `default`     | Letter or text applied when the answer is empty (array of pre-checked letters for `selection`), never the cancel entry                                   |
+| Key           | Meaning                                                                                                                                                                                                                |
+|---------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `id`          | Stable kebab-case identifier                                                                                                                                                                                           |
+| `question`    | The literal question wording                                                                                                                                                                                           |
+| `answer`      | Empty reply slot: `""`, or `[]` for `selection`                                                                                                                                                                        |
+| `description` | What the parameter controls and the evidence behind its default                                                                                                                                                        |
+| `when`        | Optional condition over earlier parameters (`a is X`, `and`, `or`, parentheses). Unsatisfied: not asked, no default, returned answer ignored                                                                           |
+| `type`        | `choice`, `selection`, or `text`                                                                                                                                                                                       |
+| `menu`        | Letter-keyed options for `choice` and `selection` - sequential `A`, `B`, `C` by default, surface-owned meaningful letters allowed - recommended one marked `(recommended)`, every candidate listed; omitted for `text` |
+| `open`        | Whether free text is accepted beyond the menu                                                                                                                                                                          |
+| `default`     | Letter or text applied when the answer is empty (array of pre-checked letters for `selection`), never the cancel entry                                                                                                 |
 
 The question limits in `process/decision-modes.md` (candidate limit, paging, `Proceed`) govern prompts - the document always carries the full menu.
 
-The cancel entry is labeled `Cancel - abort the operation` unless the surface owns another cancel-class label.
+The cancel entry is labeled `Cancel - abort the operation` unless the surface owns another cancel-class label. A decisive gate - approval, permission, or operation-shaping choice - ends its menu with a cancel-class entry (`Cancel - abort the operation` or a surface-owned label), and a parameter-collection question whose empty answer applies meaningful defaults may omit it.
 Bypass options of a parameter gate, such as accepting every remaining default, are not `menu` entries - `default` and "use defaults" cover them.
 The `task` is omitted when none is classified yet, and an unavailable `time` drops out.
+
+Where the host can execute scripts, validate the document with `python3 scripts/validate-intake.py` before presenting it, and correct and re-validate a failing document rather than presenting it as-is.
 
 ```json
 {

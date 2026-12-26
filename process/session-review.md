@@ -12,7 +12,7 @@ Follow it when the user picks session review in the maintenance menu of `process
 ## Modes
 
 Decision modes and reporting flags follow `process/decision-modes.md` - for example "improve panther-skill from this session, autonomously".
-An autonomous run closes with a `Decisions:` list naming each resolved surface and the option taken, and a session that yields no findings reports and stops rather than inventing changes.
+An autonomous run resolves only this procedure's own gates and never commits - it closes with a `Decisions:` list naming each resolved surface and the option taken, and a session that yields no findings reports and stops rather than inventing changes.
 
 ## Procedure
 

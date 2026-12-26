@@ -21,9 +21,9 @@ They do not modify documents beyond the specific task each tool performs.
 | Section          | Line | What it covers                           |
 |------------------|------|------------------------------------------|
 | Tool Classes     | 30   | Tool groups and when to run them         |
-| Commands         | 90   | Per-tool usage, flags, and output        |
-| Validation Order | 360  | Recommended run sequence                 |
-| Limitations      | 391  | Known parsing limits and validator scope |
+| Commands         | 92   | Per-tool usage, flags, and output        |
+| Validation Order | 362  | Recommended run sequence                 |
+| Limitations      | 393  | Known parsing limits and validator scope |
 
 Use the map to read the sections relevant to the task, unless the active procedure requires the whole file.
 
@@ -60,6 +60,8 @@ Remove every copied script and every ad-hoc `.tmp.` helper after use, including 
 ### Skill-Maintenance Tools
 
 Run `validate-skill.py`, `check-references.py`, `check-contents.py`, and `check-update.py` from the Panther repository.
+
+`validate-intake.py` checks a JSON intake parameter document against the `process/json-exchange.md` emission contract - key order, types, menu shape, `when` references, and default rules.
 
 These tools inspect the skill itself and are never copied into a working project.
 
