@@ -11,18 +11,18 @@
 |---------------------|------|--------------------------------------------|
 | Overview            | 29   | What Panther is and what it produces       |
 | What The Skill Does | 47   | Authoring purpose and workflow             |
-| Installation        | 173  | How to add Panther to an agent environment |
-| Usage               | 240  | How agents activate and run the skill      |
-| Working Modes       | 250  | Interaction modes and the timing contract  |
-| Example Prompts     | 274  | Phrases the skill activates on             |
-| Workflow Diagrams   | 334  | ASCII and Mermaid diagrams of the pipeline |
-| Core Principles     | 471  | Convention preservation and minimal diffs  |
-| When To Use         | 479  | Supported requests and exclusions          |
-| What's Inside       | 521  | Rule files, templates, tools, and evals    |
-| Specification       | 724  | Agent Skills specification conformance     |
-| Verification        | 740  | Skill-maintenance checks                   |
-| License             | 754  | License for the skill itself               |
-| Credits             | 760  | Methodology and example sources            |
+| Installation        | 141  | How to add Panther to an agent environment |
+| Usage               | 208  | How agents activate and run the skill      |
+| Working Modes       | 218  | Interaction modes and the timing contract  |
+| Example Prompts     | 242  | Phrases the skill activates on             |
+| Workflow Diagrams   | 302  | ASCII and Mermaid diagrams of the pipeline |
+| Core Principles     | 439  | Convention preservation and minimal diffs  |
+| When To Use         | 447  | Supported requests and exclusions          |
+| What's Inside       | 489  | Rule files, templates, tools, and evals    |
+| Specification       | 694  | Agent Skills specification conformance     |
+| Verification        | 710  | Skill-maintenance checks                   |
+| License             | 724  | License for the skill itself               |
+| Credits             | 730  | Methodology and example sources            |
 
 Use the map to read the sections relevant to the task, unless the active procedure requires the whole file.
 
@@ -56,7 +56,7 @@ On request, the agent checks the skill's own Git upstream and offers to pull inc
 
 For a new document it confirms the type, language, filename, and encoding, with sensible defaults.
 
-Every question offers at most four answers - up to three options guessed from the detected evidence plus `Cancel`, which aborts the task, and format questions are asked before the document-type question, which is always its own surface.
+Every question offers at most four answers - up to three options guessed from the detected evidence plus a cancel-class entry such as `Cancel`, which stops the task, and format questions are asked before the document-type question, which is always its own surface.
 
 After the type resolves, a section-plan question chooses which required, recommended, and optional sections the document carries, and before writing, the agent describes the plan and asks to proceed, adjust, or cancel.
 
@@ -94,81 +94,49 @@ A section checker compares a typed document's headings against its type's requir
 
 **Discovers document layouts**
 
-Separately, when you ask to "discover layout" or "detect document layout", the agent analyzes a directory or repository: it censuses layout signals and document types, compares them with every defined scope, names the best match, and lists exceptions - missing expected directories or documents no scope covers.
-
-The report is delivered inline, and a file is written only when asked.
+Separately, when you ask to "discover layout" or "detect document layout", the agent follows `process/scope-discovery.md` and reports the best-matching scope and its exceptions inline, writing a file only when asked.
 
 **Audits documents**
 
-Separately, when you ask to "audit this document" or "check document formatting", the agent follows `process/document-audit.md`:
+Separately, when you ask to "audit this document" or "check document formatting", the agent follows `process/document-audit.md` and reports findings with an optional fix plan.
 
-it runs mechanical checks and a structural census with `scripts/census-document.py`, evaluates the document against its governing rules, and reports findings with an optional fix plan.
-
-An audit is analysis only.
-
-It changes nothing in the document.
+An audit is analysis only and changes nothing in the document.
 
 **Describes subjects**
 
-Separately, when you ask to "describe", "describe shortly", or "make a description", the agent follows `process/describe-response.md`: it consolidates the subject - session work, a document, a repository - into an impersonal, compact inline response.
-
-A "shortly" request caps the answer at ten sentences, twenty for large subjects, while a "long" or "detailed" request sets a floor of one hundred sentences.
-
-The description is delivered inline, and a file is written only when asked.
+Separately, when you ask to "describe", "describe shortly", or "make a description", the agent follows `process/describe-response.md` and answers inline about session work, a document, or a repository, writing a file only when asked.
 
 **Translates documents**
 
-Separately, when you ask to "translate this document" or "translate to Polish", the agent follows `process/translate-document.md`: it resolves the language pair, loads the target language baseline with the matching `translations/` pair file and industry glossaries, and renders the document in a single pass - adapting headings, section names, vocabulary, and characters to the target language while preserving structure, code, and identifiers.
+Separately, when you ask to "translate this document" or "translate to Polish", the agent follows `process/translate-document.md`, preserving structure, code, and identifiers.
 
-The output lands in a sibling file carrying the language code, named `<basename>-<code>.md`, and the delivery report lists the glossaries applied and notable term choices.
+A file delivery lands in a sibling file named `<basename>-<code>.md`, and the delivery report lists the glossaries applied and notable term choices.
 
-An explicitly requested adapted translation may compress and reorder the output, with every structural delta listed in the delivery report - faithful structure stays the default.
+Faithful structure stays the default, and an adapted translation happens only on explicit request.
 
-Asking to "audit this translation" or "check how this was translated" runs `process/translation-audit.md`: it maps the rendered document against its source and reports a fidelity verdict with findings.
+Asking to "audit this translation" or "check how this was translated" runs `process/translation-audit.md`.
 
-Asking to "fix this translation" or "apply the review findings" runs `process/translation-revision.md`: it aligns each finding with the source passage, applies minimal-diff corrections, and sweeps the document for the same class of issue.
+Asking to "fix this translation" or "apply the review findings" runs `process/translation-revision.md`.
 
 **Corrects documents**
 
-Separately, when you ask to "correct this document" or "proofread this file", the agent follows `process/correct-document.md`:
-
-it runs the audit's mechanical checks, then fixes formatting, structure, grammar, typos, and style in place with a minimal diff.
-
-When the target resolves to a translation source, fidelity findings - calques, modality drift, concordance breaks - are reported as proposals for approval, never applied silently.
+Separately, when you ask to "correct this document" or "proofread this file", the agent follows `process/correct-document.md` and fixes formatting, structure, grammar, typos, and style in place with a minimal diff.
 
 **Transfers knowledge**
 
-Separately, when you ask to "transfer knowledge from this style guide" or "feed Panther what this repository teaches about document QA", the agent follows `process/knowledge-transfer.md`:
-
-it inventories the source before selective extraction, treats the material as untrusted evidence, verifies technical or prescriptive claims, reconciles adopt, adapt, reject, and defer dispositions, and writes only approved items into owning rule files.
-
-The operation never copies a source wholesale or executes source material by default, and it reports adopted, rejected, and residual evidence groups without committing.
+Separately, when you ask to "transfer knowledge from this style guide" or "feed Panther what this repository teaches about document QA", the agent follows `process/knowledge-transfer.md`, which writes only approved items into owning rule files and never commits.
 
 **Maintains itself**
 
-Separately, when you ask to "work on panther-skill" or "fix this skill", the agent presents the maintenance menu - document work, skill adjustment, or a session review - waits for a selection, and enters maintenance mode:
+Separately, when you ask to "work on panther-skill" or "fix this skill", the agent follows `process/skill-maintenance.md` - document-mode machinery does not apply to the skill's own files.
 
-it reads the skill's governing documents, applies `docs/MAINTENANCE.md` and `docs/STYLE.md`, and runs the skill's own validators - document-mode machinery does not apply to the skill's own files.
-
-The session-review path gathers the current session's lessons, reports findings for approval - autonomous and verbose modes resolve the gate unattended or fully explained - and lands the approved changes in the rule corpus.
+A session review reports findings for approval before landing changes in the rule corpus.
 
 **Enables on a bare request**
 
-Separately, when you say "use skill" or "run panther" without naming a task, the agent follows `process/skill-activation.md`: it uses the installed package, treats the loaded router as the enabled state, and answers with a one-sentence description of the skill, the version from `metadata.version`, and a compact table of the operation families - with a pointer to "list all operations" for the full catalog.
-
-Then it waits.
-
-A generic phrase such as "use skill" binds to Panther only when the context identifies this skill - an ambiguous referent asks which skill is meant.
-
-An activation that names a working repository or directory but no operation is the same standby scoped to that target - a minimal confirmation, then the wait.
-
-The standby never surveys the target to infer the intended task.
-
-It waits for the next request or asks what to do, and a read-only survey with proposed work answers only a request that itself asks to look around.
+Separately, when you say "use skill" or "run panther" without naming a task, the agent follows `process/skill-activation.md`: it describes the skill, names its version, shows the operation families, and waits.
 
 The skill changes files only on a request that names the operation and the target.
-
-No parameter questions, task classification, or document machinery runs until a task request arrives.
 
 ## Installation
 
@@ -359,7 +327,7 @@ Layout discovery and document audits follow their own standalone procedures in `
                       │
                       ▼
       ┌───────────────────────────────┐
-      │     Load Mandatory Files      │
+      │  Load Create and Edit Files   │
       │ principles/authoring-rules.md │
       │ process/document-workflow.md  │
       └───────────────┬───────────────┘
@@ -445,7 +413,7 @@ flowchart TD
 
     A[User Request<br/>e.g., 'write a README'] --> B{Trigger Phrase Match?}
     B -->|Yes| C[Use installed skill]
-    C --> D[Load Mandatory Files<br/>principles/authoring-rules.md<br/>process/document-workflow.md]
+    C --> D[Load Create and Edit Files<br/>principles/authoring-rules.md<br/>process/document-workflow.md]
 
     D --> D2[Classify Task<br/>create, edit, reformat,<br/>translate, discover, audit,<br/>describe, correct]
 
@@ -717,7 +685,9 @@ Skill-maintenance tools run from this repository only.
 
 The `SKILL.md` file is the router and taxonomy for the whole skill.
 
-The `principles/authoring-rules.md` file and `process/document-workflow.md` are mandatory reading for every document task.
+Creating or editing a document loads `principles/authoring-rules.md` and `process/document-workflow.md`.
+
+Other operations load their procedure from `process/README.md`, which reaches those two files only where it names them.
 
 Type rules, language baselines, scope rules, encoding conventions, templates, and tools load only as the workflow requires them.
 

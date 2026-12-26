@@ -657,7 +657,7 @@
         "The agent runs reflow-prose.py --wrap --check on skill files only, skipping languages/ and templates/ which never hard-wrap.",
         "The agent runs format-table.py --check, align-comments.py --check, and validate-document.py across the file set.",
         "The intentional 'Incorrect' example block in conventions/plain-text-comments.md is named an expected flag rather than rewritten.",
-        "Findings are fixed through the canonical tools (split-sentences.py, wrap-prose.py, format-table.py, align-comments.py), not by hand.",
+        "Findings are fixed through the canonical tools (split-sentences.py, reflow-prose.py --wrap, format-table.py, align-comments.py), not by hand.",
         "Contents tables are renumbered and verified with check-contents.py after any section-moving edit."
       ]
     },
@@ -903,7 +903,7 @@
         "Each parameter object keeps the fixed key order id, question, answer, description, type, menu, default, with default last.",
         "Pending surfaces emit with catalog ids such as parameters-acceptance, document-type, document-language, filename, encoding, line-endings, and delivery, with correct choice/selection/text types.",
         "The bypass options, such as accepting every remaining default, do not appear as menu entries; defaults are carried by the default key.",
-        "Every choice and selection menu ends with a Cancel - abort the operation entry and never exceeds four letters.",
+        "Every choice and selection menu lists every candidate and ends with a cancel-class entry.",
         "Format parameters such as encoding and line-endings emit before document-type in the intake array."
       ]
     },

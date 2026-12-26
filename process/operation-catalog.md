@@ -6,25 +6,14 @@
 
 > **Key items:** catalog triggers, canonical operations table, inline delivery, no caps
 
-This file defines the answer produced when the request asks what operations the skill performs or assists with.
-
-Follow it when the request says "list all operations", "show all capabilities", "what operations can this skill perform", "list everything this skill can do", or an equivalent declared in the `languages/` files.
-
 ## When This Applies
 
-The request names the skill and asks for the complete list of its operations.
-
-A partial question - "can panther translate documents" - is not a catalog request.
-
-Answer it directly instead of reproducing the table.
-
-The catalog is a query surface, not a document task - no parameter resolution, scope detection, or encoding detection runs.
-
-When it follows an activation or another task, the check is not repeated.
+The request names the skill and asks for the complete list of its operations: "list all operations", "show all capabilities", "what operations can this skill perform", "list everything this skill can do", or an equivalent declared in the `languages/` files.
+A partial question - "can panther translate documents" - is answered directly, without the table.
 
 ## The Catalog
 
-Answer with the operations table below, reproduced inline and re-aligned to source width when the request's language changes the cell text.
+Reproduce this table inline, re-aligned to source width when the request's language changes the cell text.
 
 | Operation                | Family    | What it covers                                                                  |
 |--------------------------|-----------|---------------------------------------------------------------------------------|
@@ -91,16 +80,11 @@ Answer with the operations table below, reproduced inline and re-aligned to sour
 
 ## Response
 
-Deliver the catalog inline.
-
-Write the response in the language of the request - family and operation names render in that language while the `Family` column keeps its canonical grouping.
-
+Write in the language of the request - family and operation names render in that language while the `Family` column keeps its canonical grouping.
 Close with one line inviting a task request.
 
 ## What Does Not Apply
 
-- No task classification or parameter resolution runs - the request named a query.
-- No rule files beyond the router and this file load.
-  The catalog table is canonical and is not rebuilt by rescanning the repository.
-- The caps and floors of `process/describe-response.md` do not apply. The catalog is a table, not a consolidated description.
-- No file is written and no target is surveyed.
+- It is a query, not a document task: no task classification, parameter resolution, scope or encoding detection, repeated update check, file write, or target survey.
+- Only the router and this file load - the table is canonical and is not rebuilt by rescanning the repository.
+- The caps and floors of `process/describe-response.md` do not apply.

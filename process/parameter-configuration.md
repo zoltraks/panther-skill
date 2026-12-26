@@ -20,7 +20,7 @@ Defaults are:
 | Line endings      | LF, or the dominant style of the target directory                   |
 | Delivery          | File in the location named by the request                           |
 
-Every question offers at most four answers - up to three candidates guessed from detection evidence plus `Cancel`, which aborts the task.
+Every question offers at most four answers - up to three candidates guessed from detection evidence plus a cancel-class entry (`Cancel` by default), per `process/decision-modes.md`.
 
 Format questions are asked before the document-type question, which is always its own surface.
 

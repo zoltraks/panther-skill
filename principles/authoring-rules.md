@@ -17,17 +17,17 @@ If a requested change conflicts with these rules and the user has not explicitly
 | Section                            | Line |
 |------------------------------------|------|
 | Named Operations                   | 34   |
-| Plain Text First                   | 48   |
-| The Document's Own Conventions Win | 68   |
-| Minimal Diff                       | 88   |
-| Intentional Variance               | 96   |
-| Scripted Bulk Edits                | 106  |
-| No Production Metadata             | 122  |
-| Explicit Unknowns                  | 130  |
-| Default Structure                  | 145  |
-| Language Authority                 | 157  |
-| Characters And Formatting          | 169  |
-| Encoding And Bytes                 | 193  |
+| Plain Text First                   | 44   |
+| The Document's Own Conventions Win | 62   |
+| Minimal Diff                       | 78   |
+| Intentional Variance               | 86   |
+| Scripted Bulk Edits                | 96   |
+| No Production Metadata             | 112  |
+| Explicit Unknowns                  | 120  |
+| Default Structure                  | 135  |
+| Language Authority                 | 147  |
+| Characters And Formatting          | 159  |
+| Encoding And Bytes                 | 183  |
 
 Read only the sections relevant to the task.
 
@@ -35,15 +35,11 @@ Read only the sections relevant to the task.
 
 A file changes only on a request that names the operation and the target - "align the tables in SPEC.md" instructs, "use the skill" does not.
 
-A request that names no operation, or names the work only in general terms - "work with the skill", "improve the docs".
-
-Authorizes analysis and a proposal, never a write.
+A request that names no operation, or names the work only in general terms - "work with the skill", "improve the docs" - authorizes analysis and a proposal, never a write.
 
 Analysis is free: read, inspect, and reason about whatever the request plausibly covers, then propose the concrete change and wait for confirmation.
 
-A defect noticed outside the request's scope.
-
-In a file or section the request did not cover is reported and proposed, never fixed silently.
+A defect noticed outside the request's scope, in a file or section the request did not cover, is reported and proposed, never fixed silently.
 
 ## Plain Text First
 
@@ -57,9 +53,7 @@ Use one sentence per paragraph for technical descriptions - the `separated` pros
 
 Separate every sentence with a blank line.
 
-A standalone information item - a date, a method statement, a scope note - gets its own paragraph, so related items still render on separate lines in formatted output.
-
-Adjacent non-blank lines collapse into a single paragraph under HTML rendering conventions, so a blank line is the only separator that produces separate rendered lines.
+A standalone information item - a date, a method statement, a scope note - gets its own paragraph, because HTML rendering collapses adjacent non-blank lines and only a blank line produces separate rendered lines.
 
 Write a labeled information item in the plain form `Label: value.` - the label leads as a plain word, not bold or code formatting, so the sentence opens with a word.
 
@@ -67,13 +61,9 @@ A sentence may contain several related clauses if they express a single thought.
 
 ## The Document's Own Conventions Win
 
-When editing an existing document, preserve its conventions.
+When editing an existing document, preserve its conventions: Markdown dialect, section numbering, heading style and depth, list style, table layout, prose layout, character encoding, line-ending style, and file naming.
 
-This covers the Markdown dialect, section numbering, heading style and depth, list style, table layout, prose layout, character encoding, line-ending style, and file naming.
-
-The prose layout - `flowing`, `separated`, `bounded`, or `justified` - comes from the document itself, never from an assumption.
-
-Detect it before reformatting and never convert between layouts unless the request explicitly covers the conversion.
+The prose layout - `flowing`, `separated`, `bounded`, or `justified` - comes from the document itself, never from an assumption - detect it before reformatting and never convert between layouts unless the request explicitly covers the conversion.
 
 Wrapping is a feature of the document - introduce it only on explicit instruction, a resolved parameter, or a declared style convention, and confirm before changing an unwrapped document's layout.
 
@@ -192,9 +182,7 @@ Write term definitions with bold in the form **Term**: definition.
 
 ## Encoding And Bytes
 
-Create new files in UTF-8 encoding without a byte order mark.
-
-Preserve the encoding and line-ending style of every existing file you edit.
+The File Handling Contract in `SKILL.md` applies.
 
 Never transcode or change line endings silently.
 

@@ -37,15 +37,15 @@ Keep each rule in its owning document and link to it instead of duplicating it.
 - Bump `metadata.version` by one patch with every change set that modifies skill document contents, per `docs/VERSIONING.md` - a change set is the edits delivered together, and the version moves at most once until the set is committed.
 - A request that names no concrete operation authorizes analysis and proposals only - files in this repository change on an explicit, confirmed instruction.
 - Do not claim validation that did not run.
-- Never commit automatically, except a commit completing a user-approved upstream merge - that commit may be made, while pushing always runs on a separate request.
+- Never commit automatically, except a commit completing a user-approved upstream merge - pushing always runs on a separate request.
   For every other change, propose a commit message per `docs/CONTRIBUTING.md` and leave the commit to the user.
-- In interactive mode, ask pending questions through the host's question mechanism when available. In a user-selected non-interactive mode, present pending decisions in prose or JSON and await the user's reply without opening a host prompt.
+- In interactive mode, ask pending questions through the host's question mechanism when available. In a user-selected non-interactive mode, present them in prose or JSON and await the reply without opening a host prompt.
 
 ## Local Workspace
 
 Research scratch and other local working artifacts live in the gitignored `work/` directory.
 
-Shipped skill files never depend on workspace content - document-production tools run in place from `scripts/` and are copied under a `.tmp.` infix only when the skill root cannot be invoked, per `scripts/README.md`.
+Shipped skill files never depend on workspace content - document-production tools run in place from `scripts/`, copied under a `.tmp.` infix only when the skill root cannot be invoked, per `scripts/README.md`.
 
 ## Validation
 

@@ -10,7 +10,7 @@ compatibility: >-
   Requires local text-file access and Python for encoding detection and document checks.
   Git and network access are used for upstream checks.
 metadata:
-  version: "2.1.0"
+  version: "2.1.1"
   author: Filip Golewski
 ---
 
@@ -55,7 +55,7 @@ Use the target repository's instructions for its artifacts.
 
 Run a procedure's documented commands and check the results.
 Read script source when reviewing, modifying, or diagnosing the script.
-Timing is armed by default on every operation - close the response with a separate paragraph carrying `<description> operation took <m:ss>`. Naming `no timing` or an equivalent opt-out disarms it for that request only.
+Timing is armed by default on every operation - close the response with a separate paragraph `<description> operation took <m:ss>`. `no timing` or an equivalent opt-out disarms it for that request only.
 
 In interactive mode, use the host's question mechanism when available and ask directly if the host cannot deliver a prompt. Follow `process/decision-modes.md` for non-interactive and autonomous requests.
 
@@ -73,25 +73,25 @@ For a new standalone document, resolve the parameters in the document workflow u
 
 ## Resource Map
 
-For an executing-agent-dependent capability, use the executing-agent selector in `process/agent-common.md`. The selector points to the local profiles. Load only the profile for the active agent and use the owning procedure's portable behavior when no profile matches.
+For an executing-agent-dependent capability, use the selector in `process/agent-common.md`. Load only the local profile for the active agent, and use the owning procedure's portable behavior when no profile matches.
 
-Each resource directory carries a `README.md` index naming every file with its load trigger - consult the index when a route or procedure needs a name, never bulk-read a directory.
+Each directory below except `work/` carries a `README.md` index naming every file with its load trigger - consult it when a route or procedure needs a name, never bulk-read a directory.
 
-| Path            | Index                    | Contents                                        |
-|-----------------|--------------------------|-------------------------------------------------|
-| `principles/`   | `principles/README.md`   | Required for document production                |
-| `process/`      | `process/README.md`      | Workflow, standalone procedures, mode contracts |
-| `types/`        | `types/README.md`        | Per-document-type deltas on the language base   |
-| `languages/`    | `languages/README.md`    | Per-language self-contained style baselines     |
-| `translations/` | `translations/README.md` | Language pairs, glossaries, loading order       |
-| `scopes/`       | `scopes/README.md`       | Per-project-layout organization rules           |
-| `conventions/`  | `conventions/README.md`  | Encoding, dialect, and format contract rules    |
-| `templates/`    | `templates/README.md`    | Per-type, per-language document skeletons       |
-| `scripts/`      | `scripts/README.md`      | Detection, formatting, and validation tools     |
-| `evals/`        | `evals/README.md`        | Behavioral regression prompts                   |
-| `docs/`         | `docs/README.md`         | Repository governance                           |
-| `tests/`        | `tests/README.md`        | Deterministic script tests                      |
-| `work/`         | -                        | Gitignored research scratch, never shipped      |
+| Path            | Contents                                        |
+|-----------------|-------------------------------------------------|
+| `principles/`   | Invariants for creating and editing documents   |
+| `process/`      | Workflow, standalone procedures, mode contracts |
+| `types/`        | Per-document-type deltas on the language base   |
+| `languages/`    | Per-language self-contained style baselines     |
+| `translations/` | Language pairs, glossaries, loading order       |
+| `scopes/`       | Per-project-layout organization rules           |
+| `conventions/`  | Encoding, dialect, and format contract rules    |
+| `templates/`    | Per-type, per-language document skeletons       |
+| `scripts/`      | Detection, formatting, and validation tools     |
+| `evals/`        | Behavioral regression prompts                   |
+| `docs/`         | Repository governance                           |
+| `tests/`        | Deterministic script tests                      |
+| `work/`         | Gitignored research scratch, never shipped      |
 
 Repository files: `AGENTS.md` (agent-facing maintenance entry), `README.md` (human overview and verification), `LICENSE.md` (MIT).
 

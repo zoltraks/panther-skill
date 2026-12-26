@@ -53,7 +53,7 @@ Stosuj ten sam układ w każdym dokumencie.
 - Sekcja przeznaczenia lub celu, jeden akapit mówiący, co dokument obejmuje.
 - Sekcje główne w poziomie H2 (`##`), podsekcje w poziomie H3 (`###`).
 
-Sekcje **Informacje o dokumencie**oraz**Historia wersji** są opcjonalne.
+Sekcje **Informacje o dokumencie** oraz **Historia wersji** są opcjonalne.
 
 Nie dodawaj tych sekcji do istniejącego dokumentu.
 
@@ -1034,98 +1034,89 @@ Opcje odpowiedzi to `Zaktualizuj teraz` i `Pomiń w tej sesji`.
 
 Poniższe frazy aktywują umiejętność tak samo jak ich angielskie odpowiedniki wymienione w `languages/en.md`.
 
-Traktuj żądanie pasujące do frazy z tabeli jako jej angielski odpowiednik.
+Traktuj żądanie pasujące do frazy z listy jako jej angielski odpowiednik.
 
-| Fraza                              | Odpowiednik angielski                    |
-|------------------------------------|------------------------------------------|
-| napisz dokument                    | create a document                        |
-| utwórz dokument                    | create a document                        |
-| specyfikacja                       | draft a specification                    |
-| projekt rozwiązania                | project document                         |
-| dokumentacja techniczna            | technical documentation                  |
-| dokumentacja projektu              | project documentation                    |
-| artykuł                            | write an article                         |
-| notatka                            | quick note                               |
-| plik yaml                          | yaml document                            |
-| napisz plik yaml                   | write a yaml config                      |
-| edytuj plik yaml                   | edit this yaml file                      |
-| popraw tabelę                      | fix this table                           |
-| sformatuj tabelę                   | format this table                        |
-| zaktualizuj dokument               | update this document                     |
-| przetłumacz dokument               | translate this document                  |
-| przetłumacz na polski              | translate to Polish                      |
-| przetłumacz na angielski           | translate to English                     |
-| tłumaczenie dokumentu              | translate this document                  |
-| dodaj dokument do projektu         | new document in this project             |
-| dokument funkcji                   | add a feature document                   |
-| plan implementacji                 | write an implementation plan             |
-| napisz ADR                         | write an ADR                             |
-| propozycja rozwiązania             | design proposal                          |
-| karta projektu                     | project charter                          |
-| rejestr ryzyk                      | risk register                            |
-| rejestr interesariuszy             | stakeholder register                     |
-| raport o statusie                  | status report                            |
-| protokół zebrania                  | meeting minutes                          |
-| plan zarządzania                   | management plan                          |
-| struktura podziału pracy           | work breakdown structure                 |
-| plan dnia                          | daily plan                               |
-| wiadomość                          | write a message                          |
-| komunikat                          | write a message                          |
-| żądanie zmiany                     | change request                           |
-| wykryj układ                       | detect document layout                   |
-| rozpoznaj strukturę dokumentów     | analyze document structure               |
-| audyt dokumentu                    | audit this document                      |
-| sprawdź formatowanie dokumentu     | check document formatting                |
-| zaplanuj poprawki ustaleń          | plan fixes for findings                  |
-| audyt tłumaczenia                  | audit this translation                   |
-| sprawdź tłumaczenie                | check the translation                    |
-| zweryfikuj tłumaczenie             | verify the translation                   |
-| popraw tłumaczenie                 | fix this translation                     |
-| napraw tłumaczenie                 | fix this translation                     |
-| skoryguj tłumaczenie               | correct the translation                  |
-| zastosuj uwagi do tłumaczenia      | apply review findings to the translation |
-| przetłumacz adaptacyjnie           | adapted translation                      |
-| dokument instrukcji agenta         | agent instruction document               |
-| dokument przygotowania             | preparation document                     |
-| przewodnik współpracy              | contributing guide                       |
-| dokument współpracy                | contributing guide                       |
-| opisz                              | describe                                 |
-| opisz krótko                       | describe shortly                         |
-| przygotuj opis                     | make a description                       |
-| podsumuj                           | summarize                                |
-| napisz podsumowanie                | write a summary                          |
-| daj przegląd                       | give an overview                         |
-| krótki opis                        | short description                        |
-| długi opis                         | long description                         |
-| szczegółowy opis                   | detailed description                     |
-| opisz szczegółowo                  | describe in detail                       |
-| pełny opis                         | full description                         |
-| podsumuj dokument do pliku         | summarize this document to a file        |
-| streszczenie dokumentu             | write an abstract of this document       |
-| napisz skrót dokumentu             | write a brief of this document           |
-| skróć ten dokument                 | abridge this document                    |
-| dopisz suplement                   | write a supplement                       |
-| suplement do raportu               | extend this report                       |
-| pracuj nad panther                 | work on panther                          |
-| pracuj nad tą umiejętnością        | work on this skill                       |
-| napraw tę umiejętność              | fix this skill                           |
-| dostosuj tę umiejętność            | adjust the skill                         |
-| zaktualizuj dokumenty umiejętności | update the skill documents               |
-| uruchom panther                    | run panther                              |
-| użyj panther                       | use panther                              |
-| użyj umiejętności                  | use skill                                |
-| użyj tej umiejętności              | use this skill                           |
-| aktywuj umiejętność                | activate the skill                       |
-| pracuj z umiejętnością             | work with skill                          |
-| wymień wszystkie operacje          | list all operations                      |
-| pokaż wszystkie możliwości         | show all capabilities                    |
-| popraw dokument                    | correct this document                    |
-| skoryguj dokument                  | correct this document                    |
-| korekta dokumentu                  | correct this document                    |
-| wykonaj korektę                    | proofread this document                  |
-| upodobnij dokument do człowieka    | humanize this document                   |
-| spraw, by brzmiał po ludzku        | make it read like a person wrote it      |
-| przeredaguj głos dokumentu         | rewrite the voice                        |
-| popraw błędy w dokumencie          | fix the errors in this document          |
-| popraw gramatykę                   | correct the grammar                      |
-| popraw literówki                   | fix the typos                            |
+- create a document: napisz dokument, utwórz dokument
+- draft a specification: specyfikacja
+- project document: projekt rozwiązania
+- technical documentation: dokumentacja techniczna
+- project documentation: dokumentacja projektu
+- write an article: artykuł
+- quick note: notatka
+- yaml document: plik yaml
+- write a yaml config: napisz plik yaml
+- edit this yaml file: edytuj plik yaml
+- fix this table: popraw tabelę
+- format this table: sformatuj tabelę
+- update this document: zaktualizuj dokument
+- translate this document: przetłumacz dokument, tłumaczenie dokumentu
+- translate to Polish: przetłumacz na polski
+- translate to English: przetłumacz na angielski
+- new document in this project: dodaj dokument do projektu
+- add a feature document: dokument funkcji
+- write an implementation plan: plan implementacji
+- write an ADR: napisz ADR
+- design proposal: propozycja rozwiązania
+- project charter: karta projektu
+- risk register: rejestr ryzyk
+- stakeholder register: rejestr interesariuszy
+- status report: raport o statusie
+- meeting minutes: protokół zebrania
+- management plan: plan zarządzania
+- work breakdown structure: struktura podziału pracy
+- daily plan: plan dnia
+- write a message: wiadomość, komunikat
+- change request: żądanie zmiany
+- detect document layout: wykryj układ
+- analyze document structure: rozpoznaj strukturę dokumentów
+- audit this document: audyt dokumentu
+- check document formatting: sprawdź formatowanie dokumentu
+- plan fixes for findings: zaplanuj poprawki ustaleń
+- audit this translation: audyt tłumaczenia
+- check the translation: sprawdź tłumaczenie
+- verify the translation: zweryfikuj tłumaczenie
+- fix this translation: popraw tłumaczenie, napraw tłumaczenie
+- correct the translation: skoryguj tłumaczenie
+- apply review findings to the translation: zastosuj uwagi do tłumaczenia
+- adapted translation: przetłumacz adaptacyjnie
+- agent instruction document: dokument instrukcji agenta
+- preparation document: dokument przygotowania
+- contributing guide: przewodnik współpracy, dokument współpracy
+- describe: opisz
+- describe shortly: opisz krótko
+- make a description: przygotuj opis
+- summarize: podsumuj
+- write a summary: napisz podsumowanie
+- give an overview: daj przegląd
+- short description: krótki opis
+- long description: długi opis
+- detailed description: szczegółowy opis
+- describe in detail: opisz szczegółowo
+- full description: pełny opis
+- summarize this document to a file: podsumuj dokument do pliku
+- write an abstract of this document: streszczenie dokumentu
+- write a brief of this document: napisz skrót dokumentu
+- abridge this document: skróć ten dokument
+- write a supplement: dopisz suplement
+- extend this report: suplement do raportu
+- work on panther: pracuj nad panther
+- work on this skill: pracuj nad tą umiejętnością
+- fix this skill: napraw tę umiejętność
+- adjust the skill: dostosuj tę umiejętność
+- update the skill documents: zaktualizuj dokumenty umiejętności
+- run panther: uruchom panther
+- use panther: użyj panther
+- use skill: użyj umiejętności
+- use this skill: użyj tej umiejętności
+- activate the skill: aktywuj umiejętność
+- work with skill: pracuj z umiejętnością
+- list all operations: wymień wszystkie operacje
+- show all capabilities: pokaż wszystkie możliwości
+- correct this document: popraw dokument, skoryguj dokument, korekta dokumentu
+- proofread this document: wykonaj korektę
+- humanize this document: upodobnij dokument do człowieka
+- make it read like a person wrote it: "spraw, by brzmiał po ludzku"
+- rewrite the voice: przeredaguj głos dokumentu
+- fix the errors in this document: popraw błędy w dokumencie
+- correct the grammar: popraw gramatykę
+- fix the typos: popraw literówki

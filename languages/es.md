@@ -52,7 +52,7 @@ Utilice el mismo esquema en cada documento.
 - Una sección de propósito u objetivo, un párrafo que dice qué cubre el documento.
 - Secciones principales en el nivel H2 (`##`), subsecciones en el nivel H3 (`###`).
 
-Las secciones **Información del documento**e**Historial de versiones** son opcionales.
+Las secciones **Información del documento** e **Historial de versiones** son opcionales.
 
 No añada estas secciones a un documento existente.
 
@@ -844,96 +844,88 @@ Las peticiones dirigidas a esta habilidad pueden formularse en español.
 
 Las frases siguientes activan la habilidad del mismo modo que sus equivalentes ingleses en `languages/en.md`.
 
-Trate una petición que coincida con una frase de la tabla como su equivalente inglés.
+Trate una petición que coincida con una frase de la lista como su equivalente inglés.
 
-| Frase                                               | Equivalente inglés                       |
-|-----------------------------------------------------|------------------------------------------|
-| crea un documento                                   | create a document                        |
-| redacta un documento                                | create a document                        |
-| especificación                                      | draft a specification                    |
-| diseño de la solución                               | project document                         |
-| documentación técnica                               | technical documentation                  |
-| documentación del proyecto                          | project documentation                    |
-| artículo                                            | write an article                         |
-| nota                                                | quick note                               |
-| documento yaml                                      | yaml document                            |
-| escribe una configuración yaml                      | write a yaml config                      |
-| edita este archivo yaml                             | edit this yaml file                      |
-| corrige esta tabla                                  | fix this table                           |
-| formatea esta tabla                                 | format this table                        |
-| actualiza este documento                            | update this document                     |
-| traduce este documento                              | translate this document                  |
-| traduce al alemán                                   | translate to German                      |
-| traduce al inglés                                   | translate to English                     |
-| traduce al polaco                                   | translate to Polish                      |
-| traducción de documento                             | translate this document                  |
-| nuevo documento en este proyecto                    | new document in this project             |
-| documento de funcionalidad                          | add a feature document                   |
-| plan de implementación                              | write an implementation plan             |
-| redacta un adr                                      | write an ADR                             |
-| propuesta de diseño                                 | design proposal                          |
-| acta de constitución del proyecto                   | project charter                          |
-| registro de riesgos                                 | risk register                            |
-| registro de partes interesadas                      | stakeholder register                     |
-| informe de estado                                   | status report                            |
-| acta de reunión                                     | meeting minutes                          |
-| plan de gestión                                     | management plan                          |
-| estructura de desglose del trabajo                  | work breakdown structure                 |
-| plan del día                                        | daily plan                               |
-| mensaje                                             | write a message                          |
-| anuncio                                             | write a message                          |
-| solicitud de cambio                                 | change request                           |
-| detecta la disposición del documento                | detect document layout                   |
-| analiza la estructura del documento                 | analyze document structure               |
-| auditoría del documento                             | audit this document                      |
-| comprueba el formato del documento                  | check document formatting                |
-| planifica las correcciones de los hallazgos         | plan fixes for findings                  |
-| auditoría de traducción                             | audit this translation                   |
-| comprueba la traducción                             | check the translation                    |
-| verifica la traducción                              | verify the translation                   |
-| corrige la traducción                               | fix this translation                     |
-| mejora la traducción                                | fix this translation                     |
-| aplica las correcciones de revisión a la traducción | apply review findings to the translation |
-| traducción adaptada                                 | adapted translation                      |
-| documento de instrucciones de agente                | agent instruction document               |
-| documento de preparación                            | preparation document                     |
-| guía de contribución                                | contributing guide                       |
-| guía del colaborador                                | contributing guide                       |
-| describe                                            | describe                                 |
-| describe brevemente                                 | describe shortly                         |
-| redacta una descripción                             | make a description                       |
-| resume                                              | summarize                                |
-| escribe un resumen                                  | write a summary                          |
-| da una visión general                               | give an overview                         |
-| descripción corta                                   | short description                        |
-| descripción detallada                               | detailed description                     |
-| describe en detalle                                 | describe in detail                       |
-| descripción completa                                | full description                         |
-| resume este documento en un archivo                 | summarize this document to a file        |
-| compendio del documento                             | write an abstract of this document       |
-| redacta un compendio de este documento              | write a brief of this document           |
-| abrevia este documento                              | abridge this document                    |
-| escribe un suplemento                               | write a supplement                       |
-| amplía este informe                                 | extend this report                       |
-| trabaja en panther                                  | work on panther                          |
-| trabaja en esta habilidad                           | work on this skill                       |
-| repara esta habilidad                               | fix this skill                           |
-| ajusta la habilidad                                 | adjust the skill                         |
-| actualiza los documentos de la habilidad            | update the skill documents               |
-| ejecuta panther                                     | run panther                              |
-| usa panther                                         | use panther                              |
-| usa la habilidad                                    | use skill                                |
-| usa esta habilidad                                  | use this skill                           |
-| activa la habilidad                                 | activate the skill                       |
-| trabaja con la habilidad                            | work with skill                          |
-| lista todas las operaciones                         | list all operations                      |
-| muestra todas las capacidades                       | show all capabilities                    |
-| corrige este documento                              | correct this document                    |
-| corregir este documento                             | correct this document                    |
-| revisa este documento                               | proofread this document                  |
-| humaniza este documento                             | humanize this document                   |
-| como si lo hubiera escrito una persona              | make it read like a person wrote it      |
-| reescribe la voz del documento                      | rewrite the voice                        |
-| corrige la gramática                                | correct the grammar                      |
-| corrige las erratas                                 | fix the typos                            |
-| corrige los errores del documento                   | fix the errors in this document          |
+- create a document: crea un documento, redacta un documento
+- draft a specification: especificación
+- project document: diseño de la solución
+- technical documentation: documentación técnica
+- project documentation: documentación del proyecto
+- write an article: artículo
+- quick note: nota
+- yaml document: documento yaml
+- write a yaml config: escribe una configuración yaml
+- edit this yaml file: edita este archivo yaml
+- fix this table: corrige esta tabla
+- format this table: formatea esta tabla
+- update this document: actualiza este documento
+- translate this document: traduce este documento, traducción de documento
+- translate to German: traduce al alemán
+- translate to English: traduce al inglés
+- translate to Polish: traduce al polaco
+- new document in this project: nuevo documento en este proyecto
+- add a feature document: documento de funcionalidad
+- write an implementation plan: plan de implementación
+- write an ADR: redacta un adr
+- design proposal: propuesta de diseño
+- project charter: acta de constitución del proyecto
+- risk register: registro de riesgos
+- stakeholder register: registro de partes interesadas
+- status report: informe de estado
+- meeting minutes: acta de reunión
+- management plan: plan de gestión
+- work breakdown structure: estructura de desglose del trabajo
+- daily plan: plan del día
+- write a message: mensaje, anuncio
+- change request: solicitud de cambio
+- detect document layout: detecta la disposición del documento
+- analyze document structure: analiza la estructura del documento
+- audit this document: auditoría del documento
+- check document formatting: comprueba el formato del documento
+- plan fixes for findings: planifica las correcciones de los hallazgos
+- audit this translation: auditoría de traducción
+- check the translation: comprueba la traducción
+- verify the translation: verifica la traducción
+- fix this translation: corrige la traducción, mejora la traducción
+- apply review findings to the translation: aplica las correcciones de revisión a la traducción
+- adapted translation: traducción adaptada
+- agent instruction document: documento de instrucciones de agente
+- preparation document: documento de preparación
+- contributing guide: guía de contribución, guía del colaborador
+- describe: describe
+- describe shortly: describe brevemente
+- make a description: redacta una descripción
+- summarize: resume
+- write a summary: escribe un resumen
+- give an overview: da una visión general
+- short description: descripción corta
+- detailed description: descripción detallada
+- describe in detail: describe en detalle
+- full description: descripción completa
+- summarize this document to a file: resume este documento en un archivo
+- write an abstract of this document: compendio del documento
+- write a brief of this document: redacta un compendio de este documento
+- abridge this document: abrevia este documento
+- write a supplement: escribe un suplemento
+- extend this report: amplía este informe
+- work on panther: trabaja en panther
+- work on this skill: trabaja en esta habilidad
+- fix this skill: repara esta habilidad
+- adjust the skill: ajusta la habilidad
+- update the skill documents: actualiza los documentos de la habilidad
+- run panther: ejecuta panther
+- use panther: usa panther
+- use skill: usa la habilidad
+- use this skill: usa esta habilidad
+- activate the skill: activa la habilidad
+- work with skill: trabaja con la habilidad
+- list all operations: lista todas las operaciones
+- show all capabilities: muestra todas las capacidades
+- correct this document: corrige este documento, corregir este documento
+- proofread this document: revisa este documento
+- humanize this document: humaniza este documento
+- make it read like a person wrote it: como si lo hubiera escrito una persona
+- rewrite the voice: reescribe la voz del documento
+- correct the grammar: corrige la gramática
+- fix the typos: corrige las erratas
+- fix the errors in this document: corrige los errores del documento

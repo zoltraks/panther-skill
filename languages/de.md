@@ -52,7 +52,7 @@ Verwende denselben Aufbau in jedem Dokument.
 - Ein Abschnitt zum Zweck oder Ziel, ein Absatz, der sagt, was das Dokument abdeckt.
 - Hauptabschnitte auf Ebene H2 (`##`), Unterabschnitte auf Ebene H3 (`###`).
 
-Die Abschnitte **Dokumentinformationen**und**Versionsverlauf** sind optional.
+Die Abschnitte **Dokumentinformationen** und **Versionsverlauf** sind optional.
 
 Füge diese Abschnitte nicht zu einem bestehenden Dokument hinzu.
 
@@ -842,96 +842,88 @@ An diese Fähigkeit gerichtete Anfragen können auf Deutsch formuliert sein.
 
 Die folgenden Phrasen aktivieren die Fähigkeit genauso wie ihre englischen Entsprechungen in `languages/en.md`.
 
-Behandle eine Anfrage, die einer Phrase aus der Tabelle entspricht, wie ihre englische Entsprechung.
+Behandle eine Anfrage, die einer Phrase aus der Liste entspricht, wie ihre englische Entsprechung.
 
-| Phrase                                | Englische Entsprechung                   |
-|---------------------------------------|------------------------------------------|
-| erstelle ein dokument                 | create a document                        |
-| schreibe ein dokument                 | create a document                        |
-| spezifikation                         | draft a specification                    |
-| lösungsentwurf                        | project document                         |
-| technische dokumentation              | technical documentation                  |
-| projektdokumentation                  | project documentation                    |
-| artikel                               | write an article                         |
-| notiz                                 | quick note                               |
-| yaml-dokument                         | yaml document                            |
-| schreibe eine yaml-konfiguration      | write a yaml config                      |
-| yaml-datei bearbeiten                 | edit this yaml file                      |
-| tabelle korrigieren                   | fix this table                           |
-| tabelle formatieren                   | format this table                        |
-| dokument aktualisieren                | update this document                     |
-| dokument übersetzen                   | translate this document                  |
-| übersetze ins deutsche                | translate to German                      |
-| übersetze ins englische               | translate to English                     |
-| übersetze ins polnische               | translate to Polish                      |
-| dokumentenübersetzung                 | translate this document                  |
-| neues dokument im projekt             | new document in this project             |
-| funktionsdokument                     | add a feature document                   |
-| implementierungsplan                  | write an implementation plan             |
-| schreibe einen adr                    | write an ADR                             |
-| entwurfsvorschlag                     | design proposal                          |
-| projektauftrag                        | project charter                          |
-| risikoregister                        | risk register                            |
-| stakeholder-register                  | stakeholder register                     |
-| statusbericht                         | status report                            |
-| besprechungsprotokoll                 | meeting minutes                          |
-| managementplan                        | management plan                          |
-| projektstrukturplan                   | work breakdown structure                 |
-| tagesplan                             | daily plan                               |
-| nachricht                             | write a message                          |
-| mitteilung                            | write a message                          |
-| änderungsantrag                       | change request                           |
-| layout erkennen                       | detect document layout                   |
-| dokumentstruktur analysieren          | analyze document structure               |
-| dokument-audit                        | audit this document                      |
-| formatierung prüfen                   | check document formatting                |
-| korrekturen für feststellungen planen | plan fixes for findings                  |
-| übersetzungs-audit                    | audit this translation                   |
-| prüfe die übersetzung                 | check the translation                    |
-| überprüfe die übersetzung             | verify the translation                   |
-| korrigiere die übersetzung            | fix this translation                     |
-| verbessere die übersetzung            | fix this translation                     |
-| wende die übersetzungskorrekturen an  | apply review findings to the translation |
-| adaptiv übersetzen                    | adapted translation                      |
-| agenten-anweisungsdokument            | agent instruction document               |
-| vorbereitungsdokument                 | preparation document                     |
-| contributing-leitfaden                | contributing guide                       |
-| mitarbeitsleitfaden                   | contributing guide                       |
-| beschreibe                            | describe                                 |
-| beschreibe kurz                       | describe shortly                         |
-| erstelle eine beschreibung            | make a description                       |
-| fasse zusammen                        | summarize                                |
-| schreibe eine zusammenfassung         | write a summary                          |
-| gib einen überblick                   | give an overview                         |
-| kurzbeschreibung                      | short description                        |
-| ausführliche beschreibung             | detailed description                     |
-| beschreibe detailliert                | describe in detail                       |
-| vollständige beschreibung             | full description                         |
-| dokument-zusammenfassung erstellen    | summarize this document to a file        |
-| kurzfassung des dokuments             | write an abstract of this document       |
-| schreibe eine kurzfassung             | write a brief of this document           |
-| kürze dieses dokument                 | abridge this document                    |
-| schreibe eine ergänzung               | write a supplement                       |
-| ergänzung zum bericht                 | extend this report                       |
-| arbeite an panther                    | work on panther                          |
-| arbeite an dieser fähigkeit           | work on this skill                       |
-| repariere diese fähigkeit             | fix this skill                           |
-| passe diese fähigkeit an              | adjust the skill                         |
-| aktualisiere die fähigkeitsdokumente  | update the skill documents               |
-| starte panther                        | run panther                              |
-| verwende panther                      | use panther                              |
-| verwende die fähigkeit                | use skill                                |
-| verwende diese fähigkeit              | use this skill                           |
-| aktiviere die fähigkeit               | activate the skill                       |
-| arbeite mit der fähigkeit             | work with skill                          |
-| liste alle operationen auf            | list all operations                      |
-| zeige alle fähigkeiten                | show all capabilities                    |
-| korrigiere das dokument               | correct this document                    |
-| dokument korrigieren                  | correct this document                    |
-| korrektur lesen                       | proofread this document                  |
-| dokument menschlich klingen lassen    | humanize this document                   |
-| als hätte ein mensch es geschrieben   | make it read like a person wrote it      |
-| stimme des dokuments umschreiben      | rewrite the voice                        |
-| behebe die grammatik                  | correct the grammar                      |
-| rechtschreibfehler korrigieren        | fix the typos                            |
-| behebe die fehler im dokument         | fix the errors in this document          |
+- create a document: erstelle ein dokument, schreibe ein dokument
+- draft a specification: spezifikation
+- project document: lösungsentwurf
+- technical documentation: technische dokumentation
+- project documentation: projektdokumentation
+- write an article: artikel
+- quick note: notiz
+- yaml document: yaml-dokument
+- write a yaml config: schreibe eine yaml-konfiguration
+- edit this yaml file: yaml-datei bearbeiten
+- fix this table: tabelle korrigieren
+- format this table: tabelle formatieren
+- update this document: dokument aktualisieren
+- translate this document: dokument übersetzen, dokumentenübersetzung
+- translate to German: übersetze ins deutsche
+- translate to English: übersetze ins englische
+- translate to Polish: übersetze ins polnische
+- new document in this project: neues dokument im projekt
+- add a feature document: funktionsdokument
+- write an implementation plan: implementierungsplan
+- write an ADR: schreibe einen adr
+- design proposal: entwurfsvorschlag
+- project charter: projektauftrag
+- risk register: risikoregister
+- stakeholder register: stakeholder-register
+- status report: statusbericht
+- meeting minutes: besprechungsprotokoll
+- management plan: managementplan
+- work breakdown structure: projektstrukturplan
+- daily plan: tagesplan
+- write a message: nachricht, mitteilung
+- change request: änderungsantrag
+- detect document layout: layout erkennen
+- analyze document structure: dokumentstruktur analysieren
+- audit this document: dokument-audit
+- check document formatting: formatierung prüfen
+- plan fixes for findings: korrekturen für feststellungen planen
+- audit this translation: übersetzungs-audit
+- check the translation: prüfe die übersetzung
+- verify the translation: überprüfe die übersetzung
+- fix this translation: korrigiere die übersetzung, verbessere die übersetzung
+- apply review findings to the translation: wende die übersetzungskorrekturen an
+- adapted translation: adaptiv übersetzen
+- agent instruction document: agenten-anweisungsdokument
+- preparation document: vorbereitungsdokument
+- contributing guide: contributing-leitfaden, mitarbeitsleitfaden
+- describe: beschreibe
+- describe shortly: beschreibe kurz
+- make a description: erstelle eine beschreibung
+- summarize: fasse zusammen
+- write a summary: schreibe eine zusammenfassung
+- give an overview: gib einen überblick
+- short description: kurzbeschreibung
+- detailed description: ausführliche beschreibung
+- describe in detail: beschreibe detailliert
+- full description: vollständige beschreibung
+- summarize this document to a file: dokument-zusammenfassung erstellen
+- write an abstract of this document: kurzfassung des dokuments
+- write a brief of this document: schreibe eine kurzfassung
+- abridge this document: kürze dieses dokument
+- write a supplement: schreibe eine ergänzung
+- extend this report: ergänzung zum bericht
+- work on panther: arbeite an panther
+- work on this skill: arbeite an dieser fähigkeit
+- fix this skill: repariere diese fähigkeit
+- adjust the skill: passe diese fähigkeit an
+- update the skill documents: aktualisiere die fähigkeitsdokumente
+- run panther: starte panther
+- use panther: verwende panther
+- use skill: verwende die fähigkeit
+- use this skill: verwende diese fähigkeit
+- activate the skill: aktiviere die fähigkeit
+- work with skill: arbeite mit der fähigkeit
+- list all operations: liste alle operationen auf
+- show all capabilities: zeige alle fähigkeiten
+- correct this document: korrigiere das dokument, dokument korrigieren
+- proofread this document: korrektur lesen
+- humanize this document: dokument menschlich klingen lassen
+- make it read like a person wrote it: als hätte ein mensch es geschrieben
+- rewrite the voice: stimme des dokuments umschreiben
+- correct the grammar: behebe die grammatik
+- fix the typos: rechtschreibfehler korrigieren
+- fix the errors in this document: behebe die fehler im dokument

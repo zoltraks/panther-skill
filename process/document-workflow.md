@@ -6,26 +6,24 @@
 
 > **Key items:** intake, parameter resolution, detection, rule selection, drafting, validation, delivery
 
-This file defines the required workflow.
-
-Follow it for every document task, whether the result is a new file, an edit to an existing file, a reformatting, or a translation.
+Follow this required workflow for every document task: a new file, an edit, a reformatting, or a translation.
 
 ## Contents
 
 | Section                    | Line | What it covers                                     |
 |----------------------------|------|----------------------------------------------------|
-| Intake                     | 32   | Task classification and mode routing               |
-| Parameter Resolution       | 69   | Defaults, acceptance gate, and parameter questions |
-| Question Surfaces          | 122  | Answer caps, guessed options, Cancel, ordering     |
-| Detection                  | 155  | Encoding, dialect, and convention detection        |
-| Scope Detection            | 197  | Project-layout signals and scope selection         |
-| Rule Selection             | 231  | Layered rule-file loading order                    |
-| Section Plan               | 258  | Type-driven structure, selection, and format       |
-| Plan Confirmation          | 277  | The pre-execution proceed/adjust/cancel gate       |
-| Drafting And Editing       | 299  | Templates, minimal diff, and reformatting tools    |
-| Editing Governed Documents | 329  | Governed-set inventory and rename discipline       |
-| Validation                 | 351  | Mechanical checks before delivery                  |
-| Delivery                   | 379  | Confirmation gates and reporting                   |
+| Intake                     | 30   | Task classification and mode routing               |
+| Parameter Resolution       | 65   | Defaults, acceptance gate, and parameter questions |
+| Question Surfaces          | 116  | Answer caps, guessed options, Cancel, ordering     |
+| Detection                  | 145  | Encoding, dialect, and convention detection        |
+| Scope Detection            | 187  | Project-layout signals and scope selection         |
+| Rule Selection             | 219  | Layered rule-file loading order                    |
+| Section Plan               | 246  | Type-driven structure, selection, and format       |
+| Plan Confirmation          | 265  | The pre-execution proceed/adjust/cancel gate       |
+| Drafting And Editing       | 287  | Templates, minimal diff, and reformatting tools    |
+| Editing Governed Documents | 321  | Governed-set inventory and rename discipline       |
+| Validation                 | 343  | Mechanical checks before delivery                  |
+| Delivery                   | 371  | Confirmation gates and reporting                   |
 
 A create task skips `Detection`, `Editing Governed Documents`, and the reformat tool sequence inside `Drafting And Editing` - they serve existing files only.
 
@@ -60,9 +58,7 @@ A describe task produces an inline response, not a document - a request that nam
 
 Identify the target file or the intended output location before writing anything.
 
-A request that names a target but leaves the operation vague - "look at this file", "work with this document".
-
-Authorizes analysis and a proposal only: report what the task could be, wait for the named operation, and write nothing.
+A request that names a target but leaves the operation vague - "look at this file", "work with this document" - authorizes analysis and a proposal only: report what the task could be, wait for the named operation, and write nothing.
 
 Read the whole target document when editing, conventions are detected from the document itself.
 
@@ -72,7 +68,7 @@ When creating a new standalone document, confirm the parameters before writing.
 
 Ask the user whether to accept the defaults or configure the core parameters.
 
-The gate carries `Cancel` like every other surface.
+The gate carries a cancel-class entry like every other surface.
 
 When the request asks for parameters in JSON or another machine-readable format, or names `json` or `diagnostic` mode, apply `process/json-exchange.md` to every pending question surface.
 
@@ -94,8 +90,6 @@ The acceptance question emits as the `parameters-acceptance` `choice` parameter 
 | Delivery          | File in the location named by the request                           |
 
 The three layout parameters together resolve the document's prose layout, one of the conventions defined in `conventions/prose-layout.md` - the defaults produce `separated`.
-
-The wrap-width question is asked only when the wrapping answer chooses a fixed width.
 
 If the user accepts the defaults or says "bypass", proceed immediately.
 
@@ -121,34 +115,30 @@ Conventional names in other languages are declared in the matching `languages/` 
 
 ## Question Surfaces
 
-Every question the workflow asks - parameter resolution, confirmations, and procedure gates - presents at most four answers.
+Every question the workflow asks - parameter resolution, confirmations, and procedure gates - follows the Question Delivery rules of `process/decision-modes.md`: the entry limit, the closing cancel-class entry or `Proceed`, paging, and what a cancel-class answer does.
 
 A surface exists only for a decision the request leaves open - never ask a question whose answer the request, the target's governing rules, or detection evidence already provides.
 
-A choice question lists up to three candidate options guessed from the file's location, followed by `Cancel` as the last answer.
+A choice question lists up to three candidate options guessed from the file's location, followed by the cancel-class entry, `Cancel` unless the surface owns another label.
 
 Rank the guesses by location evidence: the target file's detected value first, then the dominant convention of the target directory, then the scope or language-file default, then the skill default.
 
 Mark the strongest candidate `(recommended)`.
 
-Free-text answers stay available through the host's own input path.
+Free-text answers stay available through the host's own input path and do not consume an option slot.
 
-They do not consume an option slot.
-
-The `Cancel` stops the questioning and aborts the operation - write nothing, report the abort briefly, and wait for a new request.
+On a cancel-class answer, write nothing and report the stop briefly.
 
 Ask format questions - encoding and line endings - before the document-type question.
 
 The document type is always its own surface, never bundled with a format question.
 
-A confirmation surface offers its genuine choices plus `Cancel` - a yes or no gate lists its two answers and `Cancel`, not three artificial guesses.
+A confirmation surface offers its genuine choices plus the cancel-class entry - a yes or no gate lists its two answers and that entry, not three artificial guesses.
 
-A selection surface - a checklist where several options may be chosen - never advances on an empty answer: at least one option must be selected before the questioning moves on, and only `Cancel` closes the surface without a selection.
+A selection surface - a checklist where several options may be chosen - never advances on an empty answer: at least one option must be selected before the questioning moves on, and only the cancel-class entry closes the surface without a selection.
 
-When the candidate list exceeds the four-answer cap, split it with a group question:
-first ask which group the answer belongs to - at most three groups plus `Cancel` - then ask a follow-up listing only that group's options.
-
-The grouped form keeps every surface within the cap instead of handing the host one oversized menu it would split arbitrarily.
+When candidates fall into natural groups, a group question may serve as the paging:
+first ask which group the answer belongs to - at most three groups plus the cancel-class entry - then ask a follow-up listing only that group's options.
 
 These rules apply to every surface the procedures raise: parameter questions on create, the encoding-ambiguity ask on edit, overwrite and fix-plan confirmations, translate and derive gates, the plan-confirmation gate, and mode selection.
 
@@ -214,9 +204,7 @@ When the task touches a project or repository, detect the document scope before 
 
 A site-generator configuration file is a stronger signal than `docs/GUIDELINES.md` - a repository with both `mkdocs.yml` and `docs/GUIDELINES.md` follows the site scope for placement and registration, while the guidelines document still governs the project's own rules.
 
-The scope describes how documents are organized in the project.
-
-Where new documents go, which naming convention applies, and which registration or index files must be updated when a document is added, moved, or removed.
+The scope describes how documents are organized in the project: where new documents go, which naming convention applies, and which registration or index files must be updated when a document is added, moved, or removed.
 
 In a multi-project repository, detection runs per directory - the scope of the subproject that contains the target file applies.
 
@@ -243,9 +231,9 @@ Load rule files in this order:
 5. **`conventions/markdown-dialects.md`** - load when the document uses a non-default dialect or when the request involves reformatting.
 6. **`conventions/prose-layout.md`** - load when the task involves prose formatting or a layout conversion, when a layout parameter was configured on create, or when layout detection is ambiguous.
 7. **`conventions/links-and-images.md`** - load when the task authors or substantially revises links, cross-references, or images, or when the request names accessibility or link cleanup.
-7. **`conventions/rst-documents.md`** - load when the task touches an `.rst` file or when a scope file delegates to it.
-8. **`conventions/asciidoc-documents.md`** - load when the task touches an `.adoc` file or when a scope file delegates to it.
-9. **`types/yaml-document.md`** - load when the task touches a `.yaml` or `.yml` file - it resolves as the document type and replaces the language-baseline prose rules with YAML syntax rules.
+8. **`conventions/rst-documents.md`** - load when the task touches an `.rst` file or when a scope file delegates to it.
+9. **`conventions/asciidoc-documents.md`** - load when the task touches an `.adoc` file or when a scope file delegates to it.
+10. **`types/yaml-document.md`** - load when the task touches a `.yaml` or `.yml` file - it resolves as the document type and replaces the language-baseline prose rules with YAML syntax rules.
 
 On a Translate task the selection shifts: `languages/<lang>.md` is the target language, and `process/translate-document.md` defines the procedure.
 
@@ -284,7 +272,7 @@ The `plan-confirmation` choice offers `Proceed` (recommended), `Adjust`, and `Ca
 
 The `Adjust` returns to the relevant question or accepts a free-text change to the plan.
 
-The `Cancel` aborts the operation per `## Question Surfaces`.
+The `Cancel` stops the operation per `## Question Surfaces`.
 
 The gate runs on every document task - create, edit, reformat, translate, derive, correct, and section adjustments.
 
@@ -316,7 +304,11 @@ On documents spanning several sections, run the language linter on the draft bef
 
 For a requested reformatting, prefer the dedicated tools over hand edits:
 
-The `scripts/normalize-chars.py` tool maps typographic characters to ASCII, `scripts/split-sentences.py` separates packed sentences onto individual logical lines, `scripts/reflow-prose.py --wrap --width N` wraps prose and `--unwrap` joins wrapped continuations back into logical lines, `scripts/format-table.py` realigns tables, `scripts/align-comments.py` aligns `#` comments inside plain-text and shell blocks.
+- `scripts/normalize-chars.py` - maps typographic characters to ASCII.
+- `scripts/split-sentences.py` - separates packed sentences onto individual logical lines.
+- `scripts/reflow-prose.py --wrap --width N` - wraps prose, `--unwrap` joins wrapped continuations back into logical lines.
+- `scripts/format-table.py` - realigns tables.
+- `scripts/align-comments.py` - aligns `#` comments inside plain-text and shell blocks.
 
 Order mutating passes so content-changing fixes come first - character normalization, sentence splits, and language-lint corrections - and `format-table.py` runs last, because any later text edit inside a cell re-breaks the source alignment.
 

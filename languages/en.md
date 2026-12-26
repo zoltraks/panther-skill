@@ -52,7 +52,7 @@ Use the same layout in every document.
 - A purpose section, one paragraph stating what the document covers.
 - Main sections at H2 (`##`), subsections at H3 (`###`).
 
-The **Document Information**and**Version History** sections are optional.
+The **Document Information** and **Version History** sections are optional.
 
 Do not add these sections to an existing document.
 

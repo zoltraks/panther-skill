@@ -6,23 +6,21 @@
 
 > **Key items:** language pair resolution, industry glossary selection, single-pass translation, structure preservation, validation, delivery
 
-This file defines the translate procedure.
-
-Follow it whenever the request asks to translate, render, or produce a document in another language.
+Follow this procedure whenever the request asks to translate, render, or produce a document in another language.
 
 ## Contents
 
 | Section              | Line | What it covers                                     |
 |----------------------|------|----------------------------------------------------|
-| When This Applies    | 29   | Task classification and neighbor tasks             |
-| Parameter Resolution | 41   | Translate parameters and the acceptance gate       |
-| Detection            | 76   | Language, type, industry, and format-contract scan |
-| Rule Loading         | 109  | Ordered rule and contract-mapping loading          |
-| Translation Pass     | 121  | Terminology lock, chunked rendering, pass rules    |
-| Adapted Translation  | 206  | Adapted-fidelity rules and reporting               |
-| Validation           | 222  | Parity, mechanical checks, and self-review         |
-| Delivery             | 305  | Output conventions and the delivery report         |
-| Non-Goals            | 313  | Out-of-scope behaviors                             |
+| When This Applies    | 27   | Task classification and neighbor tasks             |
+| Parameter Resolution | 39   | Translate parameters and the acceptance gate       |
+| Detection            | 74   | Language, type, industry, and format-contract scan |
+| Rule Loading         | 107  | Ordered rule and contract-mapping loading          |
+| Translation Pass     | 119  | Terminology lock, chunked rendering, pass rules    |
+| Adapted Translation  | 200  | Adapted-fidelity rules and reporting               |
+| Validation           | 216  | Parity, mechanical checks, and self-review         |
+| Delivery             | 299  | Output conventions and the delivery report         |
+| Non-Goals            | 307  | Out-of-scope behaviors                             |
 
 Use the map to read the sections relevant to the task, unless the active procedure requires the whole file.
 
@@ -149,16 +147,14 @@ A document too long for one render pass is translated in chunks, each covering a
 
 Render sequentially: for each chunk, read its source span immediately before writing the rendering, so the source text is in context while it is translated - never render a span recalled from earlier context, and re-read the span when in doubt.
 
-After writing each chunk, run `scripts/lint-polish.py` on `pl` output and `scripts/lint-english.py` on `en` output, resolving every error before rendering the next chunk.
+After writing each chunk, run `scripts/lint-polish.py` on `pl` output and `scripts/lint-english.py` on `en` output, resolving every error before rendering the next chunk, whether the chunks land in one growing file or in separate part files awaiting assembly.
 
-Whether the chunks land in one growing file or in separate part files awaiting assembly.
-
-A systematic calque habit caught on the first chunk costs one fix instead of repeating in every remaining chunk, and a fix applied at assembly scale invites destructive bulk edits.
+A calque habit caught on the first chunk costs one fix, while a fix applied at assembly scale invites destructive bulk edits.
 
 When a lint finding needs a bulk fix, `scripts/lint-polish.py --group-by-form` summarizes the repeated forms, and the replacement pass follows the Scripted Bulk Edits rule in `principles/authoring-rules.md`.
 
 A scripted rewrite of anchors or link targets operates inside the `[text](#target)` span only, then re-verifies the file it just wrote: every `](#` opener still pairs with a closing `)`, no `]#` sequence outside a link target exists, and every referenced anchor still resolves.
-A fixup that rewrites whole lines can eat the delimiters it was written to preserve - `[id]#anchor)` resolves nothing, and the post-pass check is the only guard against shipping it.
+A whole-line rewrite can eat the delimiters - `[id]#anchor)` resolves nothing, and only the post-pass check catches it.
 
 A bulk edit that changes heading text - punctuation normalization, a calque fix - moves the heading's slug, so anchor resolution runs again after every such pass, never only once at the end.
 
@@ -184,9 +180,7 @@ The fence language tag and the block's structure never change.
 
 Apply the pair file's style-adaptation table to every element - heading case, section-name mapping, quote and dash conventions, example headings.
 
-Render every element the resolved contract mapping covers - section names, table headers, status and verdict vocabularies, fixed phrases and legends, glossary conventions, title and filename patterns.
-
-Exactly as the contract renders them, and elements the contract does not cover follow the normal rule chain.
+Render every element the resolved contract mapping covers - section names, table headers, status and verdict vocabularies, fixed phrases and legends, glossary conventions, title and filename patterns - exactly as the contract renders them, and elements the contract does not cover follow the normal rule chain.
 
 Section names, field labels, row labels, table headers, and status vocabulary translate by default - source-language retention is the declared exception, never the rule: only surfaces the resolved contract explicitly keeps (register identifiers, governed tokens, acronym and register glossary subsections, code and identifiers) stay untranslated.
 
@@ -262,7 +256,7 @@ Self-review against `process/document-checklist.md` plus the translation items:
 
 - Heading capitalization follows the target language.
 - Section names map through the language file's type table when the type is known.
-- Every element a resolved format contract covers - section names, table headers, status and verdict vocabularies, fixed phrases, glossary conventions. Renders per the contract, and contract vocabulary is not left in the source language when the contract maps it.
+- Every element a resolved format contract covers - section names, table headers, status and verdict vocabularies, fixed phrases, glossary conventions - renders per the contract, and contract vocabulary is not left in the source language when the contract maps it.
 - Metadata rows describing the document itself record the rendering - the language row names the target language.
 - Polish output carries full diacritics in composed form.
 - No typographic quotes were introduced where the target baseline requires ASCII.

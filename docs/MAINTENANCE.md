@@ -90,7 +90,7 @@ Files over 300 lines must also include a `## Contents` table.
 
 ## Registration Contract
 
-Register every new rule file in its directory's `README.md` index with a line saying what it it, under the section matching its directory.
+Register every new rule file in its directory's `README.md` index with a line saying what it is, under the section matching its directory.
 
 Keep registry lines single-line where the content allows - `SKILL.md` must stay under 500 lines, and the detail belongs in the registered file anyway.
 

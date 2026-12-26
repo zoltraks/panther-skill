@@ -4,10 +4,10 @@
 
 > **Scope:** Index of the authoring invariants under `principles/`
 
-> **Key items:** mandatory load
+> **Key items:** create and edit load
 
 ## Index
 
-| File                 | Load when                                  |
-|----------------------|--------------------------------------------|
-| `authoring-rules.md` | Every document task - non-negotiable rules |
+| File                 | Load when                      |
+|----------------------|--------------------------------|
+| `authoring-rules.md` | Creating or editing a document |

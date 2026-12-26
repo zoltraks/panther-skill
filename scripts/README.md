@@ -22,8 +22,8 @@ They do not modify documents beyond the specific task each tool performs.
 |------------------|------|------------------------------------------|
 | Tool Classes     | 30   | Tool groups and when to run them         |
 | Commands         | 90   | Per-tool usage, flags, and output        |
-| Validation Order | 362  | Recommended run sequence                 |
-| Limitations      | 393  | Known parsing limits and validator scope |
+| Validation Order | 360  | Recommended run sequence                 |
+| Limitations      | 391  | Known parsing limits and validator scope |
 
 Use the map to read the sections relevant to the task, unless the active procedure requires the whole file.
 
@@ -79,7 +79,7 @@ A missing file under a known skill directory reports as unresolved.
 
 A missing file anywhere else reports `UNKNOWN_FILE`.
 
-`check-update.py` reports the git upstream status of the skill repository for the explicit the update check in `process/skill-update.md`, and always exits `0` with a `STATUS` verdict line.
+`check-update.py` reports the git upstream status of the skill repository for the explicit update check in `process/skill-update.md`, and always exits `0` with a `STATUS` verdict line.
 
 Its verdicts after upstream resolution carry `tip_sha` and `tip_date` details identifying the incoming tip commit - the pull path applies no cryptographic verification, so those fields are the review anchor an agent presents before asking to pull.
 
@@ -214,9 +214,7 @@ The script exits `1` when a gated check reports findings and `0` otherwise.
 
 `--compact` moves the column to the minimum.
 
-A block whose opening fence is preceded by `<!-- align-comments: off -->` - optionally with one blank line between the marker and the fence.
-
-Is skipped entirely, so the marker exempts deliberate examples of misalignment from both fixing and `--check`.
+A block whose opening fence is preceded by `<!-- align-comments: off -->` - optionally with one blank line between the marker and the fence, is skipped entirely, so the marker exempts deliberate examples of misalignment from both fixing and `--check`.
 
 The convention lives in `conventions/plain-text-comments.md`.
 
