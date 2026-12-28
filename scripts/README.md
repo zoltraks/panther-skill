@@ -22,8 +22,8 @@ They do not modify documents beyond the specific task each tool performs.
 |------------------|------|------------------------------------------|
 | Tool Classes     | 30   | Tool groups and when to run them         |
 | Commands         | 92   | Per-tool usage, flags, and output        |
-| Validation Order | 362  | Recommended run sequence                 |
-| Limitations      | 393  | Known parsing limits and validator scope |
+| Validation Order | 413  | Recommended run sequence                 |
+| Limitations      | 444  | Known parsing limits and validator scope |
 
 Use the map to read the sections relevant to the task, unless the active procedure requires the whole file.
 
@@ -31,19 +31,19 @@ Use the map to read the sections relevant to the task, unless the active procedu
 
 ### Document-Production Tools
 
-Run `detect-encoding.py`, `detect-scope.py`, `normalize-chars.py`, `split-sentences.py`, `reflow-prose.py`, `wrap-prose.py`, `format-table.py`, `align-comments.py`, `validate-document.py`, `check-document.py`, `fix-document.py`, `diff-content.py`, `census-document.py`, `check-sections.py`, `check-parity.py`, `check-titles.py`, `safe-replace.py`, `apply-pairs.py`, `diff-identifiers.py`, `renumber-sections.py`, `lint-polish.py`, `lint-english.py`, and `check-consistency.py` in place from the skill repository:
+Run `detect-encoding.py`, `detect-scope.py`, `normalize-chars.py`, `split-sentences.py`, `reflow-prose.py`, `wrap-prose.py`, `format-table.py`, `align-comments.py`, `validate-document.py`, `check-document.py`, `fix-document.py`, `diff-content.py`, `census-document.py`, `check-sections.py`, `check-parity.py`, `check-titles.py`, `safe-replace.py`, `apply-pairs.py`, `diff-identifiers.py`, `renumber-sections.py`, `lint-polish.py`, `lint-english.py`, `lint-german.py`, `lint-french.py`, `lint-spanish.py`, `lint-prose.py`, `check-consistency.py`, and `check-links.py` in place from the skill repository:
 
 `python <skill-root>/scripts/<tool>.py <file>`.
 
 In-place invocation is the default.
 
-The tools are self-contained, write nothing to the skill repository, and resolve their rule resources relative to their own location, so `lint-polish.py` and `lint-english.py` find their rule tables without `--rules` and `check-sections.py` resolves bare type slugs and language codes.
+The tools are self-contained, write nothing to the skill repository, and resolve their rule resources relative to their own location, so the vocabulary lints find their rule tables without `--rules` and `check-sections.py` resolves bare type slugs and language codes.
 
 When the skill root cannot be invoked directly.
 
 For example the skill payload exists only as pasted content - copy the needed tools into the working repository's `work/` directory under a `.tmp.` name and remove them after use.
 
-In that mode `lint-polish.py` and `lint-english.py` cannot auto-discover their rule tables - pass them explicitly with `--rules <path>` pointing at the skill's `languages/pl.md` or `languages/en.md` and the matching glossary files, or set `PANTHER_SKILL_ROOT` so `check-document.py` locates siblings and rules.
+In that mode the vocabulary lints cannot auto-discover their rule tables - pass them explicitly with `--rules <path>` pointing at the skill's `languages/<code>.md` baseline and the matching glossary files, or set `PANTHER_SKILL_ROOT` so `check-document.py` locates siblings and rules.
 
 If `work/` does not exist, use an existing `temp` or `temporary` directory.
 
@@ -105,7 +105,7 @@ python <skill-root>/scripts/format-table.py <file.md|dir> [--check] [--payload-m
 python <skill-root>/scripts/align-comments.py <file.md> [--check] [--compact] [--payload-markdown]
 python <skill-root>/scripts/validate-document.py <file.md> [--width N] [--payload-markdown]
 python <skill-root>/scripts/fix-document.py <file.md> [--check] [--passes N] [--only <text>]
-python <skill-root>/scripts/check-document.py <file.md|dir> [--width N] [--payload-markdown] [--layout wrap|unwrap] [--split] [--polish] [--english] [--consistency] [--type <slug>] [--language <code>] [--baseline <file>] [--normalize-chars] [--parity <source.md>] [--terms <glossary.md> ...] [--expect-map <file> ...] [--eol lf|crlf] [--title-agreement] [--skill-root <dir>]
+python <skill-root>/scripts/check-document.py <file.md|dir> [--width N] [--payload-markdown] [--layout wrap|unwrap] [--split] [--polish] [--english] [--german] [--french] [--spanish] [--consistency] [--type <slug>] [--language <code>] [--baseline <file>] [--normalize-chars] [--parity <source.md>] [--terms <glossary.md> ...] [--expect-map <file> ...] [--eol lf|crlf] [--title-agreement] [--skill-root <dir>]
 python <skill-root>/scripts/check-parity.py <source.md> <target.md> [--terms <glossary.md> ...] [--expect-map <file> ...] [--eol lf|crlf]
 python <skill-root>/scripts/check-titles.py <file.md> [--verbose]
 python <skill-root>/scripts/safe-replace.py <file.md> <old> <new> [--raw] [--check]
@@ -117,18 +117,27 @@ python <skill-root>/scripts/census-document.py <file.md> [--width N] [--payload-
 python <skill-root>/scripts/check-sections.py <file.md> --type <slug-or-path> [--language <code-or-path>]
 python <skill-root>/scripts/lint-polish.py <file.md> [--rules <rulefile.md> ...] [--group-by-form] [--payload-markdown]
 python <skill-root>/scripts/lint-english.py <file.md> [--rules <rulefile.md> ...] [--group-by-form] [--payload-markdown]
-python <skill-root>/scripts/check-consistency.py <file.md> [--group-by-form] [--payload-markdown]
+python <skill-root>/scripts/lint-german.py <file.md> [--rules <rulefile.md> ...] [--group-by-form] [--payload-markdown]
+python <skill-root>/scripts/lint-french.py <file.md> [--rules <rulefile.md> ...] [--group-by-form] [--payload-markdown]
+python <skill-root>/scripts/lint-spanish.py <file.md> [--rules <rulefile.md> ...] [--group-by-form] [--payload-markdown]
+python <skill-root>/scripts/lint-prose.py <file.md> [--max-words N] [--group-by-form] [--payload-markdown]
+python <skill-root>/scripts/check-consistency.py <file.md> [--group-by-form] [--payload-markdown] [--fragment-slugger auto|github|gitlab|mkdocs|gitbook|off]
+python <skill-root>/scripts/check-links.py <file.md|dir> [--net] [--timeout SECONDS] [--group-by-form] [--payload-markdown] [--exclude NAME ...]
 python scripts/validate-skill.py .
 python scripts/check-references.py .
 python scripts/check-contents.py .
 python scripts/check-update.py
 ```
 
-`check-consistency.py` also resolves in-document `](#fragment)` links against GitHub-style slugs, including duplicate `-1` suffixes, `{#id}` anchors, HTML `id` targets, `<a name>` targets, and `#top`.
+`check-consistency.py` also resolves in-document `](#fragment)` links against the slugs of the selected publishing scope, including duplicate suffixes, `{#id}` anchors, HTML `id` targets, `<a name>` targets, and `#top`.
+
+`--fragment-slugger` selects the slug rule: `github` keeps Unicode letters and hyphenates each whitespace run, `gitlab` additionally collapses whitespace-and-hyphen runs into one hyphen, `mkdocs` folds extended Latin letters to ASCII like the default Python-Markdown slugger and suffixes duplicates with `_1` instead of `-1`, and `gitbook` folds to ASCII and treats every non-alphanumeric run as one hyphen separator.
+
+The default `auto` mode infers the scope from the document's nearest project root - a `mkdocs.yml` or `mkdocs.yaml` selects `mkdocs`, a link-outline `SUMMARY.md`, `.gitbook.yaml`, or `book.json` selects `gitbook`, and `.gitlab-ci.yml`, a `.gitlab` directory, or a GitLab git remote selects `gitlab` - generator evidence wins over host evidence, and a tree without signals keeps the `github` fallback.
 
 Misses are advisory warnings with line numbers and never gate the run.
 
-`--fragment-slugger off` selects a non-GitHub scope whose slug rule is not yet modeled. `detect-encoding.py` and `detect-scope.py` always exit `0` and print a report. The encoding report includes the end-of-file newline state, and bytes that are neither UTF-8 nor ASCII report every decodable legacy code-page candidate with diagnostic letters and an explicit ask-the-user action instead of silently choosing one.
+`--fragment-slugger off` disables the fragment pass for a publishing scope whose slug rule is not modeled. `detect-encoding.py` and `detect-scope.py` always exit `0` and print a report. The encoding report includes the end-of-file newline state, and bytes that are neither UTF-8 nor ASCII report every decodable legacy code-page candidate with diagnostic letters and an explicit ask-the-user action instead of silently choosing one.
 
 `normalize-chars.py` rewrites typographic characters to ASCII equivalents - quotes, dashes, arrows, ellipsis, Unicode spaces, and the soft hyphen - and rewrites the file in place, `--check` only reports the lines that would change.
 
@@ -187,7 +196,7 @@ It stays in `scripts/` for compatibility with documents that already reference i
 
 `--layout wrap` or `--layout unwrap` promotes the matching reflow check to a gated verdict - without it both report as advisory, since the document's convention decides which applies.
 
-`--split`, `--polish`, `--english`, `--consistency`, `--type`, `--language`, `--baseline`, `--parity`, and `--title-agreement` add the `split-sentences.py`, `lint-polish.py`, `lint-english.py`, `check-consistency.py`, `check-sections.py`, `diff-content.py`, `check-parity.py`, and `check-titles.py` checks to the battery, and a missing sibling reports `SKIP` instead of failing.
+`--split`, `--polish`, `--english`, `--german`, `--french`, `--spanish`, `--consistency`, `--type`, `--language`, `--baseline`, `--parity`, and `--title-agreement` add the `split-sentences.py`, `lint-polish.py`, `lint-english.py`, `lint-german.py`, `lint-french.py`, `lint-spanish.py`, `check-consistency.py`, `check-sections.py`, `diff-content.py`, `check-parity.py`, and `check-titles.py` checks to the battery, and a missing sibling reports `SKIP` instead of failing.
 
 `--parity <source.md>` compares the checked file's structure against its source document - the translate and revision validation gate - and `--terms <glossary.md>` (repeatable) forwards glossary files to the parity concordance report and the expected-translation map, while `--expect-map <file>` and `--eol` forward to `check-parity.py`.
 
@@ -210,7 +219,7 @@ Findings outside the mechanical classes - headings, fences, links, reflow notes 
 
 The script exits `1` when a gated check reports findings and `0` otherwise.
 
-`--payload-markdown` extends `split-sentences.py`, `reflow-prose.py`, `wrap-prose.py`, `format-table.py`, `align-comments.py`, `validate-document.py`, `check-document.py`, `check-sections.py`, `lint-english.py`, and `check-consistency.py` into ` ``` markdown ` fenced blocks, all other fence languages stay opaque.
+`--payload-markdown` extends `split-sentences.py`, `reflow-prose.py`, `wrap-prose.py`, `format-table.py`, `align-comments.py`, `validate-document.py`, `check-document.py`, `check-sections.py`, `lint-english.py`, `lint-german.py`, `lint-french.py`, `lint-spanish.py`, `lint-prose.py`, `check-consistency.py`, and `check-links.py` into ` ``` markdown ` fenced blocks, all other fence languages stay opaque.
 
 `align-comments.py` aligns trailing `#` comments inside untagged fenced blocks and shell-tagged blocks to one shared column per block - the established column when most comments already share one, otherwise the longest entry plus two spaces.
 
@@ -309,6 +318,32 @@ Fully uppercase tokens are treated as constants, quoted verbatim spans are exemp
 
 `--group-by-form` groups findings per matched form like `lint-polish.py`, and `--rules` overrides rule-table discovery, which defaults to the skill's `languages/en.md`.
 
+`lint-german.py`, `lint-french.py`, and `lint-spanish.py` lint a German, French, or Spanish document against the forbidden-form tables of the matching baseline and glossary - the `Statt` / `Verwende` table in `languages/de.md`, the `Au lieu de` / `Utilisez` table in `languages/fr.md`, or the `En lugar de` / `Utilice` table in `languages/es.md`, plus the Calque Traps table of the matching `translations/` glossary.
+
+Each lint reports the anglicism calques and false-friend translationese those tables ban - `deployen`, `updater`, `deployar` and their kin - with line-level findings where errors exit `1` and warnings never gate.
+
+A banned verb matches its conjugation by stem: German `-en` verbs hit their finite endings and the `ge-` participle (`gemergt`), French `-er` verbs hit present, participle, imperfect, and future forms (`updaterons`, `uploadé`), and Spanish `-ar` verbs hit the present, preterite, participle, and gerund families (`deployamos`, `updateando`).
+
+The German pattern deliberately skips the bare `-e` singular because that shape is indistinguishable from settled loanword nouns such as `das Update`, `der Merge`, or `die Challenge` - the checker trades the first-person singular for precision - while the French pattern keeps every ending and exempts the settled noun through `le merge` allowlist phrases instead.
+
+Banned forms that are legitimate native words in another sense - `fixen` or `Merkmal`, `fixer` or `librairie`, `soportar` or `carpeta` - demote to warnings like the Polish soft stems, so a gate stays usable on prose that uses the legitimate sense.
+
+Fully uppercase tokens are constants and exempt, quoted verbatim spans are exempt, and a parenthesized qualifier on a banned form bounds the ban to the named sense and warns, matching the Polish and English lints.
+
+`--group-by-form`, `--payload-markdown`, and `--rules` behave like the other vocabulary lints, with rule discovery defaulting to the matching baseline and glossary pair.
+
+The lints target deliverable documents in their language - run against foreign-language prose they report the shared stems as noise, the same way `lint-polish.py` reports on an English document.
+
+`lint-prose.py` lints an English document for the advisory style classes no hard rule can own - sentence-length outliers over `--max-words` words (default 30), passive-voice patterns, doubled words, `e.g.` / `i.e.` Latin abbreviations, and weak-verb constructions such as light-verb nominalizations and the `be able to` family.
+
+Every finding prints as a `WARN` line and the run exits `0` whether or not findings exist - the lint mirrors the Vale severity philosophy, where advisory output reviews prose but never blocks a pipeline by itself.
+
+The gating enforcement path stays with `lint-english.py` - `lint-prose.py` duplicates the doubled-word class deliberately, because an advisory pass that never gates still surfaces the defect for documents the rule tables do not cover.
+
+Quoted verbatim spans are exempt, inline code spans stand in as placeholders, and link destinations never count as prose words.
+
+`--group-by-form` and `--payload-markdown` behave like the other lints.
+
 `check-consistency.py` verifies a document's internal references and managed terminology.
 
 A quoted Title-Case name in a reference context - a connector word like `in`, `see`, `per`, `the`, or `of` before the quote, or a noun like `section` after it must resolve against the document's own anchors: every heading, plus `**Term**:` definition rows and bare `**Term**` pseudo-headings.
@@ -322,6 +357,22 @@ Unresolved references print `UNRESOLVED` and fail the run.
 Similar names that appear to denote one thing print `VARIANT` warnings - advisory only - detected by interior token gaps or a shared prefix and suffix.
 
 Two plain headings are deliberately parallel and never pair, and contiguous prefix or suffix extensions are legitimate scoping, not drift.
+
+`check-links.py` resolves a document's Markdown links - inline `[text](path)` destinations, image destinations, and reference-definition targets.
+
+A relative destination resolves against the document's own directory after percent-decoding, and a miss prints an `ERROR` unresolved-target finding that fails the run.
+
+A fragment into another Markdown document checks against that file's GitHub-style slugs, duplicate `-1` suffixes, `{#id}` anchors, HTML `id` targets, and `#top` - a miss stays a `WARN`, because renderers slug differently.
+
+Root-relative destinations, reference-style usages with no matching definition, and external-link probe failures are advisory warnings as well.
+
+Inline code spans are stripped before parsing, so an example link inside backticks stays data, and in-document `[text](#anchor)` links belong to `check-consistency.py` and skip here.
+
+External `http(s)` destinations are never contacted by default - offline they count as skipped, and the opt-in `--net` flag probes each unique URL once with a HEAD request, retrying a `405` answer as GET, with `--timeout` bounding each request.
+
+Network findings warn and never gate, because hosts, proxies, and rate limits are outside the document.
+
+A directory argument checks every `*.md` below it, skipping `.git`, `work`, and every component named by a repeated `--exclude NAME`, and `--group-by-form` groups findings per link target for bulk repair passes.
 
 `check-titles.py` verifies that a document's `## ID: title` headings match the title their summary-table row declares - the ID anchors the row whichever column holds it, the title comes from the `Title` / `Tytuł` header column or the column after the ID, and the comparison strips links, backticks, and emphasis so a heading that omits the cell's glossary link still matches.
 
@@ -370,17 +421,17 @@ Run checks in this order:
 3. Normalize typographic characters with `normalize-chars.py` when the document's convention is ASCII.
 4. Check packed sentences with `split-sentences.py --check` when the request covers sentence separation.
 5. Check the wrap convention with `reflow-prose.py --wrap --check` for fixed-width documents or `reflow-prose.py --unwrap --check` for logical-line documents, matching the detected convention.
-6. Lint Polish output with `lint-polish.py` and apply every content fix it requires, or lint English output with `lint-english.py` for an English document.
+6. Lint output in the document's language - `lint-polish.py` for Polish, `lint-english.py` for English, `lint-german.py` for German, `lint-french.py` for French, or `lint-spanish.py` for Spanish - and apply every content fix it requires - optionally review the `lint-prose.py` advisory output for an English document, whose warnings never gate.
 7. Format edited tables with `format-table.py` - the last content-changing pass, so any later text edit requires re-running it and re-validating.
 8. Align comments in plain-text blocks with `align-comments.py` when the document contains them.
 9. Validate the written document with `validate-document.py`.
 10. Check sections against the type file with `check-sections.py` when the document has a known type.
-11. Check internal references and terminology with `check-consistency.py` when the document names its own sections by quote or defines managed terms.
+11. Check internal references and terminology with `check-consistency.py` when the document names its own sections by quote or defines managed terms, and resolve the document's Markdown links with `check-links.py` when it links to sibling files.
 12. Verify formatting-only passes with `diff-content.py` - add `--normalize-chars` when step 3 ran so the sanctioned character map does not surface as token differences.
 13. Run `git diff --check` when inside a repository.
 14. Remove every ad-hoc `.tmp.` helper and baseline snapshot - and any `.tmp.` tool copies made under the fallback convention - from the working repository.
 
-`check-document.py` covers steps 4-5, 7-9, and 12 in one call - `--layout` selects the wrap convention, `--polish` and `--english` cover step 6, `--type` covers step 10, `--consistency` covers step 11, and `--baseline` covers step 12.
+`check-document.py` covers steps 4-5, 7-9, and 12 in one call - `--layout` selects the wrap convention, `--polish`, `--english`, `--german`, `--french`, and `--spanish` cover step 6, `--type` covers step 10, `--consistency` covers step 11, and `--baseline` covers step 12.
 
 When the checks name findings, `fix-document.py` applies the mechanical classes - table alignment, missing blank lines, prose semicolons, literal pipes - in one pass and the validation re-runs afterward.
 
@@ -426,11 +477,25 @@ The all-uppercase calque exemption can hide a real calque inside a deliberately 
 
 Its dialect census measures surface forms only - a variant inside a quoted citation counts toward the minority, so deliberate quotes deserve a manual glance.
 
+The German, French, and Spanish vocabulary lints match conjugation heuristically - compound tenses, subjunctive forms, and spelling-change variants such as the Spanish z-to-c shift stay invisible, and the German bare `-e` singular is deliberately unmatched, so a careful writer's first-person calque can pass silently.
+
 `check-consistency.py` treats a quoted name as a reference only under connector-word context - a section named by bare quote without a connector stays unchecked, and a Title-Case literal under a weak connector can read as an `UNRESOLVED` reference.
 
 Its variant detection stays advisory.
 
+Its fragment sluggers approximate each renderer's rules - a host platform that versions its slug algorithm, a MkDocs configuration with a non-default separator or Unicode slugs enabled, or a scope the auto-detection misreads can warn on fragments the renderer resolves, which is why the pass never gates.
+
 Two names may be deliberately parallel even when one is not a heading, and a drift that never leaves the heading set stays invisible by design.
+
+`lint-prose.py` passive and weak-verb checks are heuristics by design - a predicate adjective such as `is finished` reads as passive, and a light-verb phrase like `have the information` can be the natural construction, so the warnings are review prompts and the lint exits `0` even when they are all genuine.
+
+Its sentence measure splits lines heuristically at terminal punctuation - a sentence the document spreads across a packed abbreviation or a parenthesis can measure short or long, and a table row, heading, or HTML comment line never measures at all.
+
+`check-links.py` parses inline and reference-style links only - bare autolinks in angle brackets and HTML `href` attributes stay unchecked, and a link destination with more than one level of balanced inner parentheses truncates early.
+
+Its fragment resolution approximates the GitHub slugger, so a document published through a MkDocs, GitBook, or GitLab renderer can warn on fragments that renderer resolves.
+
+A root-relative destination is uncheckable without a declared publishing root and always warns, and a probe result under `--net` reflects the moment it ran - a transient host failure or a bot-filtered response is not proof the link is dead.
 
 Console output never fails on a legacy encoding - every script reconfigures `sys.stdout` and `sys.stderr` with `errors="backslashreplace"` under its `__main__` guard, so characters the console cannot encode print as `\uXXXX` escapes instead of raising.
 

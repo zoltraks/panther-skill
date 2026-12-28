@@ -8,13 +8,14 @@
 
 This file governs the English to Spanish direction of document translation.
 
-Load it together with `languages/es.md` whenever a translate task renders a document into Spanish, following `process/translate-document.md`.
+Load it together with the selected sections of `languages/es.md` whenever a translate task renders a document into Spanish, following `process/translate-document.md`.
 
 ## Loading Order
 
 Apply the rule files in this order:
 
 1. `languages/es.md` - the Spanish baseline: structure, headings, lists, tables, characters, vocabulary, file naming, and per-type section names.
+   Read it section-scoped per `process/document-workflow.md`.
 2. `translations/en-es/en-es-general.md` - this file: direction adaptation and terminology rules.
 3. `translations/en-es/en-es-<category>.md` - every glossary whose domain signals match the document, for example `translations/en-es/en-es-software.md`.
 4. `types/<type>.md` - when the document matches a known type, for its structural deltas.

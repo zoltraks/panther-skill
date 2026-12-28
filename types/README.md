@@ -8,8 +8,12 @@
 
 Load the file matching the document type, it adds deltas on top of the language baseline:
 
-- **`types/technical-document.md`** - Guides, architecture notes, API docs, reference material.
+- **`types/technical-document.md`** - General technical documentation that does not match a more specific type.
   The default type when nothing more specific matches.
+- **`types/tutorial.md`** - Learning-oriented lessons: imperative steps, visible outcomes, one managed path.
+- **`types/how-to-guide.md`** - Goal-oriented task guides for competent users: imperative steps, verification, no teaching digression.
+- **`types/reference.md`** - Lookup material: dry structure, tables, parameter lists, exact values.
+- **`types/explanation.md`** - Understanding-oriented background: discursive context, rationale, trade-offs.
 - **`types/project-document.md`** - Project specifications and designs: version comment, document navigation, glossary, requirements tables, numbered-chapter variant.
 - **`types/rules-document.md`** - Guidelines, standards, and workflow rules: imperative voice, sources of truth, Correct/Incorrect examples.
 - **`types/agent-instruction.md`** - Documents an AI coding agent executes: dual audiences, activation routing, staged procedures, validation checklists, embedded templates.
@@ -18,7 +22,7 @@ Load the file matching the document type, it adds deltas on top of the language 
 - **`types/engineering-standard.md`** - Coding standards by stack: precedence, intake, verification.
 - **`types/format-specification.md`** - File format and protocol specifications:
   document information, version history, field tables, value enumerations.
-- **`types/article-text.md`** - Prose documents, tutorials, course material: narrative paragraphs, dialect tolerance, media references.
+- **`types/article-text.md`** - Prose documents, essays, and course material: narrative paragraphs, dialect tolerance, media references.
 - **`types/quick-note.md`** - Quick notes and drafts: minimal structure, informal lists.
 - **`types/message-document.md`** - Announcements and memos: subject-first title, one clear ask.
 - **`types/daily-plan.md`** - Single-day planning documents: date-first title, priorities, scheduled blocks, carry-over.

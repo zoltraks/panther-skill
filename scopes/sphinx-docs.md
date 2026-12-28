@@ -69,6 +69,10 @@ Edit `.rst` files only for these structural entries - the full contract lives in
 | File                            | Type or handling                           |
 |---------------------------------|--------------------------------------------|
 | `index.rst`, sub-indexes        | Navigation - governed by this scope        |
+| Tutorial pages                  | `tutorial` type                            |
+| Task guides                     | `how-to-guide` type                        |
+| Lookup and reference pages      | `reference` type                           |
+| Background and rationale pages  | `explanation` type                         |
 | Topic and API pages             | `technical-document` type                  |
 | Narrative guides, book chapters | `article-text` type                        |
 | Standards pages                 | `rules-document` type                      |

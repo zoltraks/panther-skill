@@ -31,7 +31,7 @@ Resolve the translated document and its source the request pairs.
 
 When the request names only the translation, the source is the sibling file without the language code - `guide-pl.md` pairs with `guide.md` - or the file the request names as the source.
 
-Detect the direction from the pair and load the rules that direction declares, per `process/translate-document.md` - the target-language baseline, the pair's `-general` file, its `-style` file when it exists, the resolved format-contract mapping when the source is governed-format, and every matching industry glossary.
+Detect the direction from the pair and load the rules that direction declares, per `process/translate-document.md` - the section-selected target-language baseline, the pair's `-general` file, its `-style` file when it exists, the resolved format-contract mapping when the source is governed-format, and every matching industry glossary.
 
 When no source can be resolved, proceed in grammar-and-terminology mode:
 apply mechanical and glossary findings only, and state in the report that no source alignment was possible.
@@ -95,7 +95,7 @@ Run the mechanical checks on the corrected file:
 
 - `scripts/format-table.py` - mandatory when the document contains tables.
 - `scripts/validate-document.py` - with `--payload-markdown` when the document embeds ` ``` markdown ` blocks.
-- `scripts/lint-polish.py` - on `pl` output - every finding is fixed or reported.
+- `scripts/lint-polish.py` - on `pl` output - or `scripts/lint-german.py`, `scripts/lint-french.py`, `scripts/lint-spanish.py` on `de`, `fr`, `es` output - every finding is fixed or reported.
 
 Self-review against `process/document-checklist.md` plus the translation items:
 

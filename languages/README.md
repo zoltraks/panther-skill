@@ -18,4 +18,4 @@ Load exactly one file, matching the document language - each baseline is self-co
 | `fr.md` | French   | The document language is French  |
 | `es.md` | Spanish  | The document language is Spanish |
 
-Each language file runs past 900 lines, so open its Contents table first, then read only the sections the task matches, never the whole file.
+Language files are large, so open the Contents table first, then read only the sections the task matches, never the whole file.

@@ -8,6 +8,7 @@
 
 - **`conventions/file-encoding.md`** - UTF-8 default, BOM handling, UTF-16/UCS-2 and code-page (CP1250) preservation, conversion rules, line endings, composed diacritics.
 - **`conventions/markdown-dialects.md`** - Dialect catalog (ATX, setext, closed ATX, numbered chapters, export artifacts) with detection signals and preserve-on-edit rules.
+- **`conventions/markdown-portability.md`** - GFM-versus-CommonMark feature portability, fallback behavior, and per-scope allowed-feature defaults.
 - **`conventions/rst-documents.md`** - reStructuredText dialect and the minimal-edit contract.
 - **`conventions/asciidoc-documents.md`** - AsciiDoc dialect and the minimal-edit contract for `.adoc` files: title markers, admonitions, includes, opaque tables.
 - **`conventions/plain-text-comments.md`** - `#` comment alignment inside untagged fenced blocks and shell-tagged blocks: one shared column per block, longest entry plus two spaces.

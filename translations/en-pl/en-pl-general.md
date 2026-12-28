@@ -8,13 +8,14 @@
 
 This file governs the English to Polish direction of document translation.
 
-Load it together with `languages/pl.md` whenever a translate task renders a document into Polish, following `process/translate-document.md`.
+Load it together with the selected sections of `languages/pl.md` whenever a translate task renders a document into Polish, following `process/translate-document.md`.
 
 ## Loading Order
 
 Apply the rule files in this order:
 
 1. `languages/pl.md` - the Polish baseline: structure, headings, lists, tables, characters, vocabulary, file naming, and per-type section names.
+   Read it section-scoped per `process/document-workflow.md`.
 2. `translations/en-pl/en-pl-general.md` - this file: direction adaptation and terminology rules.
 3. `translations/en-pl/en-pl-style.md` - sentence-level adaptation: aspect and voice, actor verbs, verb choice, fixed idioms, hedged verdicts.
 4. The resolved format-contract mapping per `process/translate-document.md` - the producer's own Polish rendering rules, when the source is a governed-format document.

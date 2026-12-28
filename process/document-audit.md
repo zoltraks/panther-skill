@@ -21,13 +21,13 @@ Use it when the request asks to audit, check, review, or assess a document's for
 | Target Resolution     | 34   |
 | Governing Rules       | 44   |
 | Mechanical Checks     | 57   |
-| Structural Census     | 88   |
-| Convention Evaluation | 108  |
-| Content Review        | 126  |
-| Findings              | 142  |
-| Fix Plan              | 168  |
-| Report                | 191  |
-| Non-Goals             | 208  |
+| Structural Census     | 92   |
+| Convention Evaluation | 112  |
+| Content Review        | 130  |
+| Findings              | 146  |
+| Fix Plan              | 172  |
+| Report                | 195  |
+| Non-Goals             | 212  |
 
 Read only the sections relevant to the task.
 
@@ -49,7 +49,7 @@ Candidates are `README.md`, `AGENTS.md`, and rule files the repository declares,
 
 The document's own conventions win over skill defaults.
 
-Where the repository is silent, the matching `languages/` baseline and `types/` file supply the defaults.
+Where the repository is silent, the `types/` file and the matching `languages/` baseline supply the defaults, with the baseline selected by section per `process/document-workflow.md`.
 
 Directories the repository marks frozen or excluded stay out of scope unless the request names them.
 An `archive/` tree is the common case.
@@ -75,9 +75,13 @@ python3 <skill-root>/scripts/reflow-prose.py <file> --unwrap --check
 python3 <skill-root>/scripts/format-table.py <file> --check
 python3 <skill-root>/scripts/lint-english.py <file>
 python3 <skill-root>/scripts/check-consistency.py <file>
+python3 <skill-root>/scripts/lint-prose.py <file>
+python3 <skill-root>/scripts/check-links.py <file>
 ```
 
-The `check-document.py` tool flags `--english` and `--consistency` cover the last two in the standard battery, and `lint-english.py` runs only for English documents.
+The `check-document.py` tool flags `--english` and `--consistency` cover the lint and reference checks in the standard battery, `lint-english.py` runs only for English documents, and a German, French, or Spanish document substitutes the matching `--german`, `--french`, or `--spanish` lint.
+
+The `lint-prose.py` output is advisory review material, never a gate, and `check-links.py` stays offline unless the audit request covers network validation - `--net` is the opt-in probe.
 
 The width comes from the document's convention, declared by the repository's rules or observed in the document itself - 100 when neither declares one.
 

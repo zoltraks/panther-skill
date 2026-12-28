@@ -26,8 +26,8 @@ If a requested change conflicts with these rules and the user has not explicitly
 | Explicit Unknowns                  | 120  |
 | Default Structure                  | 135  |
 | Language Authority                 | 147  |
-| Characters And Formatting          | 159  |
-| Encoding And Bytes                 | 183  |
+| Characters And Formatting          | 161  |
+| Encoding And Bytes                 | 185  |
 
 Read only the sections relevant to the task.
 
@@ -150,11 +150,13 @@ The matching `languages/` file is the authoritative style source for the documen
 
 Language files are named by ISO 639-1 code (`languages/en.md`, `languages/pl.md`) and identified by the `code` field in their frontmatter.
 
-Load exactly one language file per document, matching the document language.
+Select exactly one language baseline per document, matching the document language.
 
-The language file governs headings, lists, spacing, inline formatting, tables, file naming, and the language vocabulary rules.
+Read it section-scoped per `process/document-workflow.md` - contents map first, then only the sections the task touches.
 
-A `types/` file may add or override rules for its document type, it never replaces the language file.
+The language baseline governs headings, lists, spacing, inline formatting, tables, file naming, and the language vocabulary rules.
+
+A `types/` file may add or override rules for its document type, it never replaces the language baseline.
 
 ## Characters And Formatting
 

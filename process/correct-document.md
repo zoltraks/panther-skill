@@ -63,7 +63,7 @@ Read the target repository's own rule documents first, per `process/document-aud
 
 The document's own conventions win over skill defaults.
 
-Where the repository is silent, the matching `languages/` baseline and `types/` file supply the defaults.
+Where the repository is silent, the `types/` file and the matching `languages/` baseline supply the defaults, with the baseline selected by section per `process/document-workflow.md`.
 
 Directories the repository marks frozen or excluded stay out of scope unless the request names them.
 
@@ -73,7 +73,7 @@ Run the detection pass from `process/document-workflow.md` before planning any e
 
 Then resolve whether the target is a translation, per the Pair Resolution in `process/translation-revision.md`: the request pairs it to a source, or a sibling file without the language code exists - `guide-pl.md` pairs with `guide.md`.
 
-A resolved source turns on the translation-quality layer below and loads the pair's rule set per `process/translate-document.md` - the target-language baseline, `<pair>-general.md`, `<pair>-style.md` when it exists, the resolved format-contract mapping, and every matching industry glossary.
+A resolved source turns on the translation-quality layer below and loads the pair's rule set per `process/translate-document.md` - the section-selected target-language baseline, `<pair>-general.md`, `<pair>-style.md` when it exists, the resolved format-contract mapping, and every matching industry glossary.
 
 When no source resolves, the correction runs monolingual and the report says so.
 
@@ -112,7 +112,7 @@ python3 <skill-root>/scripts/check-document.py <file> --width <convention> --lay
 Select the optional gates by target:
 
 - `--split` - packed-sentence findings feed the `formatting` class.
-- The `--english` on `en` targets, `--polish` on `pl` targets - lint findings feed the `language` and `style` classes.
+- The `--english` on `en` targets, `--polish` on `pl` targets, `--german` on `de` targets, `--french` on `fr` targets, `--spanish` on `es` targets - lint findings feed the `language` and `style` classes.
 - `--consistency` - reference and terminology findings feed the `consistency` class.
 - The `--type <slug>` and `--language <code>` when the document type resolves - section findings feed the `structure` class.
 - The `--parity <source.md> --terms <glossary>` when a source resolved - the delta set feeds the translation-quality layer.
@@ -120,7 +120,7 @@ Select the optional gates by target:
 
 Run `scripts/census-document.py` for the structural picture the audit procedure describes.
 
-German, French, and Spanish targets have no language linter - the `language` and `style` classes run as a manual review against the matching `languages/<code>.md`, and the report states that limitation.
+German, French, and Spanish targets run their vocabulary linters - the `language` and `style` classes beyond calque vocabulary still run as a manual review against the selected sections of the matching `languages/<code>.md`, and the report states that boundary.
 
 ## Translation-Quality Layer
 
@@ -129,7 +129,7 @@ This layer runs only when a source resolved in Detection.
 Run the checks of `process/translation-audit.md` internally - the audit's analysis-only contract is preserved because the deliverable here is the corrected document plus a proposal list, not an audit report:
 
 - The `scripts/check-parity.py <source.md> <target.md>` with `--terms <glossary>` for every loaded glossary - the structure map, the inline-code diff, the untranslated-set verification, and the concordance hints.
-- The `scripts/lint-polish.py` tool on `pl` targets, with `--payload-markdown` when the document embeds ` ``` markdown ` blocks.
+- The `scripts/lint-polish.py` tool on `pl` targets, `scripts/lint-german.py` on `de` targets, `scripts/lint-french.py` on `fr` targets, and `scripts/lint-spanish.py` on `es` targets, with `--payload-markdown` when the document embeds ` ``` markdown ` blocks.
 - The Calque Traps tables of the loaded glossaries and the baseline's vocabulary table.
 
 Classify each finding per the Issue Classes in `process/translation-revision.md`.
@@ -190,7 +190,7 @@ Re-run the battery on the corrected file with the same gates - every check that 
 
 - `scripts/validate-document.py`, with `--payload-markdown` when the document embeds payloads.
 - The `scripts/format-table.py --check` on every document that contains tables.
-- The `scripts/lint-english.py` tool on `en` output and `scripts/lint-polish.py` on `pl` output - every finding fixed or reported.
+- The language linter matching the output - `scripts/lint-english.py` on `en`, `scripts/lint-polish.py` on `pl`, `scripts/lint-german.py` on `de`, `scripts/lint-french.py` on `fr`, `scripts/lint-spanish.py` on `es` - every finding fixed or reported.
 - The `scripts/reflow-prose.py --wrap --check --width N` or `--unwrap --check` per the detected convention.
 - The `scripts/check-sections.py` tool when the document type is known.
 - `scripts/check-consistency.py` - the correction introduced no unresolved references.
@@ -211,7 +211,7 @@ Structure it as:
 3. **Corrections** - every applied fix with its class, location, old text, new text, and the rule source.
 4. **Proposals** - fidelity findings with the aligned source passage and the recommended rendering, each marked `proposed`, `approved - revised`, or `rejected` with reason.
 5. **Checks** - every check run or skipped and its result.
-6. **Conventions And Limitations** - in-document conventions left untouched and what was not covered, for example the missing language lint for a target without a linter.
+6. **Conventions And Limitations** - in-document conventions left untouched and what was not covered, for example the language classes a vocabulary lint does not cover and reviews manually.
 
 ## Non-Goals
 

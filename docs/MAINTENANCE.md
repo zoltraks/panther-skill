@@ -34,6 +34,7 @@ Extend or adjust the existing coverage rather than adding a parallel rule, and w
 | `templates/`    | Per-language document skeletons grouped by ISO code directory  |
 | `scripts/`      | Canonical scripts: document production and skill maintenance   |
 | `evals/`        | Behavioral regression prompts                                  |
+| `platform/`     | Verified host-placement install notes                          |
 | `docs/`         | Repository-governance documents for the skill itself           |
 
 Root files govern the repository itself: `SKILL.md` (router), `AGENTS.md` (agent entry point), `README.md`, `LICENSE.md`, plus the `docs/` governance documents - `docs/STYLE.md`, `docs/VERSIONING.md`, `docs/MAINTENANCE.md`, `docs/SECURITY.md`, `docs/CONTRIBUTING.md`, and the `docs/README.md` index.

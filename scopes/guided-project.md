@@ -49,21 +49,21 @@ A guidelines document may set its own changelog format, section conventions, or 
 
 ## Directory Roles
 
-| Path                          | Role                                                     |
-|-------------------------------|----------------------------------------------------------|
-| `README.md`                   | Entry point and project overview                         |
-| `CHANGELOG.md`, `LICENSE.md`  | Conventional root files                                  |
-| `docs/<NAME>.md`              | UPPERCASE project documents - rules, specs, plans        |
-| `docs/feature/<version>/`     | Feature specifications grouped by release version        |
-| `docs/change/<version>/`      | Change descriptions grouped by release version           |
-| `docs/plan/<version>/`        | Implementation plans grouped by release version          |
-| `docs/refactoring/<version>/` | Refactoring assessments and proposals by version         |
-| `docs/report/<date>/`         | Status reports grouped by date                           |
-| `docs/standard/`              | Reusable per-stack engineering standards                 |
-| `docs/template/`              | Document skeletons for the project's recurring artifacts |
-| `docs/reference/`             | External format or domain reference material             |
-| `docs/archive/`               | Frozen document snapshots - never edit                   |
-| `work/`                       | Temporary files, ignored by version control              |
+| Path                          | Role                                                            |
+|-------------------------------|-----------------------------------------------------------------|
+| `README.md`                   | Entry point and project overview                                |
+| `CHANGELOG.md`, `LICENSE.md`  | Conventional root files                                         |
+| `docs/<NAME>.md`              | UPPERCASE project documents - rules, specs, plans               |
+| `docs/feature/<version>/`     | Feature specifications grouped by release version               |
+| `docs/change/<version>/`      | Change descriptions grouped by release version                  |
+| `docs/plan/<version>/`        | Implementation plans grouped by release version                 |
+| `docs/refactoring/<version>/` | Refactoring assessments and proposals by version                |
+| `docs/report/<date>/`         | Status reports grouped by date                                  |
+| `docs/standard/`              | Reusable per-stack engineering standards                        |
+| `docs/template/`              | Document skeletons for the project's recurring artifacts        |
+| `docs/reference/`             | External format or domain reference material - `reference` type |
+| `docs/archive/`               | Frozen document snapshots - never edit                          |
+| `work/`                       | Temporary files, ignored by version control                     |
 
 The exact directory set varies per project.
 

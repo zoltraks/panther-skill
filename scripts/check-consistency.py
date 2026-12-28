@@ -24,9 +24,15 @@ the ``Agent Entry Tree`` heading.
 With ``--payload-markdown``, anchors and references inside ```markdown
 fenced blocks count too; other fence languages stay opaque.
 
+In-document fragment links resolve through the slugger selected by
+``--fragment-slugger``. The automatic mode detects MkDocs, GitBook, and
+GitLab evidence near the document and keeps GitHub as the fallback. ``off``
+disables the advisory fragment pass explicitly.
+
 Usage:
 
     check-consistency.py <file.md> [--payload-markdown] [--group-by-form]
+                         [--fragment-slugger auto|github|gitlab|mkdocs|gitbook|off]
 
 Exits 1 on unresolved references, 0 otherwise.
 """
@@ -34,6 +40,7 @@ Exits 1 on unresolved references, 0 otherwise.
 import argparse
 import re
 import sys
+import unicodedata
 from pathlib import Path
 from urllib.parse import unquote
 
@@ -139,10 +146,69 @@ def github_slug(text):
     return re.sub(r"\s+", "-", cleaned)
 
 
-def fragment_anchors(lines):
-    """Collect GitHub-style slugs, duplicate suffixes, explicit and HTML anchors."""
+def gitlab_slug(text):
+    """Approximate GitLab's lowercase-hyphen slug.
+
+    Unicode word characters stay intact, punctuation drops out, and runs of
+    whitespace or hyphens collapse to one hyphen. Duplicate headings take the
+    numeric hyphen suffix modeled in ``fragment_anchors``.
+    """
+    cleaned = re.sub(r"[^\w\s-]", "", text.lower(), flags=re.UNICODE).strip()
+    return re.sub(r"[\s-]+", "-", cleaned).strip("-")
+
+
+def ascii_fold(text):
+    """Fold extended Latin letters to ASCII the way Python-Markdown does."""
+    folded = unicodedata.normalize("NFKD", text)
+    return folded.encode("ascii", "ignore").decode("ascii")
+
+
+def mkdocs_slug(text):
+    """Approximate the default Python-Markdown slug MkDocs uses."""
+    cleaned = re.sub(
+        r"[^\w\s-]", "", ascii_fold(text), flags=re.UNICODE).strip().lower()
+    return re.sub(r"[-\s]+", "-", cleaned)
+
+
+def gitbook_slug(text):
+    """Approximate GitBook's ASCII lowercase-hyphen heading slug.
+
+    GitBook treats punctuation as a separator rather than part of the slug,
+    so every non-alphanumeric run collapses to one hyphen and boundary
+    hyphens disappear. Extended Latin letters fold to ASCII first.
+    """
+    cleaned = re.sub(
+        r"[^A-Za-z0-9\s-]", " ", ascii_fold(text)).strip().lower()
+    return re.sub(r"[\s-]+", "-", cleaned).strip("-")
+
+
+SLUGGERS = {
+    "github": github_slug,
+    "gitlab": gitlab_slug,
+    "mkdocs": mkdocs_slug,
+    "gitbook": gitbook_slug,
+}
+MKDOCS_IDCOUNT_RE = re.compile(r"^(.*)_([0-9]+)$")
+
+
+def mkdocs_unique(slug, used):
+    """Apply Python-Markdown's duplicate rule: append ``_1``, ``_2``, ..."""
+    while slug in used or not slug:
+        match = MKDOCS_IDCOUNT_RE.match(slug)
+        if match:
+            slug = "%s_%d" % (match.group(1), int(match.group(2)) + 1)
+        else:
+            slug = "%s_%d" % (slug, 1)
+    used.add(slug)
+    return slug
+
+
+def fragment_anchors(lines, slugger="github"):
+    """Collect scope slugs, duplicate suffixes, explicit and HTML anchors."""
     fragments = {"top"}
     counts = {}
+    used_mkdocs = set()
+    slugify = SLUGGERS[slugger]
     for _, raw in lines:
         head = HEADING_RE.match(raw.strip())
         if head:
@@ -150,16 +216,82 @@ def fragment_anchors(lines):
             explicit = CUSTOM_ANCHOR_RE.search(heading)
             if explicit:
                 fragments.add(explicit.group(1))
-            slug = github_slug(CUSTOM_ANCHOR_RE.sub("", heading).strip())
-            if slug:
-                index = counts.get(slug, 0)
-                counts[slug] = index + 1
-                fragments.add(slug if index == 0 else "%s-%d" % (slug, index))
+            base = slugify(CUSTOM_ANCHOR_RE.sub("", heading).strip())
+            if slugger == "mkdocs":
+                fragments.add(mkdocs_unique(base, used_mkdocs))
+            elif base:
+                index = counts.get(base, 0)
+                counts[base] = index + 1
+                fragments.add(base if index == 0 else "%s-%d" % (base, index))
         for match in HTML_ID_RE.finditer(raw):
             fragments.add(match.group(1))
         for match in HTML_A_NAME_RE.finditer(raw):
             fragments.add(match.group(1))
     return fragments
+
+
+def read_head(path, limit=40):
+    """Read a small UTF-8 head sample, returning an empty string on failure."""
+    try:
+        with path.open("r", encoding="utf-8", errors="replace") as handle:
+            return "".join(handle.readlines()[:limit])
+    except OSError:
+        return ""
+
+
+def git_config_text(root):
+    """Return the repository config for a git directory or gitfile root."""
+    marker = root / ".git"
+    if marker.is_dir():
+        config = marker / "config"
+        return read_head(config, 400) if config.is_file() else ""
+    if marker.is_file():
+        marker_lines = read_head(marker, 5).splitlines()
+        first = marker_lines[0] if marker_lines else ""
+        if first.startswith("gitdir:"):
+            target = Path(first.split(":", 1)[1].strip())
+            if not target.is_absolute():
+                target = root / target
+            config = target / "config"
+            return read_head(config, 400) if config.is_file() else ""
+    return ""
+
+
+def is_gitbook_root(root):
+    """Does this directory carry GitBook outline or configuration evidence?"""
+    if (root / ".gitbook.yaml").is_file() or (root / "book.json").is_file():
+        return True
+    summary = root / "SUMMARY.md"
+    if not summary.is_file():
+        return False
+    head = read_head(summary, 80)
+    return bool(re.search(r"\[[^\]]+\]\([^)]+\.md\)", head))
+
+
+def detect_fragment_slugger(path):
+    """Infer the publishing slugger from the document's nearest project root.
+
+    Site-generator evidence wins over repository-host evidence because the
+    generator renders the page. GitHub remains the fallback, preserving the
+    checker's historical behavior when no scope signal exists.
+    """
+    parent = path.resolve().parent
+    for root in (parent, *parent.parents):
+        if (root / "mkdocs.yml").is_file() or (root / "mkdocs.yaml").is_file():
+            return "mkdocs"
+        if is_gitbook_root(root):
+            return "gitbook"
+        config = git_config_text(root)
+        if (root / ".gitlab-ci.yml").is_file() \
+                or (root / ".gitlab-ci.yaml").is_file() \
+                or (root / ".gitlab").is_dir() \
+                or "gitlab" in config.lower():
+            return "gitlab"
+        if (root / ".github").is_dir() or "github" in config.lower():
+            return "github"
+        if (root / ".git").exists():
+            break
+    return "github"
 
 
 def fragment_links(lines):
@@ -331,9 +463,12 @@ def main():
                         help="scan inside ```markdown fenced blocks too")
     parser.add_argument("--group-by-form", action="store_true",
                         help="group findings by name instead of by line")
-    parser.add_argument("--fragment-slugger", choices=("auto", "github", "off"),
-                        default="auto",
-                        help="fragment slug rule; auto currently uses github and off suits non-GitHub scopes")
+    parser.add_argument(
+        "--fragment-slugger",
+        choices=("auto", "github", "gitlab", "mkdocs", "gitbook", "off"),
+        default="auto",
+        help="fragment slug rule - auto detects mkdocs, gitbook, or gitlab "
+             "scope evidence and otherwise keeps the github fallback")
     args = parser.parse_args()
 
     if not args.file.exists():
@@ -379,11 +514,12 @@ def main():
                      "UNRESOLVED '%s' - no numbered heading matches" % ref,
                      "unresolved: %s" % ref))
     # Fragment links are advisory because renderers slug differently. The
-    # selectable GitHub rule covers duplicate suffixes, explicit `{#id}`
-    # anchors, HTML id/name targets, and #top, paraphrasing markdownlint MD051.
-    slugger = "github" if args.fragment_slugger == "auto" else args.fragment_slugger
-    if slugger == "github":
-        fragments = fragment_anchors(lines)
+    # selected scope rule covers duplicate suffixes, explicit `{#id}` anchors,
+    # HTML id/name targets, and #top, paraphrasing markdownlint MD051.
+    slugger = detect_fragment_slugger(args.file) \
+        if args.fragment_slugger == "auto" else args.fragment_slugger
+    if slugger in SLUGGERS:
+        fragments = fragment_anchors(lines, slugger)
         for lineno, fragment in fragment_links(lines):
             if fragment and fragment not in fragments:
                 findings.append(

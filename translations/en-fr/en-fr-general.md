@@ -8,13 +8,14 @@
 
 This file governs the English to French direction of document translation.
 
-Load it together with `languages/fr.md` whenever a translate task renders a document into French, following `process/translate-document.md`.
+Load it together with the selected sections of `languages/fr.md` whenever a translate task renders a document into French, following `process/translate-document.md`.
 
 ## Loading Order
 
 Apply the rule files in this order:
 
 1. `languages/fr.md` - the French baseline: structure, headings, lists, tables, characters, vocabulary, file naming, and per-type section names.
+   Read it section-scoped per `process/document-workflow.md`.
 2. `translations/en-fr/en-fr-general.md` - this file: direction adaptation and terminology rules.
 3. `translations/en-fr/en-fr-<category>.md` - every glossary whose domain signals match the document, for example `translations/en-fr/en-fr-software.md`.
 4. `types/<type>.md` - when the document matches a known type, for its structural deltas.

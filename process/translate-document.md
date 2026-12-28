@@ -16,11 +16,11 @@ Follow this procedure whenever the request asks to translate, render, or produce
 | Parameter Resolution | 39   | Translate parameters and the acceptance gate       |
 | Detection            | 74   | Language, type, industry, and format-contract scan |
 | Rule Loading         | 107  | Ordered rule and contract-mapping loading          |
-| Translation Pass     | 119  | Terminology lock, chunked rendering, pass rules    |
-| Adapted Translation  | 200  | Adapted-fidelity rules and reporting               |
-| Validation           | 216  | Parity, mechanical checks, and self-review         |
-| Delivery             | 299  | Output conventions and the delivery report         |
-| Non-Goals            | 307  | Out-of-scope behaviors                             |
+| Translation Pass     | 120  | Terminology lock, chunked rendering, pass rules    |
+| Adapted Translation  | 201  | Adapted-fidelity rules and reporting               |
+| Validation           | 217  | Parity, mechanical checks, and self-review         |
+| Delivery             | 302  | Output conventions and the delivery report         |
+| Non-Goals            | 310  | Out-of-scope behaviors                             |
 
 Use the map to read the sections relevant to the task, unless the active procedure requires the whole file.
 
@@ -32,7 +32,7 @@ Classify the request as Translate when it asks for the same document in a differ
 
 A request that scopes the change to a fragment - "translate this section", "translate the table" is an Edit task that applies the translation rules to the edited fragment only.
 
-A request to create a new document directly in a target language is a Create task - the language baseline alone covers it, no translation files load.
+A request to create a new document directly in a target language is a Create task - the section-selected language baseline covers it, no translation files load.
 
 A request to correct or fix an existing translation is a Revise task - follow `process/translation-revision.md` instead.
 
@@ -108,7 +108,8 @@ It governs how covered elements render and changes nothing else in this procedur
 
 Load the rule files in this order:
 
-1. `languages/<dst>.md` - the target baseline, mandatory for every translation.
+1. `languages/<dst>.md` - the target baseline, mandatory for every translation and read section-scoped per `process/document-workflow.md`.
+   The source inventory, target type, and output form select the rows.
 2. `translations/<pair>/<pair>-general.md` - the direction contract: style adaptation, locale conventions, untranslated set, terminology resolution, output conventions.
 3. `translations/<pair>/<pair>-style.md` - the pair's sentence-level adaptation rules, when the pair provides one.
 4. The resolved format-contract mapping - the producer's own target-language rendering rules take precedence over every generic source for the elements they cover.
@@ -147,11 +148,11 @@ A document too long for one render pass is translated in chunks, each covering a
 
 Render sequentially: for each chunk, read its source span immediately before writing the rendering, so the source text is in context while it is translated - never render a span recalled from earlier context, and re-read the span when in doubt.
 
-After writing each chunk, run `scripts/lint-polish.py` on `pl` output and `scripts/lint-english.py` on `en` output, resolving every error before rendering the next chunk, whether the chunks land in one growing file or in separate part files awaiting assembly.
+After writing each chunk, run the language linter matching the output - `scripts/lint-polish.py` on `pl`, `scripts/lint-english.py` on `en`, `scripts/lint-german.py` on `de`, `scripts/lint-french.py` on `fr`, `scripts/lint-spanish.py` on `es` - resolving every error before rendering the next chunk, whether the chunks land in one growing file or in separate part files awaiting assembly.
 
 A calque habit caught on the first chunk costs one fix, while a fix applied at assembly scale invites destructive bulk edits.
 
-When a lint finding needs a bulk fix, `scripts/lint-polish.py --group-by-form` summarizes the repeated forms, and the replacement pass follows the Scripted Bulk Edits rule in `principles/authoring-rules.md`.
+When a lint finding needs a bulk fix, the linter's `--group-by-form` mode summarizes the repeated forms, and the replacement pass follows the Scripted Bulk Edits rule in `principles/authoring-rules.md`.
 
 A scripted rewrite of anchors or link targets operates inside the `[text](#target)` span only, then re-verifies the file it just wrote: every `](#` opener still pairs with a closing `)`, no `]#` sequence outside a link target exists, and every referenced anchor still resolves.
 A whole-line rewrite can eat the delimiters - `[id]#anchor)` resolves nothing, and only the post-pass check catches it.
@@ -236,13 +237,15 @@ A source term's preferred variants are expected renderings, not losses.
 
 A resolved contract mapping's fixed vocabulary goes into a `.tmp.` expect-map file passed with `--expect-map <file>` - declared `source -> target` pairs and `link:` count adjustments report as `DECLARED` notes instead of `DELTA` failures.
 
-Then run the mechanical checks on the written file - `scripts/check-document.py` covers them in one invocation (`--polish` on `pl` output, `--payload-markdown` on embedded payloads, `--parity <source.md>` to fold the parity run in):
+Then run the mechanical checks on the written file - `scripts/check-document.py` covers them in one invocation (`--polish` on `pl` output, `--english` on `en`, `--german` on `de`, `--french` on `fr`, `--spanish` on `es`, `--payload-markdown` on embedded payloads, `--parity <source.md>` to fold the parity run in):
 
 - `scripts/format-table.py` - mandatory on output with tables, translated cells change column widths.
 - `scripts/validate-document.py` - on the written file, with `--payload-markdown` when the document embeds ` ``` markdown ` blocks.
 - `scripts/lint-polish.py` - on `pl` output, with `--payload-markdown` when the document embeds ` ``` markdown ` blocks.
   Every finding is fixed or reported.
 - `scripts/lint-english.py` - on `en` output, with `--payload-markdown` when the document embeds ` ``` markdown ` blocks.
+  Every finding is fixed or reported.
+- `scripts/lint-german.py`, `scripts/lint-french.py`, `scripts/lint-spanish.py` - on `de`, `fr`, `es` output respectively, with `--payload-markdown` when the document embeds ` ``` markdown ` blocks.
   Every finding is fixed or reported.
 - `scripts/check-titles.py` - when the document's `ID: title` headings pair with summary-table rows, or via `check-document.py --title-agreement`.
 

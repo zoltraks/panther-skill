@@ -8,13 +8,14 @@
 
 This file governs the German to Polish direction of document translation.
 
-Load it together with `languages/pl.md` whenever a translate task renders a document into Polish, following `process/translate-document.md`.
+Load it together with the selected sections of `languages/pl.md` whenever a translate task renders a document into Polish, following `process/translate-document.md`.
 
 ## Loading Order
 
 Apply the rule files in this order:
 
 1. `languages/pl.md` - the Polish baseline: structure, headings, lists, tables, characters, vocabulary, file naming, and per-type section names.
+   Read it section-scoped per `process/document-workflow.md`.
 2. `translations/de-pl/de-pl-general.md` - this file: direction adaptation and terminology rules.
 3. `translations/de-pl/de-pl-<category>.md` - every glossary whose domain signals match the document.
 4. `types/<type>.md` - when the document matches a known type, for its structural deltas.

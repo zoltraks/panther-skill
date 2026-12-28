@@ -28,6 +28,11 @@
       "requires": ["{scripts}/check-contents.py"]
     },
     {
+      "label": "check links",
+      "command": ["{python}", "{scripts}/check-links.py", "{root}"],
+      "requires": ["{scripts}/check-links.py"]
+    },
+    {
       "label": "script smoke tests",
       "command": ["{python}", "tests/test-scripts.py"],
       "requires": ["{root}/tests/test-scripts.py"]

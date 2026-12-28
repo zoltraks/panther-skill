@@ -5,6 +5,9 @@
   "optional": {
     "polish": {"tool": "lint-polish.py", "rules": ["languages/pl.md", "translations/en-pl/en-pl-software.md"]},
     "english": {"tool": "lint-english.py", "rules": ["languages/en.md"]},
+    "german": {"tool": "lint-german.py", "rules": ["languages/de.md", "translations/en-de/en-de-software.md"]},
+    "french": {"tool": "lint-french.py", "rules": ["languages/fr.md", "translations/en-fr/en-fr-software.md"]},
+    "spanish": {"tool": "lint-spanish.py", "rules": ["languages/es.md", "translations/en-es/en-es-software.md"]},
     "consistency": {"tool": "check-consistency.py"},
     "sections": {"tool": "check-sections.py"},
     "parity": {"tool": "check-parity.py"},

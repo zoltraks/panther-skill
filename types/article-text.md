@@ -2,7 +2,7 @@
 
 ## Purpose
 
-> **Scope:** Conventions for prose documents - articles, tutorials, and educational material read for understanding rather than scanned for rules
+> **Scope:** Conventions for prose documents - articles, essays, and educational material read for understanding rather than scanned for rules
 
 > **Key items:** prose flow, illustrative tables and figures, looser structure, dialect tolerance
 
@@ -14,7 +14,7 @@ Typical shape: a themed essay built from prose sections, illustrative tables, an
 
 ## When To Use
 
-Use for articles, tutorials, course material, blog posts, and explanatory essays.
+Use for articles, essays, course material, blog posts, and narrative documents that do not follow one of the dedicated Diataxis forms.
 
 **Templates**
 
@@ -50,9 +50,9 @@ Keep sentences short even inside paragraphs.
 
 ## Diataxis Mapping
 
-In Diataxis terms, this type covers the tutorial quadrant - learning-oriented, step-by-step lessons - and shares the explanation quadrant with `types/technical-document.md`.
+In Diataxis terms, the dedicated quadrant types cover tutorials, how-to guides, reference material, and explanations.
 
-When a project organizes docs into Diataxis quadrants, tutorials and explanations land in this type, how-to guides and reference pages land in the `technical-document` type.
+When a project organizes docs into Diataxis quadrants, use `types/tutorial.md`, `types/how-to-guide.md`, `types/reference.md`, or `types/explanation.md` for the matching form and reserve this type for narrative documents outside those forms.
 
 ## Section Names
 

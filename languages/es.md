@@ -20,27 +20,28 @@ Las reglas descritas a continuación se aplican también a este propio documento
 
 | Sección                                    | Línea | Contenido                                               |
 |--------------------------------------------|-------|---------------------------------------------------------|
-| Estructura del documento                   | 47    | Título, propósito y esquema del documento               |
-| Títulos                                    | 65    | Capitalización y calificadores                          |
-| Numeración de las secciones                | 97    | Reglas de numeración de las secciones                   |
-| Reglas de la tabla de contenidos           | 109   | Cuándo insertar una tabla de contenidos                 |
-| Párrafos y frases                          | 127   | Construcción de frases y párrafos                       |
-| Salto de línea                             | 141   | Líneas lógicas y saltos de línea forzados               |
-| Listas                                     | 165   | Viñetas, numeración y espaciado                         |
-| Líneas en blanco y espaciado               | 187   | Reglas de espaciado                                     |
-| Bloques de código                          | 201   | Delimitadores, marcadores de lenguaje y código en línea |
-| Formato en línea                           | 215   | Comillas, negrita y cursiva                             |
-| Punto y coma                               | 233   | Prohibición del punto y coma en el texto                |
-| Caracteres especiales                      | 259   | Caracteres de cuadros y emoji                           |
-| Vocabulario español                        | 267   | Términos preferidos y calcos                            |
-| Nombres de secciones por tipo de documento | 297   | Nombres de secciones y elementos de los tipos           |
-| Rasgos tipográficos propios                | 644   | Numeración de capítulos y pseudotítulos                 |
-| Tablas                                     | 661   | Alineación según el texto fuente                        |
-| Nombres de archivos                        | 779   | Denominación de los nuevos archivos de documentación    |
-| Ejemplo                                    | 791   | Ejemplo correcto y ejemplo incorrecto                   |
-| Mantenimiento de los archivos              | 825   | Codificación y fines de línea                           |
-| Pregunta de actualización                  | 835   | Formulación española de la pregunta de actualización    |
-| Frases de activación                       | 841   | Frases españolas y equivalentes ingleses                |
+| Estructura del documento                   | 48    | Título, propósito y esquema del documento               |
+| Títulos                                    | 66    | Capitalización y calificadores                          |
+| Numeración de las secciones                | 98    | Reglas de numeración de las secciones                   |
+| Reglas de la tabla de contenidos           | 110   | Cuándo insertar una tabla de contenidos                 |
+| Párrafos y frases                          | 128   | Construcción de frases y párrafos                       |
+| Salto de línea                             | 142   | Líneas lógicas y saltos de línea forzados               |
+| Listas                                     | 166   | Viñetas, numeración y espaciado                         |
+| Líneas en blanco y espaciado               | 188   | Reglas de espaciado                                     |
+| Bloques de código                          | 202   | Delimitadores, marcadores de lenguaje y código en línea |
+| Formato en línea                           | 216   | Comillas, negrita y cursiva                             |
+| Punto y coma                               | 234   | Prohibición del punto y coma en el texto                |
+| Caracteres especiales                      | 260   | Caracteres de cuadros y emoji                           |
+| Vocabulario español                        | 268   | Términos preferidos y calcos                            |
+| Lenguaje inclusivo                         | 298   | Construcciones con personas optativas                   |
+| Nombres de secciones por tipo de documento | 320   | Nombres de secciones y elementos de los tipos           |
+| Rasgos tipográficos propios                | 704   | Numeración de capítulos y pseudotítulos                 |
+| Tablas                                     | 721   | Alineación según el texto fuente                        |
+| Nombres de archivos                        | 839   | Denominación de los nuevos archivos de documentación    |
+| Ejemplo                                    | 851   | Ejemplo correcto y ejemplo incorrecto                   |
+| Mantenimiento de los archivos              | 885   | Codificación y fines de línea                           |
+| Pregunta de actualización                  | 895   | Formulación española de la pregunta de actualización    |
+| Frases de activación                       | 901   | Frases españolas y equivalentes ingleses                |
 
 Utilice la tabla para leer las secciones relevantes para la tarea, salvo que el procedimiento activo exija el archivo completo.
 
@@ -293,6 +294,28 @@ Los términos técnicos establecidos como préstamos también quedan inalterados
 Escriba los nombres técnicos procedentes del sistema fuente exactamente como aparecen en él.
 
 En los títulos de los ejemplos, utilice los nombres de secciones españoles, por ejemplo "Contenido de ejemplo", "Correcto" e "Incorrecto".
+
+## Lenguaje inclusivo
+
+Estas reglas son una convención opcional para el proyecto.
+
+Aplíquelas solo cuando el proyecto, el documento o la orden pida explícitamente un lenguaje inclusivo.
+
+No las imponga como convención predeterminada de Panther y conserve la convención establecida de un documento existente.
+
+En este modo, prefiera construcciones con `personas`, colectivos y funciones, por ejemplo `las personas usuarias`, `las personas desarrolladoras`, `el personal` o `los equipos`.
+
+El género gramatical de un colectivo no atribuye género a las personas que lo forman.
+
+Utilice esas construcciones en lugar del masculino genérico cuando el texto designa un grupo mixto o indeterminado.
+
+Las formas con `@`, `x` o desdoblamientos abreviados no forman parte de la convención predeterminada.
+
+Utilícelas solo cuando la convención del proyecto las establezca explícitamente.
+
+Recuerde que `personas` es femenino gramatical, por lo que los adjetivos de la construcción concuerdan en femenino plural aunque el grupo no sea femenino.
+
+Escriba por ejemplo `las personas responsables` o `las personas desarrolladoras` en lugar de una forma genérica masculina cuando la convención inclusiva esté activa.
 
 ## Nombres de secciones por tipo de documento
 
@@ -624,6 +647,43 @@ Elija el nombre de sección español según el tipo de documento en la tabla sig
 | work-breakdown-structure | Dependencies                       | Dependencias                              |
 | work-breakdown-structure | RACI Matrix                        | Matriz RACI                               |
 | work-breakdown-structure | Baseline                           | Línea base                                |
+| tutorial                 | Learning Goal                      | Objetivo de aprendizaje                   |
+| tutorial                 | Prerequisites                      | Requisitos previos                        |
+| tutorial                 | Steps                              | Pasos                                     |
+| tutorial                 | Outcome                            | Resultado                                 |
+| tutorial                 | Summary                            | Resumen                                   |
+| tutorial                 | Next Steps                         | Próximos pasos                            |
+| tutorial                 | Further Reading                    | Lecturas adicionales                      |
+| tutorial                 | Alternatives                       | Alternativas                              |
+| tutorial                 | Troubleshooting                    | Resolución de problemas                   |
+| how-to-guide             | Goal                               | Objetivo                                  |
+| how-to-guide             | Prerequisites                      | Requisitos previos                        |
+| how-to-guide             | Steps                              | Pasos                                     |
+| how-to-guide             | Verification                       | Verificación                              |
+| how-to-guide             | Troubleshooting                    | Resolución de problemas                   |
+| how-to-guide             | Examples                           | Ejemplos                                  |
+| how-to-guide             | Next Steps                         | Próximos pasos                            |
+| how-to-guide             | Background                         | Contexto                                  |
+| reference                | Overview                           | Descripción general                       |
+| reference                | Parameters                         | Parámetros                                |
+| reference                | Options                            | Opciones                                  |
+| reference                | Fields                             | Campos                                    |
+| reference                | Values                             | Valores                                   |
+| reference                | Constraints                        | Restricciones                             |
+| reference                | Examples                           | Ejemplos                                  |
+| reference                | Notes                              | Notas                                     |
+| reference                | See Also                           | Véase también                             |
+| explanation              | Introduction                       | Introducción                              |
+| explanation              | Background                         | Contexto                                  |
+| explanation              | Context                            | Marco                                     |
+| explanation              | Rationale                          | Justificación                             |
+| explanation              | Trade-Offs                         | Compromisos                               |
+| explanation              | Alternatives                       | Alternativas                              |
+| explanation              | Implications                       | Implicaciones                             |
+| explanation              | Conclusion                         | Conclusión                                |
+| explanation              | Examples                           | Ejemplos                                  |
+| explanation              | Further Reading                    | Lecturas adicionales                      |
+| explanation              | References                         | Referencias                               |
 
 ### Elementos propios de los tipos
 

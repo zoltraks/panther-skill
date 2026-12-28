@@ -32,7 +32,7 @@ The gated findings form the work list.
 
 `validate-document.py`, `format-table.py --check`, and `align-comments.py --check` gate a first sweep.
 
-Add `--split`, `--layout`, `--polish`, or `--english` only when the request names those surfaces.
+Add `--split`, `--layout`, or the language lint flags (`--polish`, `--english`, `--german`, `--french`, `--spanish`) only when the request names those surfaces.
 
 A `--layout wrap` gate on an unwrapped corpus additionally requires the request or a declared repository style convention to name wrapping - `conventions/prose-layout.md` treats wrap as a confirmed feature, not a sweep default.
 

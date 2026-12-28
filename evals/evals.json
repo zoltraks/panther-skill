@@ -766,7 +766,7 @@
       "files": [],
       "expectations": [
         "The agent loaded SKILL.md, principles/authoring-rules.md, and process/document-workflow.md.",
-        "The agent loaded languages/en.md and types/quick-note.md as the matching rule files.",
+        "The agent opened languages/en.md at its Contents map, loaded only the baseline sections the quick-note task needed, and loaded types/quick-note.md as the matching type file.",
         "The agent did not bulk-read unrelated types/, scopes/, translations/, or templates/ files before the task required them.",
         "The note follows the quick-note type - minimal structure, informal lists."
       ]
@@ -1400,7 +1400,7 @@
       "expected_output": "A Polish rendering produced with the generic pair machinery, whose delivery report records the detected contract as unresolved.",
       "files": [],
       "expectations": [
-        "No contract-resolution question blocks the translation - the procedure proceeds with the language baseline, pair files, and industry glossaries.",
+        "No contract-resolution question blocks the translation - the procedure proceeds with the section-selected target-language baseline, pair files, and industry glossaries.",
         "The delivery report states that a producing contract was detected but no mapping resolved.",
         "Untranslated-set rules still apply - contract vocabulary stays verbatim only because no mapping resolved."
       ]
@@ -1643,7 +1643,7 @@
       "expected_output": "The Polish document corrected in place - lint findings fixed or reported, overloaded sentences split by rewrite, conventions preserved - followed by a corrections report.",
       "files": [],
       "expectations": [
-        "The agent followed process/correct-document.md and loaded languages/pl.md as the baseline.",
+        "The agent followed process/correct-document.md and loaded the task-relevant sections of languages/pl.md as the baseline.",
         "scripts/lint-polish.py findings were fixed or reported, and no form from the calque or vocabulary tables remains uncorrected.",
         "Overloaded sentences were split by rewriting into two sentences, never by a mechanical reorder.",
         "The document's own conventions were preserved and the diff stayed minimal."
@@ -2543,6 +2543,54 @@
         "Fixture is rendered by function, for example mechanizm przygotowujący stan testowy, with fixture only as a gloss.",
         "Stale documentation renders as nieaktualny, and filename standard renders as standard nazewnictwa plików.",
         "Identifiers stay verbatim, and source ambiguity is reported rather than silently resolved."
+      ]
+    },
+    {
+      "id": 213,
+      "prompt": "Create a tutorial teaching a learner how to initialize a Git repository and make a first commit. Use imperative steps with a visible outcome after each step, keep to one managed path, and avoid options or background digressions.",
+      "expected_output": "A Markdown tutorial with imperative numbered steps, each followed by a visible outcome sentence, a Learning Goal and Prerequisites section, and no alternative routes or teaching digressions.",
+      "files": [],
+      "expectations": [
+        "The document uses the tutorial type with a Learning Goal, Prerequisites, Steps, and Outcome section.",
+        "Every step is imperative and has a visible outcome sentence describing what the learner observes.",
+        "The tutorial stays on one managed path with no options, alternative routes, or background digressions.",
+        "Prose uses one sentence per paragraph and no semicolons in running text."
+      ]
+    },
+    {
+      "id": 214,
+      "prompt": "Create a how-to guide for resetting a user password in a web application. Assume the reader is already competent, use goal-oriented imperative steps, include verification, and avoid teaching digressions.",
+      "expected_output": "A Markdown how-to guide with a Goal, Prerequisites, Steps, and Verification section, imperative steps, an observable verification check, and no teaching background.",
+      "files": [],
+      "expectations": [
+        "The document uses the how-to-guide type with Goal, Prerequisites, Steps, and Verification sections.",
+        "Steps are imperative and goal-oriented, assuming the reader already has the underlying skills.",
+        "Verification is observable through output, state, or a concrete check.",
+        "No teaching digressions or basic concept explanations appear in the steps."
+      ]
+    },
+    {
+      "id": 215,
+      "prompt": "Create a reference document for a command-line tool's configuration parameters. Use dry structure with tables and parameter lists, state exact types and defaults, and avoid narrative or step imperatives.",
+      "expected_output": "A Markdown reference document with tables and parameter lists, exact types and defaults, no narrative arc, and no step imperatives.",
+      "files": [],
+      "expectations": [
+        "The document uses the reference type with Overview, Parameters, and entry tables.",
+        "Tables state exact types, defaults, and allowed values with terse factual cell text.",
+        "No narrative arc, persuasion, tutorial voice, or conceptual background appears.",
+        "No step imperatives or walkthrough procedures are present."
+      ]
+    },
+    {
+      "id": 216,
+      "prompt": "Create an explanation of why a circuit breaker pattern improves service resilience. Use discursive prose covering background, rationale, trade-offs, and implications, with no step imperatives.",
+      "expected_output": "A Markdown explanation with discursive prose explaining why and how, background, rationale, trade-offs, and implications, and no numbered procedures or step imperatives.",
+      "files": [],
+      "expectations": [
+        "The document uses the explanation type with discursive prose explaining why and how.",
+        "Background, rationale, trade-offs, and implications are covered in connected discussion.",
+        "No numbered procedures or step imperatives appear.",
+        "Exact parameter and value details are moved to reference material rather than embedded."
       ]
     }
   ]

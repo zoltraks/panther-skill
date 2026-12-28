@@ -34,14 +34,14 @@ Zasady opisane poniżej stosują się również do samego tego dokumentu.
 | Znaki specjalne                    | 300    | Znaki ramek, emoji i znaki specjalne          |
 | Słownictwo polskie                 | 318    | Preferowane terminy i kalki                   |
 | Nazwy sekcji według typu dokumentu | 477    | Polskie nazwy sekcji i elementy typów         |
-| Cechy dialektów                    | 824    | Numeracja rozdziałów i pseudo-nagłówki        |
-| Tabele                             | 841    | Wyrównanie według źródła                      |
-| Nazwy plików                       | 959    | Nazywanie nowych plików dokumentacji          |
-| Przykład                           | 971    | Przykład poprawny i niepoprawny               |
-| Kontrola przed dostarczeniem       | 1005   | Kontrole językowe przed dostarczeniem         |
-| Utrzymanie plików                  | 1015   | Kodowanie i złamania wierszy                  |
-| Pytanie o aktualizację             | 1025   | Polskie brzmienie pytania o aktualizację      |
-| Frazy aktywujące                   | 1031   | Polskie frazy i ich angielskie odpowiedniki   |
+| Cechy dialektów                    | 861    | Numeracja rozdziałów i pseudo-nagłówki        |
+| Tabele                             | 878    | Wyrównanie według źródła                      |
+| Nazwy plików                       | 996    | Nazywanie nowych plików dokumentacji          |
+| Przykład                           | 1008   | Przykład poprawny i niepoprawny               |
+| Kontrola przed dostarczeniem       | 1042   | Kontrole językowe przed dostarczeniem         |
+| Utrzymanie plików                  | 1052   | Kodowanie i złamania wierszy                  |
+| Pytanie o aktualizację             | 1062   | Polskie brzmienie pytania o aktualizację      |
+| Frazy aktywujące                   | 1068   | Polskie frazy i ich angielskie odpowiedniki   |
 
 Korzystaj ze spisu, aby czytać sekcje istotne dla zadania, chyba że aktywna procedura wymaga całego pliku.
 
@@ -804,6 +804,43 @@ Dobieraj polską nazwę sekcji według typu dokumentu z poniższej tabeli.
 | work-breakdown-structure | Dependencies                       | Zależności                             |
 | work-breakdown-structure | RACI Matrix                        | Macierz RACI                           |
 | work-breakdown-structure | Baseline                           | Baza                                   |
+| tutorial                 | Learning Goal                      | Cel nauki                              |
+| tutorial                 | Prerequisites                      | Wymagania wstępne                      |
+| tutorial                 | Steps                              | Kroki                                  |
+| tutorial                 | Outcome                            | Rezultat                               |
+| tutorial                 | Summary                            | Podsumowanie                           |
+| tutorial                 | Next Steps                         | Następne kroki                         |
+| tutorial                 | Further Reading                    | Dalsza lektura                         |
+| tutorial                 | Alternatives                       | Alternatywy                            |
+| tutorial                 | Troubleshooting                    | Rozwiązywanie problemów                |
+| how-to-guide             | Goal                               | Cel                                    |
+| how-to-guide             | Prerequisites                      | Wymagania wstępne                      |
+| how-to-guide             | Steps                              | Kroki                                  |
+| how-to-guide             | Verification                       | Weryfikacja                            |
+| how-to-guide             | Troubleshooting                    | Rozwiązywanie problemów                |
+| how-to-guide             | Examples                           | Przykłady                              |
+| how-to-guide             | Next Steps                         | Następne kroki                         |
+| how-to-guide             | Background                         | Tło                                    |
+| reference                | Overview                           | Przegląd                               |
+| reference                | Parameters                         | Parametry                              |
+| reference                | Options                            | Opcje                                  |
+| reference                | Fields                             | Pola                                   |
+| reference                | Values                             | Wartości                               |
+| reference                | Constraints                        | Ograniczenia                           |
+| reference                | Examples                           | Przykłady                              |
+| reference                | Notes                              | Uwagi                                  |
+| reference                | See Also                           | Zobacz także                           |
+| explanation              | Introduction                       | Wprowadzenie                           |
+| explanation              | Background                         | Tło                                    |
+| explanation              | Context                            | Kontekst                               |
+| explanation              | Rationale                          | Uzasadnienie                           |
+| explanation              | Trade-Offs                         | Kompromisy                             |
+| explanation              | Alternatives                       | Alternatywy                            |
+| explanation              | Implications                       | Implikacje                             |
+| explanation              | Conclusion                         | Wnioski                                |
+| explanation              | Examples                           | Przykłady                              |
+| explanation              | Further Reading                    | Dalsza lektura                         |
+| explanation              | References                         | Źródła                                 |
 
 ### Elementy specyficzne dla typu
 

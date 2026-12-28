@@ -14,16 +14,16 @@ Follow this required workflow for every document task: a new file, an edit, a re
 |----------------------------|------|----------------------------------------------------|
 | Intake                     | 30   | Task classification and mode routing               |
 | Parameter Resolution       | 65   | Defaults, acceptance gate, and parameter questions |
-| Question Surfaces          | 116  | Answer caps, guessed options, Cancel, ordering     |
-| Detection                  | 145  | Encoding, dialect, and convention detection        |
-| Scope Detection            | 187  | Project-layout signals and scope selection         |
-| Rule Selection             | 219  | Layered rule-file loading order                    |
-| Section Plan               | 246  | Type-driven structure, selection, and format       |
-| Plan Confirmation          | 265  | The pre-execution proceed/adjust/cancel gate       |
-| Drafting And Editing       | 287  | Templates, minimal diff, and reformatting tools    |
-| Editing Governed Documents | 321  | Governed-set inventory and rename discipline       |
-| Validation                 | 343  | Mechanical checks before delivery                  |
-| Delivery                   | 371  | Confirmation gates and reporting                   |
+| Question Surfaces          | 122  | Answer caps, guessed options, Cancel, ordering     |
+| Detection                  | 151  | Encoding, dialect, and convention detection        |
+| Scope Detection            | 193  | Project-layout signals and scope selection         |
+| Rule Selection             | 225  | Layered rule-file and baseline-section loading     |
+| Section Plan               | 302  | Type-driven structure, selection, and format       |
+| Plan Confirmation          | 321  | The pre-execution proceed/adjust/cancel gate       |
+| Drafting And Editing       | 345  | Templates, minimal diff, and reformatting tools    |
+| Editing Governed Documents | 379  | Governed-set inventory and rename discipline       |
+| Validation                 | 401  | Mechanical checks before delivery                  |
+| Delivery                   | 429  | Confirmation gates and reporting                   |
 
 A create task skips `Detection`, `Editing Governed Documents`, and the reformat tool sequence inside `Drafting And Editing` - they serve existing files only.
 
@@ -98,6 +98,12 @@ If the user chooses to configure, ask only the unresolved parameter questions, e
 Under JSON exchange each unresolved parameter emits with its catalog `id`: `document-type`, `document-language`, `document-scope`, `filename`, `encoding`, `line-endings`, `line-wrapping`, `sentence-spacing`, `wrap-width`, or `delivery`.
 
 README documents resolve their variant through the detected scope's Document Types table - `types/readme-general.md` is the fallback.
+
+Diataxis requests and quadrant evidence resolve directly: `types/tutorial.md` for tutorials, `types/how-to-guide.md` for how-to guides, `types/reference.md` for reference pages, and `types/explanation.md` for explanations.
+
+A target path or requested placement under a `tutorials/`, `how-to/`, `reference/`, or `explanation/` directory is type evidence unless the request or a governing project rule says otherwise.
+
+A guide that deliberately mixes forms stays `technical-document`, while a narrative document outside the four forms stays `article-text`.
 
 When the scope gives no signal and the request does not name a variant, ask the user which README variant applies.
 
@@ -220,26 +226,76 @@ When the request asks to discover or detect the document layout itself, follow `
 
 Load rule files in this order:
 
-1. **`languages/<lang>.md`** - mandatory for every document.
+1. **`languages/<lang>.md`** - mandatory for every document, section-scoped per `### Language Baseline Section Selection`.
    `<lang>` is the ISO 639-1 language code (`en`, `pl`, `de`, `fr`, `es`).
-   Load the file matching the document language, never more than one at once.
-   Skip its activation-phrase section unless the task is resolving a trigger phrase - authoring never needs it.
+   Use the baseline matching the document language, never more than one at once.
 2. **`types/<type>.md`** - load when the document matches a known type.
-   The type file adds deltas on top of the language file.
+   The type file adds deltas on top of the selected baseline sections.
 3. **`scopes/<scope>.md`** - load when scope detection matches a project layout, or when the request names a scope. The scope file governs placement, filename conventions, and registration side effects, it never replaces the language baseline for prose style, and the document's own conventions still win on edit.
 4. **`conventions/file-encoding.md`** - load when the document encoding is not UTF-8, when the request involves encoding or code pages, or when detection reports an unexpected result.
 5. **`conventions/markdown-dialects.md`** - load when the document uses a non-default dialect or when the request involves reformatting.
-6. **`conventions/prose-layout.md`** - load when the task involves prose formatting or a layout conversion, when a layout parameter was configured on create, or when layout detection is ambiguous.
-7. **`conventions/links-and-images.md`** - load when the task authors or substantially revises links, cross-references, or images, or when the request names accessibility or link cleanup.
-8. **`conventions/rst-documents.md`** - load when the task touches an `.rst` file or when a scope file delegates to it.
-9. **`conventions/asciidoc-documents.md`** - load when the task touches an `.adoc` file or when a scope file delegates to it.
-10. **`types/yaml-document.md`** - load when the task touches a `.yaml` or `.yml` file - it resolves as the document type and replaces the language-baseline prose rules with YAML syntax rules.
+6. **`conventions/markdown-portability.md`** - load when the task chooses tables, task lists, strikethrough, footnotes, alerts, or emoji shortcodes for a new document, or when renderer portability is part of the request.
+7. **`conventions/prose-layout.md`** - load when the task involves prose formatting or a layout conversion, when a layout parameter was configured on create, or when layout detection is ambiguous.
+8. **`conventions/links-and-images.md`** - load when the task authors or substantially revises links, cross-references, or images, or when the request names accessibility or link cleanup.
+9. **`conventions/rst-documents.md`** - load when the task touches an `.rst` file or when a scope file delegates to it.
+10. **`conventions/asciidoc-documents.md`** - load when the task touches an `.adoc` file or when a scope file delegates to it.
+11. **`types/yaml-document.md`** - load when the task touches a `.yaml` or `.yml` file - it resolves as the document type and replaces the language-baseline prose rules with YAML syntax rules.
+
+### Language Baseline Section Selection
+
+The mandatory baseline read is section-scoped, never a whole-file load.
+
+A task that audits or maintains the baseline itself is the only whole-file exception.
+
+Open `languages/<lang>.md` at its contents map as soon as the language resolves, and read only that map first.
+
+Individual section reads may wait until type, scope, detection, and section-plan evidence identifies the surfaces.
+
+For each selected row, read its H2 section plus its nested subsections, stopping at the next H2.
+
+Use the line number as a navigation hint and verify the heading before reading.
+
+The surface names below are semantic, not literal localized headings - match them to the contents row whose coverage describes the same surface.
+
+- **Sentence shape** - load the paragraphs-and-sentences row when the task writes prose or changes, translates, corrects, or audits sentence structure.
+- **Prose layout** - load the line-wrapping row when the task writes prose or touches wrapping and layout.
+- **Spacing** - load the blank-lines-and-spacing row when the task writes, edits, or audits Markdown block separation.
+- **Inline presentation** - load the inline-formatting row when the task writes, edits, translates, corrects, or audits quotes, apostrophes, emphasis, identifiers, or definition patterns.
+- **Clause punctuation** - load the punctuation rows covering clause joining, spaced hyphens, or semicolons when the task writes, edits, translates, corrects, or audits clause punctuation or sentence joins.
+- **Vocabulary** - load the vocabulary row when the task authors new wording, translates, corrects language, or audits language usage.
+- **Document frame** - load the rows covering document structure, headings, and section numbering when the task creates a document or touches headings, section order, or numbering.
+  Add the table-of-contents row when the task touches a contents section or when document length and type call for one.
+- **Element markup** - load the row covering lists, code blocks, or tables when the task writes, edits, translates, corrects, or audits that element.
+  Add blank lines and spacing when spacing was not otherwise selected.
+- **Type section names** - load the per-type section-name table when the task creates, renames, translates, inserts, or audits section headings for a known document type and the target language map carries one.
+- **Spelling dialect** - load the dialect-consistency row when English prose is translated or when an English edit, correction, or audit touches spelling consistency.
+- **Document dialect features** - load the dialect, typography, or document-features row when the target or source uses numbered chapters, pseudo-headings, or metadata-table conventions.
+- **Special characters** - load the special-characters row when the task writes, edits, translates, corrects, or audits diagrams, emoji, arrows, Unicode punctuation, or character normalization.
+- **Recommendations** - load the actionable-recommendations row when an English document authors or reviews recommendations, proposals, findings, or corrective actions.
+- **Inclusive language** - load the inclusive-language row only when the request, document, or project explicitly enables that convention.
+- **File naming** - load the file-names row when the task creates, moves, renames, or chooses the name of a file.
+- **File maintenance** - load the file-maintenance row when the task or detection raises encoding, line-ending, numbering-preservation, or edit-scope questions.
+- **Examples** - load the example row when the task authors examples or when a selected rule needs the baseline's correct/incorrect example pair.
+- **Validation extras** - load the pre-delivery control row where the map carries one when final validation of output in that language begins.
+- **Skill phrases** - load the activation-phrases row only when resolving a trigger phrase, and the update-question row only when rendering or editing the update prompt.
+
+Evidence comes from the request, the detected target conventions, the source document inventory on translation work, and the confirmed section plan.
+
+An element counts only when it is present or planned in the surface the task touches.
+
+Presence elsewhere in a scoped edit's document does not count by itself.
+
+When drafting reaches a new surface, load its row then rather than preloading unselected rows.
+
+Read overlapping rows once.
+
+When a needed surface has no contents row, read the narrowest matching heading and report the missing map row as a maintenance defect.
 
 On a Translate task the selection shifts: `languages/<lang>.md` is the target language, and `process/translate-document.md` defines the procedure.
 
-It loads `translations/<pair>/<pair>-general.md` and the matching industry glossaries on top of the target baseline.
+It loads `translations/<pair>/<pair>-general.md` and the matching industry glossaries on top of the selected target-baseline sections.
 
-For a simple document, the language file alone may suffice.
+For a simple document, the selected baseline sections alone may suffice.
 
 Language files are self-contained baselines and stay the single source of truth for their language.
 
@@ -266,7 +322,9 @@ No content is invented.
 
 Before executing the operation, describe the plan and confirm it.
 
-The plan states the task, the target, the rule files loaded, the detected conventions, the sections to create or insert, and every file the operation writes.
+The plan states the task, the target, the rule files loaded, the selected baseline sections, the detected conventions, the sections to create or insert, and every file the operation writes.
+
+A missing or overbroad baseline-section selection is corrected at this gate before execution.
 
 The `plan-confirmation` choice offers `Proceed` (recommended), `Adjust`, and `Cancel`.
 
@@ -298,7 +356,7 @@ A defect found outside the named scope is reported and proposed in the delivery 
 
 The detected scope decides the target directory for new documents, overrides the filename convention when it defines one, and lists the registration steps that follow adding, moving, or removing a document.
 
-Apply the language file rules to the content you write even inside a dialect document - sentence shape, vocabulary, and terminology still follow the language rules.
+Apply the selected language-baseline rules to the content you write even inside a dialect document - sentence shape, vocabulary, and terminology still follow the language rules.
 
 On documents spanning several sections, run the language linter on the draft before the closeout battery - `scripts/lint-english.py` catches spaced-hyphen clause joins and stray semicolons early, and fixing them per section beats finding ten at delivery.
 
@@ -312,7 +370,7 @@ For a requested reformatting, prefer the dedicated tools over hand edits:
 
 Order mutating passes so content-changing fixes come first - character normalization, sentence splits, and language-lint corrections - and `format-table.py` runs last, because any later text edit inside a cell re-breaks the source alignment.
 
-The `scripts/lint-polish.py` tool therefore belongs in the fix phase, not only in the final validation sweep.
+The language linters - `scripts/lint-polish.py` and its German, French, and Spanish siblings - therefore belong in the fix phase, not only in the final validation sweep.
 
 Pass `--payload-markdown` to the payload-aware tools only when the request covers embedded payload documents - payload content stays opaque otherwise.
 

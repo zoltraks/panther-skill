@@ -68,8 +68,12 @@ Never reorder unrelated `nav` entries, the nav order defines the site's reading 
 
 | File or directory          | Type or handling                           |
 |----------------------------|--------------------------------------------|
+| Tutorial pages             | `tutorial` type                            |
+| Task guides                | `how-to-guide` type                        |
+| Lookup and reference pages | `reference` type                           |
+| Background pages           | `explanation` type                         |
 | Topic and guide pages      | `technical-document` type                  |
-| Tutorials, narrative pages | `article-text` type                        |
+| Narrative pages            | `article-text` type                        |
 | `docs/index.md`            | `readme-docs` type - the site landing page |
 | `mkdocs.yml`               | Build configuration - nav edits only       |
 | `site/` directory          | Generated output - never edit              |

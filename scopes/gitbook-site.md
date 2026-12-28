@@ -61,7 +61,11 @@ A page missing from the outline still renders when visited directly, but stays i
 | File or directory            | Type or handling                             |
 |------------------------------|----------------------------------------------|
 | Content pages                | `technical-document` type                    |
-| Tutorials, guides            | `article-text` type                          |
+| Tutorial pages               | `tutorial` type                              |
+| Task guides                  | `how-to-guide` type                          |
+| Lookup and reference pages   | `reference` type                             |
+| Background and rationale     | `explanation` type                           |
+| Narrative pages              | `article-text` type                          |
 | `SUMMARY.md`                 | Navigation document - governed by this scope |
 | `.gitbook.yaml`, `book.json` | Build configuration - edit only when asked   |
 

@@ -19,10 +19,10 @@
 | Core Principles     | 439  | Convention preservation and minimal diffs  |
 | When To Use         | 447  | Supported requests and exclusions          |
 | What's Inside       | 489  | Rule files, templates, tools, and evals    |
-| Specification       | 694  | Agent Skills specification conformance     |
-| Verification        | 710  | Skill-maintenance checks                   |
-| License             | 724  | License for the skill itself               |
-| Credits             | 730  | Methodology and example sources            |
+| Specification       | 706  | Agent Skills specification conformance     |
+| Verification        | 722  | Skill-maintenance checks                   |
+| License             | 736  | License for the skill itself               |
+| Credits             | 742  | Methodology and example sources            |
 
 Use the map to read the sections relevant to the task, unless the active procedure requires the whole file.
 
@@ -530,14 +530,18 @@ panther-skill/
 │   └── translation-revision.md        # Standalone correction procedure for existing translations
 ├── types/
 │   ├── README.md                      # Document-type index
-│   ├── technical-document.md          # Guides, architecture notes, reference material
+│   ├── technical-document.md          # General technical documentation that matches no narrower type
+│   ├── tutorial.md                    # Learning-oriented lessons: imperative steps, visible outcomes
+│   ├── how-to-guide.md                # Goal-oriented task guides for competent users
+│   ├── reference.md                   # Lookup material: dry structure, tables, parameter lists
+│   ├── explanation.md                 # Understanding-oriented background: discursive context, rationale
 │   ├── project-document.md            # Specifications: version comment, glossary, requirement IDs
 │   ├── rules-document.md              # Guidelines and standards: imperative rules, examples
 │   ├── agent-instruction.md           # Agent-executable docs: dual audience, decision menus
 │   ├── procedure-manual.md            # Long procedural guides: modes, gates, open headings
 │   ├── engineering-standard.md        # Stacked coding standards: precedence, intake, verification
 │   ├── format-specification.md        # Format specs: version history, field tables
-│   ├── article-text.md                # Prose documents: narrative, dialect tolerance
+│   ├── article-text.md                # Prose documents and course material: narrative, dialect tolerance
 │   ├── quick-note.md                  # Quick notes: minimal structure
 │   ├── message-document.md            # Announcements and memos: one clear ask
 │   ├── daily-plan.md                  # Daily plans: priorities, schedule, carry-over
@@ -634,6 +638,7 @@ panther-skill/
 │   ├── README.md                      # Convention-file index
 │   ├── file-encoding.md               # UTF-8 default, UTF-16/UCS-2, code pages, line endings
 │   ├── markdown-dialects.md           # ATX, setext, numbered chapters, frontmatter, payloads
+│   ├── markdown-portability.md        # GFM/CommonMark portability and per-scope feature defaults
 │   ├── rst-documents.md               # reStructuredText minimal-edit contract
 │   ├── asciidoc-documents.md          # AsciiDoc minimal-edit contract
 │   ├── plain-text-comments.md         # Trailing comment alignment in plain-text blocks
@@ -641,11 +646,11 @@ panther-skill/
 │   ├── prose-layout.md                # Prose-layout conventions and detection rules
 │   └── links-and-images.md            # Link-text and image-alt-text conventions
 ├── templates/
-│   ├── de/                            # Thirty-two German skeletons, <type>-template-de.md
-│   ├── en/                            # Thirty-two English skeletons, <type>-template-en.md
-│   ├── es/                            # Thirty-two Spanish skeletons, <type>-template-es.md
-│   ├── fr/                            # Thirty-two French skeletons, <type>-template-fr.md
-│   └── pl/                            # Thirty-two Polish skeletons, <type>-template-pl.md
+│   ├── de/                            # Thirty-six German skeletons, <type>-template-de.md
+│   ├── en/                            # Thirty-six English skeletons, <type>-template-en.md
+│   ├── es/                            # Thirty-six Spanish skeletons, <type>-template-es.md
+│   ├── fr/                            # Thirty-six French skeletons, <type>-template-fr.md
+│   └── pl/                            # Thirty-six Polish skeletons, <type>-template-pl.md
 ├── scripts/
 │   ├── detect-encoding.py             # BOM, encoding, and line-ending detection
 │   ├── detect-scope.py                # Document-scope signal census
@@ -668,6 +673,11 @@ panther-skill/
 │   ├── apply-pairs.py                 # Explicit literal old->new pair replacement with count assertions
 │   ├── lint-polish.py                 # Polish calque and prose linter
 │   ├── lint-english.py                # English vocabulary, grammar, and dialect linter
+│   ├── lint-german.py                 # German anglicism-calque and false-friend linter
+│   ├── lint-french.py                 # French anglicism-calque and false-friend linter
+│   ├── lint-spanish.py                # Spanish anglicism-calque and false-friend linter
+│   ├── lint-prose.py                  # Advisory English prose-style linter, never gating
+│   ├── check-links.py                 # Markdown link resolution checker, opt-in network probes
 │   ├── validate-skill.py              # Skill metadata and disclosure validator
 │   ├── check-references.py            # Root reference integrity checker
 │   ├── check-contents.py              # Contents-table line-number drift checker
@@ -675,6 +685,8 @@ panther-skill/
 │   └── README.md                      # Tool classes, commands, and limits
 ├── tests/
 │   └── test-scripts.py                # Smoke harness for all maintenance and production tools
+├── platform/
+│   └── README.md                      # Verified host-placement install notes
 └── evals/
     └── evals.json                     # Behavioral regression prompts
 ```

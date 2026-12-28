@@ -17,7 +17,11 @@ Reproduce this table inline, re-aligned to source width when the request's langu
 
 | Operation                | Family    | What it covers                                                                  |
 |--------------------------|-----------|---------------------------------------------------------------------------------|
-| technical document       | Create    | guides, architecture notes, API docs, reference material                        |
+| technical document       | Create    | general technical documentation that matches no narrower type                   |
+| tutorial                 | Create    | learning-oriented lessons with visible step outcomes                            |
+| how-to guide             | Create    | goal-oriented task guides for competent users                                   |
+| reference                | Create    | dry lookup material, tables, and parameter lists                                |
+| explanation              | Create    | discursive background, rationale, and trade-offs                                |
 | project document         | Create    | specifications and solution designs                                             |
 | rules document           | Create    | guidelines, standards, workflow rules                                           |
 | agent instruction        | Create    | documents an AI agent executes                                                  |

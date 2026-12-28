@@ -2,7 +2,7 @@
 
 ## Purpose
 
-> **Scope:** Conventions for general technical documentation - guides, how-tos, architecture notes, API descriptions, and reference material
+> **Scope:** Conventions for general technical documentation - guides, architecture notes, API descriptions, and mixed technical material
 
 > **Key items:** purpose-first structure, progressive detail, example blocks
 
@@ -12,7 +12,7 @@ This is the default type for documentation that does not match a more specific t
 
 ## When To Use
 
-Use for developer guides, architecture overviews, setup instructions, API documentation, and reference material.
+Use for developer guides, architecture overviews, mixed task-and-concept documentation, API documentation that is not organized as pure lookup reference, and technical material that does not match a more specific type.
 
 **Templates**
 
@@ -43,14 +43,14 @@ The canonical skeleton, adjusted to the request:
 
 Documentation organized per the Diataxis framework maps onto this skill's types:
 
-| Diataxis kind                                    | Panther handling                                |
-|--------------------------------------------------|-------------------------------------------------|
-| Tutorial - learning-oriented lesson              | `article-text` type                             |
-| How-to guide - task-oriented, problem-first      | `technical-document` with a steps-first Usage   |
-| Reference - information-oriented, dry facts      | `technical-document` with reference tables      |
-| Explanation - understanding-oriented, discursive | `technical-document` overview or `article-text` |
+| Diataxis kind                                    | Panther handling |
+|--------------------------------------------------|------------------|
+| Tutorial - learning-oriented lesson              | `tutorial`       |
+| How-to guide - task-oriented, problem-first      | `how-to-guide`   |
+| Reference - information-oriented, dry facts      | `reference`      |
+| Explanation - understanding-oriented, discursive | `explanation`    |
 
-When a project organizes docs into Diataxis quadrants - `docs/tutorials/`, `docs/how-to/`, `docs/reference/`, `docs/explanation/` - place a new document in the directory matching its kind and follow the dominant style of that directory.
+When a project organizes docs into Diataxis quadrants - `docs/tutorials/`, `docs/how-to/`, `docs/reference/`, `docs/explanation/` - place a new document in the directory matching its kind, resolve the type through the table, and follow the dominant style of that directory when editing.
 
 ## Section Names
 

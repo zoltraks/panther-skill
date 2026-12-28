@@ -65,8 +65,12 @@ The navbar and sidebar are configured in the `theme` section of `.vitepress/conf
 
 | File or directory            | Type or handling                           |
 |------------------------------|--------------------------------------------|
+| Tutorial pages               | `tutorial` type                            |
+| Task guides                  | `how-to-guide` type                        |
+| Lookup and reference pages   | `reference` type                           |
+| Background pages             | `explanation` type                         |
 | Doc pages                    | `technical-document` type                  |
-| Tutorials, guides            | `article-text` type                        |
+| Narrative guides             | `article-text` type                        |
 | `index.md` homepage          | `readme-docs` type or home frontmatter     |
 | `.vitepress/config.*`        | Build configuration - edit only when asked |
 | `.vitepress/cache/`, `dist/` | Generated output - never edit              |

@@ -41,7 +41,7 @@ Do not treat a content document's internal rules as repository conventions.
 | `docs/<NAME>.md`     | UPPERCASE documents - style rules, preparation notes, benchmarks |
 | `docs/standard/`     | Per-stack engineering standards, `<stack>-development.md`        |
 | `docs/template/`     | Document skeletons for reuse in other projects                   |
-| `docs/reference/`    | Domain or format reference material                              |
+| `docs/reference/`    | Domain or format reference material - `reference` type           |
 | `docs/archive/`      | Frozen snapshots of earlier document versions - never edit       |
 
 ## Working Rules

@@ -69,8 +69,12 @@ Removing a page removes its sidebar entry automatically, but removes its explici
 
 | File or directory                    | Type or handling                                   |
 |--------------------------------------|----------------------------------------------------|
+| Tutorial pages                       | `tutorial` type                                    |
+| Task guides                          | `how-to-guide` type                                |
+| Lookup and reference pages           | `reference` type                                   |
+| Background and rationale pages       | `explanation` type                                 |
 | Docs pages                           | `technical-document` type                          |
-| Tutorials, guides                    | `article-text` type                                |
+| Narrative guides                     | `article-text` type                                |
 | Blog posts                           | `article-text` type with a date-prefixed filename  |
 | `i18n/<locale>/` pages               | Translation - the target `languages/` file applies |
 | `docusaurus.config.*`, `sidebars.js` | Build configuration - edit only when asked         |

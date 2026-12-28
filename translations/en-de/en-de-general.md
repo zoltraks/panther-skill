@@ -8,13 +8,14 @@
 
 This file governs the English to German direction of document translation.
 
-Load it together with `languages/de.md` whenever a translate task renders a document into German, following `process/translate-document.md`.
+Load it together with the selected sections of `languages/de.md` whenever a translate task renders a document into German, following `process/translate-document.md`.
 
 ## Loading Order
 
 Apply the rule files in this order:
 
 1. `languages/de.md` - the German baseline: structure, headings, lists, tables, characters, vocabulary, file naming, and per-type section names.
+   Read it section-scoped per `process/document-workflow.md`.
 2. `translations/en-de/en-de-general.md` - this file: direction adaptation and terminology rules.
 3. `translations/en-de/en-de-<category>.md` - every glossary whose domain signals match the document, for example `translations/en-de/en-de-construction.md`.
 4. `types/<type>.md` - when the document matches a known type, for its structural deltas.

@@ -10,7 +10,7 @@ compatibility: >-
   Requires local text-file access and Python for encoding detection and document checks.
   Git and network access are used for upstream checks.
 metadata:
-  version: "2.1.1"
+  version: "2.1.2"
   author: Filip Golewski
 ---
 
@@ -68,7 +68,7 @@ In interactive mode, use the host's question mechanism when available and ask di
 | Transfer external knowledge into this skill                           | [Knowledge transfer](process/knowledge-transfer.md)                                                    |
 | Maintain this package                                                 | [Skill maintenance](process/skill-maintenance.md)                                                      |
 
-Load the matching language rules and add a type, scope, or convention rule only when applicable.
+Load the matching language baseline section-scoped per the document workflow, and add a type, scope, or convention rule only when applicable.
 For a new standalone document, resolve the parameters in the document workflow using [parameter configuration](process/parameter-configuration.md).
 
 ## Resource Map
@@ -91,6 +91,7 @@ Each directory below except `work/` carries a `README.md` index naming every fil
 | `evals/`        | Behavioral regression prompts                   |
 | `docs/`         | Repository governance                           |
 | `tests/`        | Deterministic script tests                      |
+| `platform/`     | Verified host-placement install notes           |
 | `work/`         | Gitignored research scratch, never shipped      |
 
 Repository files: `AGENTS.md` (agent-facing maintenance entry), `README.md` (human overview and verification), `LICENSE.md` (MIT).

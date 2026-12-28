@@ -20,27 +20,28 @@ Les règles décrites ci-dessous s'appliquent également à ce document lui-mêm
 
 | Section                               | Ligne | Contenu                                             |
 |---------------------------------------|-------|-----------------------------------------------------|
-| Structure du document                 | 47    | Titre, objet et plan du document                    |
-| Titres                                | 65    | Casse et qualificatifs                              |
-| Numérotation des sections             | 97    | Règles de numérotation des sections                 |
-| Règles du sommaire                    | 109   | Quand insérer un sommaire                           |
-| Paragraphes et phrases                | 127   | Construction des phrases et des paragraphes         |
-| Retour à la ligne                     | 141   | Lignes logiques et sauts de ligne forcés            |
-| Listes                                | 165   | Puces, numérotation et espacements                  |
-| Lignes vides et espacements           | 187   | Règles d'espacement                                 |
-| Blocs de code                         | 201   | Délimiteurs, marqueurs de langage et code en ligne  |
-| Mise en forme en ligne                | 215   | Guillemets, gras et italique                        |
-| Points-virgules                       | 235   | Interdiction du point-virgule dans le texte         |
-| Caractères spéciaux                   | 261   | Caractères de cadres et emoji                       |
-| Vocabulaire français                  | 269   | Termes préférés et calques                          |
-| Noms de sections par type de document | 299   | Noms de sections et éléments des types              |
-| Particularités typographiques         | 646   | Numérotation des chapitres et pseudo-titres         |
-| Tableaux                              | 663   | Alignement selon le texte source                    |
-| Noms de fichiers                      | 781   | Nommage des nouveaux fichiers de documentation      |
-| Exemple                               | 793   | Exemple correct et exemple incorrect                |
-| Maintenance des fichiers              | 827   | Encodage et fins de ligne                           |
-| Question de mise à jour               | 837   | Formulation française de la question de mise à jour |
-| Phrases d'activation                  | 843   | Phrases françaises et équivalents anglais           |
+| Structure du document                 | 48    | Titre, objet et plan du document                    |
+| Titres                                | 66    | Casse et qualificatifs                              |
+| Numérotation des sections             | 98    | Règles de numérotation des sections                 |
+| Règles du sommaire                    | 110   | Quand insérer un sommaire                           |
+| Paragraphes et phrases                | 128   | Construction des phrases et des paragraphes         |
+| Retour à la ligne                     | 142   | Lignes logiques et sauts de ligne forcés            |
+| Listes                                | 166   | Puces, numérotation et espacements                  |
+| Lignes vides et espacements           | 188   | Règles d'espacement                                 |
+| Blocs de code                         | 202   | Délimiteurs, marqueurs de langage et code en ligne  |
+| Mise en forme en ligne                | 216   | Guillemets, gras et italique                        |
+| Points-virgules                       | 236   | Interdiction du point-virgule dans le texte         |
+| Caractères spéciaux                   | 262   | Caractères de cadres et emoji                       |
+| Vocabulaire français                  | 270   | Termes préférés et calques                          |
+| Langage inclusif                      | 300   | Formes épicènes optionnelles                        |
+| Noms de sections par type de document | 322   | Noms de sections et éléments des types              |
+| Particularités typographiques         | 706   | Numérotation des chapitres et pseudo-titres         |
+| Tableaux                              | 723   | Alignement selon le texte source                    |
+| Noms de fichiers                      | 841   | Nommage des nouveaux fichiers de documentation      |
+| Exemple                               | 853   | Exemple correct et exemple incorrect                |
+| Maintenance des fichiers              | 887   | Encodage et fins de ligne                           |
+| Question de mise à jour               | 897   | Formulation française de la question de mise à jour |
+| Phrases d'activation                  | 903   | Phrases françaises et équivalents anglais           |
 
 Utilisez le sommaire pour lire les sections pertinentes pour la tâche, sauf si la procédure active exige le fichier complet.
 
@@ -295,6 +296,28 @@ Les termes techniques établis comme emprunts restent également inchangés, par
 Écrivez les noms techniques issus du système source exactement comme ils y apparaissent.
 
 Dans les titres d'exemples, utilisez les noms de sections français, par exemple "Contenu d'exemple", "Correct" et "Incorrect".
+
+## Langage inclusif
+
+Ces règles sont une convention optionnelle pour le projet.
+
+Ne les appliquez que lorsque le projet, le document ou la commande demande explicitement une écriture inclusive.
+
+Ne les imposez jamais comme convention par défaut de Panther et conservez la convention établie d'un document existant.
+
+Dans ce mode, préférez les formes épicènes et les formulations collectives, par exemple `les personnes concernées`, `les membres de l'équipe`, `le personnel` ou `les spécialistes`.
+
+Le genre grammatical d'un nom épicène ne désigne pas le genre des personnes visées.
+
+Préférez ces formes au point médian lorsque le texte désigne un groupe mixte ou indéterminé.
+
+Les formes avec point médian, par exemple `développeur·e·s`, ne font pas partie de la convention par défaut.
+
+Ne les employez que lorsque la convention du projet les établit explicitement.
+
+Les parenthèses et les formes doubles abrégées exigent la même décision explicite du projet.
+
+Écrivez par exemple `les personnes développeuses` ou `les membres de l'équipe` plutôt qu'une forme à point médian lorsque la convention inclusive demande une forme épicène.
 
 ## Noms de sections par type de document
 
@@ -626,6 +649,43 @@ Choisissez le nom de section français selon le type de document dans la table s
 | work-breakdown-structure | Dependencies                       | Dépendances                            |
 | work-breakdown-structure | RACI Matrix                        | Matrice RACI                           |
 | work-breakdown-structure | Baseline                           | Ligne de base                          |
+| tutorial                 | Learning Goal                      | Objectif d'apprentissage               |
+| tutorial                 | Prerequisites                      | Prérequis                              |
+| tutorial                 | Steps                              | Étapes                                 |
+| tutorial                 | Outcome                            | Résultat                               |
+| tutorial                 | Summary                            | Résumé                                 |
+| tutorial                 | Next Steps                         | Prochaines étapes                      |
+| tutorial                 | Further Reading                    | Lectures complémentaires               |
+| tutorial                 | Alternatives                       | Alternatives                           |
+| tutorial                 | Troubleshooting                    | Dépannage                              |
+| how-to-guide             | Goal                               | Objectif                               |
+| how-to-guide             | Prerequisites                      | Prérequis                              |
+| how-to-guide             | Steps                              | Étapes                                 |
+| how-to-guide             | Verification                       | Vérification                           |
+| how-to-guide             | Troubleshooting                    | Dépannage                              |
+| how-to-guide             | Examples                           | Exemples                               |
+| how-to-guide             | Next Steps                         | Prochaines étapes                      |
+| how-to-guide             | Background                         | Contexte                               |
+| reference                | Overview                           | Aperçu                                 |
+| reference                | Parameters                         | Paramètres                             |
+| reference                | Options                            | Options                                |
+| reference                | Fields                             | Champs                                 |
+| reference                | Values                             | Valeurs                                |
+| reference                | Constraints                        | Contraintes                            |
+| reference                | Examples                           | Exemples                               |
+| reference                | Notes                              | Notes                                  |
+| reference                | See Also                           | Voir aussi                             |
+| explanation              | Introduction                       | Introduction                           |
+| explanation              | Background                         | Contexte                               |
+| explanation              | Context                            | Cadre                                  |
+| explanation              | Rationale                          | Justification                          |
+| explanation              | Trade-Offs                         | Compromis                              |
+| explanation              | Alternatives                       | Alternatives                           |
+| explanation              | Implications                       | Implications                           |
+| explanation              | Conclusion                         | Conclusion                             |
+| explanation              | Examples                           | Exemples                               |
+| explanation              | Further Reading                    | Lectures complémentaires               |
+| explanation              | References                         | Références                             |
 
 ### Éléments propres aux types
 

@@ -23,11 +23,11 @@ Fix every failure, or report it to the user with a reason.
 | Lists And Code    | 71   |
 | Tables            | 82   |
 | Language          | 94   |
-| Consistency       | 105  |
-| File Properties   | 117  |
-| Embedded Payloads | 123  |
-| Project Scope     | 130  |
-| Final Pass        | 138  |
+| Consistency       | 107  |
+| File Properties   | 120  |
+| Embedded Payloads | 126  |
+| Project Scope     | 133  |
+| Final Pass        | 141  |
 
 Read only the sections relevant to the task.
 
@@ -99,14 +99,17 @@ Read only the sections relevant to the task.
   Filenames, commands, and identifiers keep a generic noun instead of an ending.
 - Independent clauses are never joined by a bare comma, and abbreviations expand at first use.
 - An English document passes `scripts/lint-english.py` - vocabulary violations, misspellings, doubled words, and grammar errors are fixed, and advisory findings (article and hyphen heuristics) were reviewed.
+- An English document's `scripts/lint-prose.py` advisory output was reviewed - sentence-length outliers, passive voice, Latin abbreviations, and weak-verb constructions are author judgments, never gates.
 - An English document keeps one spelling dialect - the dominant variant per the Dialect Consistency table in `languages/en.md`, with deliberate exceptions quoted or named.
 - A Polish document passes `scripts/lint-polish.py` - calques, spliced clauses, and typographic violations are fixed or reported.
+- A German, French, or Spanish document passes `scripts/lint-german.py`, `scripts/lint-french.py`, or `scripts/lint-spanish.py` - anglicism calques and false friends are fixed or reported.
 
 ## Consistency
 
 - Every enumeration of a governed set - canonical files, owners, options, steps - lists the same members wherever it appears in tables, menus, checklists, and examples.
 - No reference to a renamed or removed section, file, or owner remains.
 - Quoted section references resolve against the document's own headings and defined terms, and managed names do not drift - `scripts/check-consistency.py` reports no unresolved references and its variant warnings were reviewed.
+- `scripts/check-links.py` reports no unresolved link targets on a document linking to sibling files - external URLs are probed only through the opt-in `--net` flag, never by default.
 - Scripted bulk replacements ran through `scripts/safe-replace.py` or word-boundary matching, and the residue scan was reviewed - per the Scripted Bulk Edits rule in `principles/authoring-rules.md`.
 - Numbered lists renumber correctly after inserted or removed items.
 - A document serving both human readers and AI agents states each shared rule consistently for both audiences - controlled stylistic variation declared by a humanize pass is not drift, but the underlying rule, name, reference, enumeration, and generated region still match.
@@ -140,6 +143,7 @@ Read only the sections relevant to the task.
 - The `scripts/validate-document.py` tool reports no failures on the written file, run with `--payload-markdown` when the document embeds ` ``` markdown ` blocks - one ` scripts/check-document.py` invocation covers this with the table, comment, reflow, and optional lint, section, and diff checks.
 - The `scripts/lint-polish.py` tool reports no findings on a Polish document.
 - The `scripts/lint-english.py` tool reports no errors on an English document.
+- The `scripts/lint-german.py`, `scripts/lint-french.py`, or `scripts/lint-spanish.py` tool reports no errors on a German, French, or Spanish document.
 - The `scripts/check-consistency.py` tool reports no unresolved references - on a long procedure manual it runs together with the English lint as part of the structural validation.
 - A long procedure manual's final structural validation covers its own conventions:
   open section vocabulary, quoted references, terminology, structure trees, and embedded templates.

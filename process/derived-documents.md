@@ -164,11 +164,11 @@ It is fixed under an Edit task.
 
 ## Validation
 
-Run the mechanical checks on the written file - `scripts/check-document.py` covers them in one invocation (`--polish` on `pl` output, `--payload-markdown` on embedded payloads):
+Run the mechanical checks on the written file - `scripts/check-document.py` covers them in one invocation (`--polish` on `pl` output, `--german` on `de`, `--french` on `fr`, `--spanish` on `es`, `--payload-markdown` on embedded payloads):
 
 - `scripts/format-table.py` - mandatory on output with tables.
 - `scripts/validate-document.py` - on the written file, with `--payload-markdown` when the document embeds ` ``` markdown ` blocks.
-- `scripts/lint-polish.py` - on `pl` output - every finding is fixed or reported.
+- `scripts/lint-polish.py` - on `pl` output, `scripts/lint-german.py` on `de` output, `scripts/lint-french.py` on `fr` output, `scripts/lint-spanish.py` on `es` output - every finding is fixed or reported.
 
 Self-review against `process/document-checklist.md` plus the derivation items:
 

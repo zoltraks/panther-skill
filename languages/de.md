@@ -20,27 +20,28 @@ Die unten beschriebenen Regeln gelten auch für dieses Dokument selbst.
 
 | Abschnitt                        | Zeile | Umfang                                          |
 |----------------------------------|-------|-------------------------------------------------|
-| Dokumentstruktur                 | 47    | Titel, Zweck und Aufbau des Dokuments           |
-| Überschriften                    | 65    | Groß- und Kleinschreibung sowie Qualifikatoren  |
-| Abschnittsnummerierung           | 97    | Regeln zur Nummerierung von Abschnitten         |
-| Regeln zum Inhaltsverzeichnis    | 109   | Wann ein Inhaltsverzeichnis eingefügt wird      |
-| Absätze und Sätze                | 127   | Aufbau von Sätzen und Absätzen                  |
-| Zeilenumbruch                    | 141   | Logische Zeilen und harte Zeilenumbrüche        |
-| Listen                           | 165   | Aufzählungszeichen, Nummerierung und Abstände   |
-| Leerzeilen und Abstände          | 187   | Regeln für Abstände                             |
-| Codeblöcke                       | 201   | Zäune, Sprachkennzeichnungen und Inline-Code    |
-| Inline-Formatierung              | 215   | Anführungszeichen, Fettung und Kursivierung     |
-| Semikolons                       | 231   | Verbot des Semikolons im Fließtext              |
-| Sonderzeichen                    | 257   | Rahmenzeichen und Emoji                         |
-| Deutscher Wortschatz             | 265   | Bevorzugte Begriffe und Übersetzungskalküle     |
-| Abschnittsnamen nach Dokumenttyp | 295   | Deutsche Abschnittsnamen und Elemente der Typen |
-| Dialektmerkmale                  | 642   | Kapitelnummerierung und Pseudo-Überschriften    |
-| Tabellen                         | 659   | Ausrichtung nach dem Quelltext                  |
-| Dateinamen                       | 777   | Benennung neuer Dokumentationsdateien           |
-| Beispiel                         | 789   | Richtiges und falsches Beispiel                 |
-| Dateipflege                      | 823   | Kodierung und Zeilenenden                       |
-| Aktualisierungsfrage             | 833   | Deutsche Formulierung der Aktualisierungsfrage  |
-| Aktivierungsphrasen              | 839   | Deutsche Phrasen und englische Entsprechungen   |
+| Dokumentstruktur                 | 48    | Titel, Zweck und Aufbau des Dokuments           |
+| Überschriften                    | 66    | Groß- und Kleinschreibung sowie Qualifikatoren  |
+| Abschnittsnummerierung           | 98    | Regeln zur Nummerierung von Abschnitten         |
+| Regeln zum Inhaltsverzeichnis    | 110   | Wann ein Inhaltsverzeichnis eingefügt wird      |
+| Absätze und Sätze                | 128   | Aufbau von Sätzen und Absätzen                  |
+| Zeilenumbruch                    | 142   | Logische Zeilen und harte Zeilenumbrüche        |
+| Listen                           | 166   | Aufzählungszeichen, Nummerierung und Abstände   |
+| Leerzeilen und Abstände          | 188   | Regeln für Abstände                             |
+| Codeblöcke                       | 202   | Zäune, Sprachkennzeichnungen und Inline-Code    |
+| Inline-Formatierung              | 216   | Anführungszeichen, Fettung und Kursivierung     |
+| Semikolons                       | 232   | Verbot des Semikolons im Fließtext              |
+| Sonderzeichen                    | 258   | Rahmenzeichen und Emoji                         |
+| Deutscher Wortschatz             | 266   | Bevorzugte Begriffe und Übersetzungskalküle     |
+| Inklusive Sprache                | 296   | Optionale neutrale Personenbezeichnungen        |
+| Abschnittsnamen nach Dokumenttyp | 318   | Deutsche Abschnittsnamen und Elemente der Typen |
+| Dialektmerkmale                  | 702   | Kapitelnummerierung und Pseudo-Überschriften    |
+| Tabellen                         | 719   | Ausrichtung nach dem Quelltext                  |
+| Dateinamen                       | 837   | Benennung neuer Dokumentationsdateien           |
+| Beispiel                         | 849   | Richtiges und falsches Beispiel                 |
+| Dateipflege                      | 883   | Kodierung und Zeilenenden                       |
+| Aktualisierungsfrage             | 893   | Deutsche Formulierung der Aktualisierungsfrage  |
+| Aktivierungsphrasen              | 899   | Deutsche Phrasen und englische Entsprechungen   |
 
 Nutze die Übersicht, um die für die Aufgabe relevanten Abschnitte zu lesen, es sei denn, das aktive Verfahren erfordert die gesamte Datei.
 
@@ -291,6 +292,28 @@ Als Lehnwörter etablierte Fachbegriffe bleiben ebenfalls unverändert, zum Beis
 Technische Namen aus dem Quellsystem schreibe exakt so, wie sie im System vorkommen.
 
 Verwende in den Überschriften von Beispielen die deutschen Abschnittsnamen, zum Beispiel "Beispielinhalt", "Richtig" und "Falsch".
+
+## Inklusive Sprache
+
+Diese Regeln sind eine optionale Projektkonvention.
+
+Wende sie nur an, wenn das Projekt, das Dokument oder der Auftrag inklusive Sprache ausdrücklich verlangt.
+
+Setze sie nicht als Panther-Standard durch und behalte die etablierte Konvention eines bestehenden Dokuments.
+
+Bevorzuge in diesem Modus Bezeichnungen ohne Geschlechtszuschreibung, zum Beispiel `die Person`, `das Mitglied`, `das Team`, `die Gruppe`, `die Belegschaft` oder `Fachleute`.
+
+Das grammatische Geschlecht eines solchen Begriffs ist kein Verweis auf das Geschlecht der gemeinten Personen.
+
+Ziehe neutrale Sammelbegriffe und Rollenbeschreibungen dem generischen Maskulinum vor, wenn der Text eine gemischte oder unbekannte Gruppe meint.
+
+Formen mit Genderstern, Doppelpunkt, Unterstrich oder Binnen-I gehören nicht zur Vorgabe.
+
+Verwende sie nur, wenn die Projektkonvention sie ausdrücklich festlegt.
+
+Eine direkte Anrede mit `Sie` ist bereits neutral und braucht keine Zusatzform.
+
+Schreibe zum Beispiel `die an der Prüfung beteiligten Personen` oder `die Mitglieder des Teams` statt des generischen Maskulinums, wenn die inklusive Konvention aktiv ist.
 
 ## Abschnittsnamen nach Dokumenttyp
 
@@ -622,6 +645,43 @@ Wähle den deutschen Abschnittsnamen passend zum Dokumenttyp aus der folgenden T
 | work-breakdown-structure | Dependencies                       | Abhängigkeiten                          |
 | work-breakdown-structure | RACI Matrix                        | RACI-Matrix                             |
 | work-breakdown-structure | Baseline                           | Basislinie                              |
+| tutorial                 | Learning Goal                      | Lernziel                                |
+| tutorial                 | Prerequisites                      | Voraussetzungen                         |
+| tutorial                 | Steps                              | Schritte                                |
+| tutorial                 | Outcome                            | Ergebnis                                |
+| tutorial                 | Summary                            | Zusammenfassung                         |
+| tutorial                 | Next Steps                         | Nächste Schritte                        |
+| tutorial                 | Further Reading                    | Weiterführende Literatur                |
+| tutorial                 | Alternatives                       | Alternativen                            |
+| tutorial                 | Troubleshooting                    | Fehlerbehebung                          |
+| how-to-guide             | Goal                               | Ziel                                    |
+| how-to-guide             | Prerequisites                      | Voraussetzungen                         |
+| how-to-guide             | Steps                              | Schritte                                |
+| how-to-guide             | Verification                       | Verifikation                            |
+| how-to-guide             | Troubleshooting                    | Fehlerbehebung                          |
+| how-to-guide             | Examples                           | Beispiele                               |
+| how-to-guide             | Next Steps                         | Nächste Schritte                        |
+| how-to-guide             | Background                         | Hintergrund                             |
+| reference                | Overview                           | Überblick                               |
+| reference                | Parameters                         | Parameter                               |
+| reference                | Options                            | Optionen                                |
+| reference                | Fields                             | Felder                                  |
+| reference                | Values                             | Werte                                   |
+| reference                | Constraints                        | Einschränkungen                         |
+| reference                | Examples                           | Beispiele                               |
+| reference                | Notes                              | Hinweise                                |
+| reference                | See Also                           | Siehe auch                              |
+| explanation              | Introduction                       | Einleitung                              |
+| explanation              | Background                         | Hintergrund                             |
+| explanation              | Context                            | Kontext                                 |
+| explanation              | Rationale                          | Begründung                              |
+| explanation              | Trade-Offs                         | Kompromisse                             |
+| explanation              | Alternatives                       | Alternativen                            |
+| explanation              | Implications                       | Implikationen                           |
+| explanation              | Conclusion                         | Fazit                                   |
+| explanation              | Examples                           | Beispiele                               |
+| explanation              | Further Reading                    | Weiterführende Literatur                |
+| explanation              | References                         | Quellen                                 |
 
 ### Typspezifische Elemente
 
